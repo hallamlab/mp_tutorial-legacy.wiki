@@ -12,7 +12,7 @@ This day will focus on reviewing and describing all the features and analysis wi
 Time | Topic | Speaker
 :--:|:--:|:--:
 8:00 AM - 9:00 AM | Registration | Diane Fairly (<dkfairley@hotmail.com>)
-9:00 AM - 9:15 AM | Introduction | Steven Hallam (<shallam@mail.ubc.ca>)
+9:00 AM - 9:15 AM | [Introduction](https://github.com/nielshanson/mp_tutorial/wiki/Introduction) | Steven Hallam (<shallam@mail.ubc.ca>)
 9:15-10:00 AM | Overview of MetaPathways | Kishori Konwar (<kishori@mail.ubc.ca>)
 10:00-10:45 AM | Taxonomic Analysis | Niels Hanson (<nielsh@mail.ubc.ca>)
 10:45-11:00 AM | Coffee Break |
