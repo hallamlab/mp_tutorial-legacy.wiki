@@ -25,3 +25,7 @@ Time | Topic | Speaker
 4:00-5:00 PM | Taxonomic and Functional Space Reduction | W. Evan Durno (<wdurno@gmail.com>) & Kan Chung (<kancheung123@hotmail.com>)
 4:00-5:00 PM | Canonical Analysis | Christopher Lawson (<clawson@civil.ubc.ca>)
 5:00-5:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
+
+### Day 2 (February Y, 2013)
+
+This day will focus more on brainstorming and integrating the analyses highlighted on Day 1 with support from the Hallam Lab Bioinformatics Team with the goal of applying them to Hydrocarbon Metagenomic samples.
