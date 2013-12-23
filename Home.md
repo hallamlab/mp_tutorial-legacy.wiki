@@ -1,5 +1,5 @@
 Welcome to the **MetaPathways Tutorial Wiki**. Here you will find a structured guide to the presentations, code and analysis examples, additional readings, and other related information.
-[Life Sciences Centre](Test)
+
 ### Location
 The Tutorial will be taking place at the February X-Y, 2014 at the [Life Sciences Centre](http://www.maps.ubc.ca/PROD/index_detail.php?show=y,n,n,n,n,y&bldg2Search=n&locat1=529) on the UBC Vancouver Campus (2350 Health Sciences Mall) in Rooms XXX.  If you have additional administrative issues feel free to contact Diane Fairley (xxx-xxx-xxxx, <dkfairley@hotmail.com>), Melanie Scofield (yyy-yyy-yyyy, <scofield@mail.ubc.ca>), or LSI Administration (604-827-3977, <lsi.reception@ubc.ca>) for more help.
 
