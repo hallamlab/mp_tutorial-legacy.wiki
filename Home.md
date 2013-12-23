@@ -23,7 +23,7 @@ Time | Topic | Speaker
 10:00-10:45 AM | [[Taxonomic Analysis|Taxonomic-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 10:45-11:00 AM | Coffee Break |
 11:00 AM - 12:00 PM | [[MLTreeMap|MLTreeMap]] | Tyler Nelson (<tyler.nelson@alumni.ubc.ca>)
-12:00 - 1:00 PM | Lunch Break |
+12:00 - 1:00 PM | Lunch |
 1:00-2:00 PM | [[Comparative Analysis with MetaPathways v2.0|Comparative-Analysis-with-MetaPathways-v2.0]] | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
 2:00-2:45 PM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 2:45-3:00 PM | Coffee Break |
