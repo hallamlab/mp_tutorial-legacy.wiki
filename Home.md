@@ -1,9 +1,13 @@
 ## Schedule
-This is an online place to put the schedule of the event. Tutorials will happen at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC) in Room XXX February X-Y, 2013
+This is an online place to put the schedule of the event. Tutorials will happen at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC) in Room XXX February X-Y, 2013.
 
 ### Day 1 (February X, 2013)
 
-This day will focus on reviewing and describing all the features and analysis within the MetaPathways pipeline, as well as downstream and surrounding analysis that can be performed with examples. 
+This day will focus on reviewing and describing all the features and analysis within the MetaPathways pipeline, as well as downstream and surrounding analysis that can be performed with examples. A lot of information and analysis will be covered so participants might find it helpful to review some of the related reading material:
+* Hanson, et al., Comparative Metagenome Analysis Using Pathway Tools and the MetaPathways Pipeline (Draft). Book Chapter, Computational Methods for Next Generation Sequencing Data Analysis (2014). [pdf]
+* Konwar et al., MetaPathways: a modular pipeline for constructing pathway/genome databases from environmental sequence information, BMC Bioinformatics (2012). [pdf]
+* P. D. Karp et al., Pathway Tools version 13.0: integrated software for pathway/genome informatics and systems biology, Briefings in Bioinformatics (2010). [pdf]
+* Hanson et al., MetaPathways v2.0: pathway genome database creation on grids and clouds, Submitted IEEE (2012). [pdf]
 
 Time | Topic | Speaker
 :--:|:--:|:--:
