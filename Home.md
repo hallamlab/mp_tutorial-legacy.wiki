@@ -1,9 +1,14 @@
-## Schedule
-This is an online place to put the schedule of the event. Tutorials will happen at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC) in Room XXX February X-Y, 2013.
+Welcome to the **MetaPathways Tutorial Wiki**. Here you will find a structured guide to the presentations, code and analysis examples, additional readings, and other related information.
 
-### Day 1 (February X, 2013)
+### Location
+The Tutorial will be taking place at the February X-Y, 2014 at the [Life Sciences Centre|(http://www.maps.ubc.ca/PROD/index_detail.php?show=y,n,n,n,n,y&bldg2Search=n&locat1=529)] on the UBC Vancouver Campus (2350 Health Sciences Mall) in Room XXX.  If you have additional administrative issues feel free to contact Diane Fairley (xxx-xxx-xxxx, <dkfairley@hotmail.com>) or Melanie Scofield (yyy-yyy-yyyy, <scofield@mail.ubc.ca>).
 
-This day will focus on reviewing and describing all the features and analysis within the MetaPathways pipeline, as well as downstream and surrounding analysis that can be performed with examples. A lot of information and analysis will be covered so participants might find it helpful to review some of the related reading material:
+### Schedule
+The MetaPathways Tutorial will take place February X-Y, 2014 at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC) in Room XXX.  
+
+#### Day 1 (February X, 2013)
+
+This day will focus on reviewing and describing all the features and analyses within the MetaPathways pipeline, as well as downstream and surrounding analysis that can be performed with examples. A lot of information and analysis will be covered so participants might find it helpful to review some of the related reading material:
 * Hanson, et al., Comparative Metagenome Analysis Using Pathway Tools and the MetaPathways Pipeline (Draft). Book Chapter, Computational Methods for Next Generation Sequencing Data Analysis (2014). [pdf]
 * Konwar et al., MetaPathways: a modular pipeline for constructing pathway/genome databases from environmental sequence information, BMC Bioinformatics (2012). [pdf]
 * P. D. Karp et al., Pathway Tools version 13.0: integrated software for pathway/genome informatics and systems biology, Briefings in Bioinformatics (2010). [pdf]
