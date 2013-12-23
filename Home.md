@@ -16,7 +16,7 @@ Time | Topic | Speaker
 9:15-10:00 AM | [Overview of MetaPathways](https://github.com/nielshanson/mp_tutorial/wiki/Overview-of-MetaPathways) | Kishori Konwar (<kishori@mail.ubc.ca>)
 10:00-10:45 AM | [Taxonomic Analysis](https://github.com/nielshanson/mp_tutorial/wiki/Taxonomic-Analysis) | Niels Hanson (<nielsh@mail.ubc.ca>)
 10:45-11:00 AM | Coffee Break |
-11:00 AM - 12:00 PM | ML-TreeMap | Tyler Nelson (<tyler.nelson@alumni.ubc.ca>)
+11:00 AM - 12:00 PM | [MLTreeMap](https://github.com/nielshanson/mp_tutorial/wiki/MLTreeMap) | Tyler Nelson (<tyler.nelson@alumni.ubc.ca>)
 12:00 - 1:00 PM | Lunch Break |
 1:00-2:00 PM | Comparative Analysis with MetaPathways v2.0 | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
 2:00-2:45 PM | Introduction to Downstream Analysis in R | Niels Hanson (<nielsh@mail.ubc.ca>)
