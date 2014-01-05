@@ -31,7 +31,7 @@ Time | Topic | Speaker
 2:00-2:45 PM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 2:45-3:00 PM | Coffee Break |
 3:00-4:00 PM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
-4:00-5:00 PM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>)
+4:00-5:00 PM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
 4:00-5:00 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
 5:00-5:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
 
