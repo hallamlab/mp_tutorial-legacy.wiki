@@ -44,13 +44,13 @@ Time | Topic | Speaker
 11:30 - 12:00 PM | Debrief & Discussion in LSC Room 1410 | Steven Hallam (<shallam@mail.ubc.ca>)
 12:00 - 1:00 PM | Lunch Break |
 
-This concludes the official tutorial sessions. At this point we will transition to ISC Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting.
+This concludes the official tutorial sessions and virtual component of the event. At this point we will transition to LSC Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting.
 
-Time | Topic | Speaker
-:--:|:--:|:--:
-1:30 - 1:45 PM | Intro to Break-out Sessions | Steven Hallam (<shallam@mail.ubc.ca>)
-1:45 - 4:30 PM | Break-out Sessions |
-4:30 - 5:00 PM | Debrief and Discuss | Steven Hallam (<shallam@mail.ubc.ca>)
+Time | Room |Topic | Speaker
+:--:|:--:|:--:|:--:
+1:30 - 1:45 PM | LSC Room 1410 | Intro to Break-out Sessions | Steven Hallam (<shallam@mail.ubc.ca>)
+1:45 - 4:30 PM | LSC Room 1410 | Break-out Sessions |
+4:30 - 5:00 PM | LSC Room 1410 | Debrief and Discuss | Steven Hallam (<shallam@mail.ubc.ca>)
 
 Optional social dinner 7:00pm. Details TBA.
 
@@ -58,10 +58,10 @@ Optional social dinner 7:00pm. Details TBA.
 
 This day will focus on the discussion of the Coal-Bed manuscript.
 
-Time | Room | Topic
+Time | Room | Contact
 :--:|:--:|:--:
 9:00 - 12:00 PM | LSC 1416 | Steven Hallam (<shallam@mail.ubc.ca>)
-12:00 - 1:00 PM | Lunch Break | 
+12:00 - 1:00 PM |  | Lunch Break
 1:00 - 3:30 PM | LSC 1330 |
 
 Note: Coffee in the back!
