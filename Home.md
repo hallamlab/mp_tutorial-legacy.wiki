@@ -27,9 +27,9 @@ Time | Topic | Speaker
 12:45 - 1:30 PM | [[Taxonomic Analysis|Taxonomic-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 1:30 - 2:30 PM | Lunch Break |
 2:30 - 3:15 PM | [[MLTreeMap|MLTreeMap]] | Tyler Nelson (<tyler.nelson@alumni.ubc.ca>)
-3:15 - 4:00 PM | [[Comparative Analysis with MetaPathways v2.0|Comparative-Analysis-with-MetaPathways-v2.0]] | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
-4:00 - 5:00 PM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
-2:45-3:00 PM | Coffee Break |
+3:15 - 3:30 PM | Coffee Break |
+3:30 - 4:15 PM | [[Comparative Analysis with MetaPathways v2.0|Comparative-Analysis-with-MetaPathways-v2.0]] | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
+4:15 - 5:00 PM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 
 #### Day 2 (Wednesday, February 12, 2014)
 
@@ -44,8 +44,23 @@ Time | Topic | Speaker
 12:00 - 12:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
 12:30 - 1:30 PM | Lunch Break |
 
-This concluded the official tutorial sessions. At this point we will transition to Room XXX to perform any final troubleshooting, perform analyses, and do any final brainstorming.
+This concludes the official tutorial sessions. At this point we will transition to Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting.
+
+Time | Topic | Speaker
+:--:|:--:|:--:
+1:30 - 1:45 PM | Intro to Break-out Sessions | Steven Hallam (<shallam@mail.ubc.ca>)
+1:45 - 4:30 PM | Break-out Sessions |
+4:30 - 5:00 PM | Debrief and Discuss | Steven Hallam (<shallam@mail.ubc.ca>)
+
+Optional social dinner 7:00pm. Details TBA.
 
 #### Day 3 (Thursday, February 13, 2014)
 
-This day will be a continuation of yesterdays afternoon. Members of the Bioinformatics Team will be available to help perform analyses and brainstorm future work.
+This day will focus on the discussion of the Coal-Bed manuscript.
+Time | Room | Topic
+:--:|:--:|:--:
+9:00 - 12:00 PM | LSC 1416 | Steven Hallam (<shallam@mail.ubc.ca>)
+12:00 - 1:00 PM | Lunch Break |
+1:00 - 3:30 PM | LSC 1330 |
+
+Note: Coffee in the back!
