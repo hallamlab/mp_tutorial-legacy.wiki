@@ -4,7 +4,7 @@ Welcome to the **MetaPathways Tutorial Wiki**. Here you will find a structured g
 The Tutorial will be taking place at the February 11-13, 2014 at the [Life Sciences Centre](http://www.maps.ubc.ca/PROD/index_detail.php?show=y,n,n,n,n,y&bldg2Search=n&locat1=529) on the UBC Vancouver Campus ([2350 Health Sciences Mall](https://maps.google.ca/maps?q=2350+Health+Sciences+Mall,+Vancouver,+BC&hl=en&sll=49.111178,-122.800665&sspn=0.243164,0.569229&oq=2350+Health+Sciences+Mall&hnear=2350+Health+Sciences+Mall,+Vancouver,+British+Columbia+V6T&t=m&z=16)) beginning in LSC Room 1312.  If you have additional administrative issues feel free to contact Diane Fairley (604-827-4216, <dfairley@mail.ubc.ca>), or LSI Administration (604-827-3977, <lsi.reception@ubc.ca>) for more help.
 #### Directions
 * **By Car**: Drive westbound along either 4th Avenue, 10th Avenue, 16th Avenue, or 41st Avenue into Southwest Marine Drive. Parking is available at the Thunderbird Parkade on Thunderbird Boulevard and its surrounding parking lots (slightly cheaper).
-* **By Bus**: Most East-West Vancouver Buses head to UBC. Popular ones include (#99, #49, #41, #33, #25, #4, and more). See the Translink website for more information [http://www.translink.ca/](http://www.translink.ca/).
+* **By Bus**: Most East-West Vancouver Buses head to UBC. Popular ones include #99, #49, #41, #33, #25, #4, and more. See the Translink website for more information [http://www.translink.ca/](http://www.translink.ca/).
 
 ### Schedule
 The MetaPathways Tutorial sessions will take place February 11 and 12, 2014 at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC). Unless otherwise specified, events are held in LSI Room 1312.
