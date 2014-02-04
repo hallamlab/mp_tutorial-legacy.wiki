@@ -33,7 +33,7 @@ Time | Topic | Speaker
 
 #### Day 2 (Wednesday, February 12, 2014)
 
-This day will finish up highlighting MetaPathways analyses in LSC Room 1312. The remainder will focus on brainstorming and integrating the analyses highlighted on Day 1 with support from the Hallam Lab Bioinformatics Team with the goal of applying them to Hydrocarbon Metagenomic samples.
+This day will finish up highlighting MetaPathways analyses in LSC Room 1312. The remainder will focus on brainstorming and integrating the analyses highlighted on Day 1 with support from the Hallam Lab Bioinformatics Team with the goal of applying them to various Metagenomic samples.
 
 Time | Topic | Speaker
 :--:|:--:|:--:
@@ -56,12 +56,10 @@ Optional social dinner 7:00pm. Details TBA.
 
 #### Day 3 (Thursday, February 13, 2014)
 
-This day will focus on the discussion of the Coal-Bed manuscript.
+This day will focus on the discussion of the Coal-Bed manuscript. Coffee will be provided.
 
 Time | Room | Contact
 :--:|:--:|:--:
 9:00 - 12:00 PM | LSC 1416 | Steven Hallam (<shallam@mail.ubc.ca>)
 12:00 - 1:00 PM |  | Lunch Break
 1:00 - 3:30 PM | LSC 1330 |
-
-Note: Coffee in the back!
