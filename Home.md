@@ -17,7 +17,7 @@ This day will focus on reviewing and describing all the features and analyses wi
 * P. D. Karp et al., Pathway Tools version 13.0: integrated software for pathway/genome informatics and systems biology, Briefings in Bioinformatics (2010). [pdf]
 * Hanson et al., MetaPathways v2.0: pathway genome database creation on grids and clouds, Submitted IEEE (2012). [pdf]
 
-Participants are also strongly encouraged to bring their laptop computers for on-hand feedback and support by members of the Bioinformatics Team. **If possible, please let us know which operating system you use, e.g., Windows (XP, 7, or 8), Mac, or Unix**.
+Participants are **strongly encouraged** to bring their laptop computers for on-hand feedback and support by members of the Bioinformatics Team. **If possible, please let us know which operating system you use, e.g., Windows (XP, 7, or 8), Mac, or Unix**.
 
 Time | Topic | Speaker
 :--:|:--:|:--:
@@ -26,10 +26,11 @@ Time | Topic | Speaker
 12:00 PM - 12:45 PM | [[Overview of MetaPathways|Overview-of-MetaPathways]] | Kishori Konwar (<kishori@mail.ubc.ca>)
 12:45 - 1:30 PM | [[Taxonomic Analysis|Taxonomic-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 1:30 - 2:30 PM | Lunch Break |
-2:30 - 3:15 PM | [[MLTreeMap|MLTreeMap]] | Tyler Nelson (<tyler.nelson@alumni.ubc.ca>)
-3:15 - 3:30 PM | Coffee Break |
-3:30 - 4:15 PM | [[Comparative Analysis with MetaPathways v2.0|Comparative-Analysis-with-MetaPathways-v2.0]] | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
-4:15 - 5:00 PM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
+2:30 - 3:15 AM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
+3:15 - 4:00 PM | [[MLTreeMap|MLTreeMap]] | Tyler Nelson (<tyler.nelson@alumni.ubc.ca>)
+4:00 - 4:15 PM | Coffee Break |
+4:15 - 5:00 PM | [[Comparative Analysis with MetaPathways v2.0|Comparative-Analysis-with-MetaPathways-v2.0]] | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
+5:00 - 5:45 PM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 
 #### Day 2 (Wednesday, February 12, 2014)
 
@@ -40,20 +41,18 @@ Time | Topic | Speaker
 9:00 - 9:45 AM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 9:45 - 10:30 AM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
 10:30 - 10:45 AM | Coffee Break 
-10:45 - 11:30 AM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
---- | Room Change to LSC Room 1410 & End of Virtual Component | ---
-11:30 - 12:00 PM | Debrief & Discussion in LSC Room 1410 | Steven Hallam (<shallam@mail.ubc.ca>)
-12:00 - 1:00 PM | Lunch Break |
+10:45 - 11:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
+11:30 - 1:00 PM | Lunch Break |
 
 This concludes the official tutorial sessions and virtual component of the event. At this point we will transition to LSC Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting.
 
 Time | Room |Topic | Speaker
 :--:|:--:|:--:|:--:
-1:30 - 1:45 PM | LSC Room 1410 | Intro to Break-out Sessions | Steven Hallam (<shallam@mail.ubc.ca>)
-1:45 - 4:30 PM | LSC Room 1410 | Break-out Sessions |
+1:00 - 1:15 PM | LSC Room 1410 | Intro to Break-out Sessions | Steven Hallam (<shallam@mail.ubc.ca>)
+1:15 - 4:30 PM | LSC Room 1410 | Break-out Sessions |
 4:30 - 5:00 PM | LSC Room 1410 | Debrief and Discuss | Steven Hallam (<shallam@mail.ubc.ca>)
 
-Optional social dinner 7:00pm. Details TBA.
+Optional social dinner at 7:00pm. Details TBA.
 
 #### Day 3 (Thursday, February 13, 2014)
 
@@ -61,6 +60,6 @@ This day will focus on the discussion of the Coal-Bed manuscript. Coffee will be
 
 Time | Room | Contact
 :--:|:--:|:--:
-9:00 - 12:00 PM | LSC 1416 | Steven Hallam (<shallam@mail.ubc.ca>)
+9:00 - 12:00 PM | LSC Room 1416 | Steven Hallam (<shallam@mail.ubc.ca>)
 12:00 - 1:00 PM |  | Lunch Break
-1:00 - 3:30 PM | LSC 1330 |
+1:00 - 3:30 PM | LSC Room 1330 |
