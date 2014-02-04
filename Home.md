@@ -37,9 +37,9 @@ This day will finish up highlighting MetaPathways analyses. The remainder will f
 
 Time | Topic | Speaker
 :--:|:--:|:--:
-9:30 - 10:15 PM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
-10:15 - 10:30 PM | Coffee Break |
-10:30 - 11:15 PM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
+9:30 - 10:15 AM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
+10:15 - 10:30 AM | Coffee Break |
+10:30 - 11:15 AM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
 11:15 - 12:00 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
 12:00 - 12:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
 12:30 - 1:30 PM | Lunch Break |
