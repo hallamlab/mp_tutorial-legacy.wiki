@@ -40,7 +40,8 @@ Time | Topic | Speaker
 9:00 - 9:45 AM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 9:45 - 10:30 AM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
 10:30 - 10:45 AM | Coffee Break 
-10:45 - 11:30 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
+10:45 - 11:30 AM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
+--- | Room Change to LSC Room 1410 & End of Virtual Component | ---
 11:30 - 12:00 PM | Debrief & Discussion in LSC Room 1410 | Steven Hallam (<shallam@mail.ubc.ca>)
 12:00 - 1:00 PM | Lunch Break |
 
