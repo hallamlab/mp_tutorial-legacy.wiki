@@ -41,10 +41,10 @@ Time | Topic | Speaker
 9:45 - 10:30 AM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
 10:30 - 10:45 AM | Coffee Break 
 10:45 - 11:30 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
-12:00 - 12:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
-12:30 - 1:30 PM | Lunch Break |
+11:30 - 12:00 PM | Debrief & Discussion in LSC Room 1410 | Steven Hallam (<shallam@mail.ubc.ca>)
+12:00 - 1:00 PM | Lunch Break |
 
-This concludes the official tutorial sessions. At this point we will transition to Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting.
+This concludes the official tutorial sessions. At this point we will transition to ISC Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting.
 
 Time | Topic | Speaker
 :--:|:--:|:--:
@@ -57,10 +57,11 @@ Optional social dinner 7:00pm. Details TBA.
 #### Day 3 (Thursday, February 13, 2014)
 
 This day will focus on the discussion of the Coal-Bed manuscript.
+
 Time | Room | Topic
 :--:|:--:|:--:
 9:00 - 12:00 PM | LSC 1416 | Steven Hallam (<shallam@mail.ubc.ca>)
-12:00 - 1:00 PM | Lunch Break |
+12:00 - 1:00 PM | Lunch Break | 
 1:00 - 3:30 PM | LSC 1330 |
 
 Note: Coffee in the back!
