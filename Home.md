@@ -1,7 +1,7 @@
 Welcome to the **MetaPathways Tutorial Wiki**. Here you will find a structured guide to the presentations, code and analysis examples, additional readings, and other related information.
 
 ### Location
-The Tutorial will be taking place at the February 11-13, 2014 at the [Life Sciences Centre](http://www.maps.ubc.ca/PROD/index_detail.php?show=y,n,n,n,n,y&bldg2Search=n&locat1=529) on the UBC Vancouver Campus ([2350 Health Sciences Mall](https://maps.google.ca/maps?q=2350+Health+Sciences+Mall,+Vancouver,+BC&hl=en&sll=49.111178,-122.800665&sspn=0.243164,0.569229&oq=2350+Health+Sciences+Mall&hnear=2350+Health+Sciences+Mall,+Vancouver,+British+Columbia+V6T&t=m&z=16)) in Rooms 1312 and yyy.  If you have additional administrative issues feel free to contact Diane Fairley (xxx-xxx-xxxx, <dfairley@mail.ubc.ca>), Melanie Scofield (yyy-yyy-yyyy, <scofield@mail.ubc.ca>), or LSI Administration (604-827-3977, <lsi.reception@ubc.ca>) for more help.
+The Tutorial will be taking place at the February 11-13, 2014 at the [Life Sciences Centre](http://www.maps.ubc.ca/PROD/index_detail.php?show=y,n,n,n,n,y&bldg2Search=n&locat1=529) on the UBC Vancouver Campus ([2350 Health Sciences Mall](https://maps.google.ca/maps?q=2350+Health+Sciences+Mall,+Vancouver,+BC&hl=en&sll=49.111178,-122.800665&sspn=0.243164,0.569229&oq=2350+Health+Sciences+Mall&hnear=2350+Health+Sciences+Mall,+Vancouver,+British+Columbia+V6T&t=m&z=16)) in Rooms 1312 and yyy.  If you have additional administrative issues feel free to contact Diane Fairley (604-827-4216, <dfairley@mail.ubc.ca>), or LSI Administration (604-827-3977, <lsi.reception@ubc.ca>) for more help.
 #### Directions
 * **By Car**: Drive westbound along either 4th Avenue, 10th Avenue, 16th Avenue, or 41st Avenue into Southwest Marine Drive. Parking is available at the Thunderbird Parkade on Thunderbird Boulevard and its surrounding parking lots (slightly cheaper).
 * **By Bus**: Most East-West Vancouver Buses head to UBC. Popular ones include (#99, #49, #41, #33, #25, #4, and more). See the Translink website for more information [http://www.translink.ca/](http://www.translink.ca/).
@@ -37,10 +37,10 @@ This day will finish up highlighting MetaPathways analyses. The remainder will f
 
 Time | Topic | Speaker
 :--:|:--:|:--:
-9:30 - 10:15 AM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
-10:15 - 10:30 AM | Coffee Break |
-10:30 - 11:15 AM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
-11:15 - 12:00 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
+9:00 - 9:45 AM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
+9:45 - 10:30 AM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
+10:30 - 10:45 AM | Coffee Break 
+10:45 - 11:30 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
 12:00 - 12:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
 12:30 - 1:30 PM | Lunch Break |
 
