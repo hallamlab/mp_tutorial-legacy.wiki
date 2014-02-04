@@ -33,7 +33,7 @@ Time | Topic | Speaker
 
 #### Day 2 (Wednesday, February 12, 2014)
 
-This day will finish up highlighting MetaPathways analyses. The remainder will focus on brainstorming and integrating the analyses highlighted on Day 1 with support from the Hallam Lab Bioinformatics Team with the goal of applying them to Hydrocarbon Metagenomic samples.
+This day will finish up highlighting MetaPathways analyses in LSC Room 1312. The remainder will focus on brainstorming and integrating the analyses highlighted on Day 1 with support from the Hallam Lab Bioinformatics Team with the goal of applying them to Hydrocarbon Metagenomic samples.
 
 Time | Topic | Speaker
 :--:|:--:|:--:
