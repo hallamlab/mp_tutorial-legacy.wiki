@@ -1,1 +1,1 @@
-This is the page for the Taxonomic Analysis presentation by Niels.
+In this portion of the tutorial we will focus on the taxonomic output of MetaPathways. We are going to focus on three specific outputs of MetaPathways and their use in conjunction with the [Metagenome Analyzer software (MEGAN)](http://ab.inf.uni-tuebingen.de/software/megan/), as well as downstream analyses in the R statistical environment.
