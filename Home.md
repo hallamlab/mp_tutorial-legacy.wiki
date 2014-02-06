@@ -40,7 +40,7 @@ This day will finish up highlighting MetaPathways analyses in LSC Room 1312. The
 Time | Topic | Speaker
 :--:|:--:|:--:
 9:00 - 9:45 AM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
-9:45 - 10:30 AM | [[Taxonomic and Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
+9:45 - 10:30 AM | [[Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | W. Evan Durno (<wdurno@gmail.com>) <br>Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
 10:30 - 10:45 AM | Coffee Break 
 10:45 - 11:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
 11:30 - 1:00 PM | Lunch Break |
