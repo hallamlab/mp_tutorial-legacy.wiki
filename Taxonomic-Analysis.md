@@ -15,5 +15,8 @@ Goals of this section are:
 ## Taxonomic Annotation Methods
 
 **Ribosomal rRNA Genes**
+
 Traditionally, phylogenomic studies in biology have relied on differences in morphology to classify species and taxa into evolutionary categories. Assuming that morphology and other phenotypes are correlated with the underlying inheritance of genetic information, they can be used to infer evolutionary relationships between species, enabling the construction of phylogenetic trees that detail likely evolutionary histories. Microorganisms are much less morphologically diverse than multicellular organisms, often limited to non-descript rod and cone shapes when viewed under the microscope. The development of culturing methods in the early 20th century allowed for further classification of bacteria based on their chemical and environmental growth requirements; however, even when these growth requirements and morphology are combined, the amount of taxonomic and evolutionary trends that can be inferred is limited. So it was initially thought that microorganisms were quite simple and that most of the genetic and functional diversity was constrained to the multicellular organisms within the ‘five kingdoms’ model of life.
+
+
 
