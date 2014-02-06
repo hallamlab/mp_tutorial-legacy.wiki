@@ -7,7 +7,7 @@ The Tutorial will be taking place at the February 11-13, 2014 at the [Life Scien
 * **By Bus**: Most East-West Vancouver Buses head to UBC. Popular ones include #99, #49, #41, #33, #25, #4, and more. See the Translink website for more information [http://www.translink.ca/](http://www.translink.ca/).
 
 ### Schedule
-The MetaPathways Tutorial sessions will take place February 11 and 12, 2014 at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC). Unless otherwise specified, events are held in LSI Room 1312.
+The MetaPathways Tutorial sessions will take place February 11 and 12, 2014 at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC). Unless otherwise specified, events are held in LSC Room 1312.
 
 #### Day 1 (Tuesday, February 11, 2014)
 
@@ -15,7 +15,7 @@ This day will focus on reviewing and describing all the features and analyses wi
 * **[MetaPathways v2.0 Installation Instructions](http://www.website.com)**
 * Konwar et al., MetaPathways: a modular pipeline for constructing pathway/genome databases from environmental sequence information, BMC Bioinformatics (2012). [pdf](https://github.com/nielshanson/mp_tutorial/blob/master/papers/BMC_Bioinformatics_2013_Konwar.pdf)
 * P. D. Karp et al., Pathway Tools version 13.0: integrated software for pathway/genome informatics and systems biology, Briefings in Bioinformatics (2010). [pdf](https://github.com/nielshanson/mp_tutorial/blob/master/papers/Brief_Bioinformatics_2010_Karp.pdf)
-* Hanson et al., MetaPathways v2.0: pathway genome database creation on grids and clouds, Submitted IEEE (2012). [pdf](https://github.com/nielshanson/mp_tutorial/blob/master/papers/IEEE_MetaPathwaysv2.pdf)
+* Hanson et al., MetaPathways v2.0: pathway genome database creation on grids and clouds, Submitted IEEE (2014). [pdf](https://github.com/nielshanson/mp_tutorial/blob/master/papers/IEEE_MetaPathwaysv2.pdf)
 
 Participants are **strongly encouraged** to bring their laptop computers for on-hand feedback and support by members of the Bioinformatics Team. **If possible, please let us know which operating system you use, e.g., Windows (XP, 7, or 8), Mac, or Unix**.
 
