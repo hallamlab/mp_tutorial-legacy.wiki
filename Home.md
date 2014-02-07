@@ -27,7 +27,7 @@ Time | Topic | Speaker
 12:00 PM - 12:45 PM | [[Overview of MetaPathways|Overview-of-MetaPathways]] | Kishori Konwar (<kishori@mail.ubc.ca>)
 12:45 - 1:30 PM | [[Taxonomic Analysis|Taxonomic-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 1:30 - 2:30 PM | Lunch Break |
-2:30 - 3:15 AM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
+2:30 - 3:15 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
 3:15 - 4:00 PM | [[MLTreeMap|MLTreeMap]] | Tyler Nelson (<tyler.nelson@alumni.ubc.ca>)
 4:00 - 4:15 PM | Coffee Break |
 4:15 - 5:00 PM | [[Comparative Analysis with MetaPathways v2.0|Comparative-Analysis-with-MetaPathways-v2.0]] | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
