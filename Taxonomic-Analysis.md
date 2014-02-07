@@ -89,10 +89,9 @@ which can be though off as finding all the files containing `lastout` and ending
 
 #### RefSeq Megan Taxonomy
 Finally we can use MEGAN in the traditional way and do the same with the RefSeq results `<sample>.refseq.[blast/last]out.parsed.txt`, also found in the `blast_results/` folder, using the `metapathways_last_to_megan.py` script.
+
 ```
 python metapathways_last_to_megan.py
-``
-
-
+```
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
