@@ -42,7 +42,7 @@ Time | Topic | Speaker
 9:00 - 9:45 AM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 9:45 - 10:30 AM | [[Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
 10:30 - 10:45 AM | Coffee Break 
-10:45 - 11:30 PM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
+10:45 - 11:30 AM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
 11:30 - 1:00 PM | Lunch Break |
 
 This concludes the official tutorial sessions and virtual component of the event. At this point we will transition to LSC Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting.
