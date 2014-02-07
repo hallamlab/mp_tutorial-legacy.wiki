@@ -37,7 +37,18 @@ While the ribosomal rRNA genes are the most common and widely-accepted method fo
 Some functional protein annotations are have enough specificity to a particular taxonomy. However, because of the coding variability that exists within functional protein sequences, this kind of taxonomy analysis is highly variable and prone to error. One metagenomic read is likely to have homology functional sequences from a variety of genomes.  However, because this method uses a large breadth of genes to infer taxonomy, its is possible detect a taxonomy in metagenomic samples outside of the specifically identified marker genes directly to metagenomes. To protect against its variability, the taxonomic signal of many hits to an individual read are collapsed to their lowest common ancestor (LCA) on the NCBI Taxonomy phylogenetic ‘tree-of-life.’ This LCA algorithm is the central method incorporated into the highly popular Metagenome Analyzer (MEGAN) software. A slightly tempered version of the LCA method based on similarity of the top-two BLAST hits is the default ‘MEGAN taxonomy’ method, and is currently one of the most popular ways to extract taxonomic signal from a metagenome (Figure 2c).
 
 ## Priming MetaPathways output for MEGAN
+Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. Search hits can be imported into MEGAN in the following comma-separated format
+```
+read, identity, score
+read_001, Proteobacteria, 100
+```
+where the read, identity, and score positions represent the original DNA read identifier, the taxonomic annotation, and the search score, respectively.
 
-Silva and Greengenes Outputs 
+#### Silva and Greengenes Outputs
+The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output results/rRNA folder taking the form of:
+xxxxxxx.rRNAfile
+
+
+
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
