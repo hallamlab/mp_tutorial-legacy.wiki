@@ -72,4 +72,11 @@ Since globs can get quite complicated, it can be useful to use the list command 
 ls HOT_Sanger/*/results/rRNA/*silva*
 ```
 
+#### COG Taxonomy
+
+With COG it is best to take the results from the parsed-BLAST or LAST output directly. These are located in the blast_results directory of the output.
+```
+
+```
+
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
