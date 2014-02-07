@@ -51,9 +51,9 @@ The script [metapathways_rRNA_to_megan.py]() has been implemented to reformat ta
 ```
 metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
 ```
-where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0. For example the command below would create MEGAN compatible input of the 16S hits found in Silva for each each Hawaii Ocean Time-series sample located in the pipeline output file HOT_Sanger/:
+where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0's new 'Delimiter Separated Value' standard. For example the command below would create MEGAN compatible input of the 16S hits found in Silva for each each Hawaii Ocean Time-series sample located in the pipeline output file HOT_Sanger/:
 ```
-metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*silva* -o . --DSc
+metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*silva* -o . --dsv
 ```
 
 Note on file globs. Often scripts will accept one or many files as input. On the unix command line, this is done via 'glob' pattern matching. The `*` character specifies any set of characters. So in a directory with files: `file1.txt`, `file2.txt`, and `file3.txt`, the following glob would select all three:
