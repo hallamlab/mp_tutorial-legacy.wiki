@@ -74,9 +74,16 @@ ls HOT_Sanger/*/results/rRNA/*silva*
 
 #### COG Taxonomy
 
-With COG it is best to take the results from the parsed-BLAST or LAST output directly. These are located in the blast_results directory of the output.
+With COG it is best to take the results from the parsed-BLAST or LAST output directly. These are located in the blast_results directory of the output and have the following file pattern
 ```
+<sample_name>/blast_results/<sample>.cog.[blast/last]out.parsed.txt
+```
+Similar to the previous script, metapathways_cog_to_megan.py extracts the taxonomic counts from the parsed results file. As an example, one could explot the above file pattern like so
+```
+python metapathways_cog_to_megan.py -i <output>/*/blast_results/*lastout*.parsed.txt
+```
+which can be translated as finding all the files containing `lastout` and ending in `.parsed.txt`
 
-```
+
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
