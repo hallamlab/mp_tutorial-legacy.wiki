@@ -51,7 +51,18 @@ The script [metapathways_rRNA_to_megan.py]() has been implemented to reformat ta
 ```
 metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
 ```
-where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0.
+where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0. For example the command below would create MEGAN compatible input of the 16S hits found in Silva for each each Hawaii Ocean Time-series sample located in the pipeline output file HOT_Sanger/:
+```
+metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*silva* -o . --DSc
+```
 
+Note on file globs. Often scripts will accept one or many files as input. On the unix command line, this is done via 'glob' pattern matching. The `*` character specifies any set of characters. So in a directory with files: `file1.txt`, `file2.txt`, and `file3.txt`, the following glob would select all three:
+```
+file*
+```
+finding all files that start file. You can actually be more specific. Say there was an image file in the directory, e.g., `file4.jpg`. Now the previous command will select the image file as well, but this might now work with our program. Thus the following command finds all files that start with `file` and end with `.txt`:
+```
+file*.txt
+```
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
