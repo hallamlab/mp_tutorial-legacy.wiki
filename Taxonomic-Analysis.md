@@ -80,9 +80,18 @@ With COG it is best to take the results from the parsed-BLAST or LAST output dir
 ```
 Similar to the previous script, metapathways_cog_to_megan.py extracts the taxonomic counts from the parsed results file. As an example, one could explot the above file pattern like so
 ```
-python metapathways_cog_to_megan.py -i <output>/*/blast_results/*lastout*.parsed.txt
+python metapathways_cog_to_megan.py -i <output>/*/blast_results/*lastout*.parsed.txt -o .
 ```
-which can be translated as finding all the files containing `lastout` and ending in `.parsed.txt`
+which can be though off as finding all the files containing `lastout` and ending in `.parsed.txt` and creating files in my current directory (aka `.`). As a practical example, we can use the HOT data again:
+```
+
+```
+
+#### RefSeq Megan Taxonomy
+Finally we can use MEGAN in the traditional way and do the same with the RefSeq results `<sample>.refseq.[blast/last]out.parsed.txt`, also found in the `blast_results/` folder, using the `metapathways_last_to_megan.py` script.
+```
+python metapathways_last_to_megan.py
+``
 
 
 
