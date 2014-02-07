@@ -42,13 +42,16 @@ Within MetaPathways all three methods of taxonomic identification, rRNA genes, C
 read, identity, score
 read_001, Proteobacteria, 100
 ```
-where the read, identity, and score positions represent the original DNA read identifier, the taxonomic annotation, and the search score, respectively.
+where the `read`, `identity`, and `score` positions represent the original DNA read identifier, the taxonomic annotation, and the search score, respectively.
 
 #### Silva and Greengenes Outputs
-The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output results/rRNA folder taking the form of:
-xxxxxxx.rRNAfile
+The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output results/rRNA folder taking the form of: `xxxxxxx.rRNAfile`
 
-
+The script [metapathways_rRNA_to_megan.py]() has been implemented to reformat taxonomic files. Example usage is as follows:
+```
+metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
+```
+where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0.
 
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
