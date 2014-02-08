@@ -96,8 +96,8 @@ python metapathways_last_to_megan.py
 
 ## Loading Results into MEGAN
 
-Once you have generated the megan-compatible `.megan.csv` or `.megan.dsv` files by one of the above scripts you it is a relatively simple process to load these into megan
-```Shell
+Once you have generated the megan-compatible `.megan.csv` or `.megan.dsv` files by one of the above scripts you it is a relatively simple process to load these into megan:
+```
 head 1_upper_euphotic.refseq.blastout.parsed.txt.megan.csv
 1_upper_euphotic_7770_0, Synechococcus sp. WH 8109, 1642
 1_upper_euphotic_7770_0, Synechococcus sp. CC9605, 1635
@@ -111,4 +111,19 @@ head 1_upper_euphotic.refseq.blastout.parsed.txt.megan.csv
 1_upper_euphotic_5255_0, alpha proteobacterium SCGC AAA298-K06, 1541
 ```
 
+* Start MEGAN and select File > Import CSV Format...
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_1.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_1.png)
+
+* At the options window select "Read, Class, Score", ensure that the separator is set to "Comma", and that the Taxonomy classification is checked
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_2.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_2.png)
+
+* MEGAN will now ask you for LCA Parameters:
+
+`Min Support` - refers to the minimum number of reads associated with a taxa before LCA is applied
+`Min Score` - refers to the minimum BLAST/LAST score required to associate a read with a specific taxa
+`Top Percent` - if two reads are found with the same taxonomy are within this percentage of each other LCA will be calculated just using these two reads
+
+When dealing with 16S data it might be advisable to set the Min
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
