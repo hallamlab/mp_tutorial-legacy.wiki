@@ -131,6 +131,8 @@ head 1_upper_euphotic.refseq.blastout.parsed.txt.megan.csv
 
 `Top Percent` - if two reads are found with the same taxonomy are within this percentage of each other LCA will be calculated just using these two reads
 
+Note: When using with 16S data it might be advisable to set minimal Support but higher score due to the specificity of the taxonomy signal (Min Support:1, Min Score:[100-200]) compared to RefSeq annotations.
+
 The read taxonomies will be extracted and placed on the NCBI Taxonomy using the specified LCA parameters. In order to compare **multiple samples** repeat the above process until all the samples you want to compare are loaded; you should have multiple windows cluttering up your screen:
 
 ![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_4.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_4.png)
@@ -203,5 +205,79 @@ Bacteroidetes	 189	 129	 80	 103	 126	 237	 211
 ```
 You should now have a file that can be loaded into an R Data Frame.
 
-When dealing with 16S data it might be advisable to set the Min
+## Hierarchical Clustering in R
+
+We will now go over the basis of hierarchical clustering your exported MEGAN file in the R Statistical Environment.
+
+* The first thing to do is to set your working directory to the __convenient__ location where you saved your  exported MEGAN file using the `setwd()` function and then read in your file as a dataframe using the `read.table()` function.
+```R
+setwd()
+HOT_data <- read.table("HOT_megan_table.txt", header=TRUE, sep="\t")
+```
+Here the `header=TRUE` tells the `read.table()` function to use the text in the first line as variable names, while the `sep="\t"` helps with the parsing of tab characters.
+
+* Even though your data loaded properly is its good practice to take a quick look the parsing job by using the `head()`, `tail()`, and `dim()` functions to check the first and last few lines, as well as the dimension of the loaded file.
+
+```
+head(HOT_data)
+                     taxa X1_upper_euphotic X6_upper_euphotic X2_chlorophyllmax X3_below_euphotic X5_uppermesopelagic X7_omz
+1 Actinobacteria <phylum>               173               271               194               181                 349    299
+2      Aquificae <phylum>                 0                 0                 0                 0                   0      7
+3         Armatimonadetes                 0                 0                 0                 7                   6      0
+4           Bacteroidetes               189               129                80               103                 126    237
+5                Chlorobi                 6                 0                 7                 9                   6     18
+6         Ignavibacteriae                 0                 0                 0                 0                   9     12
+
+tail(HOT_data)
+                             taxa X1_upper_euphotic X6_upper_euphotic X2_chlorophyllmax X3_below_euphotic X5_uppermesopelagic X7_omz
+22                  Synergistetes                 0                13                 6                 0                   0      0
+23 Thermodesulfobacteria <phylum>                 0                 0                 0                 0                   0      5
+24           Thermotogae <phylum>                 0                 0                 0                 0                   6      5
+25                  Crenarchaeota                 0                 5                 6                 7                   6      0
+26                  Euryarchaeota                89                97                73                77                  57     68
+27                 Thaumarchaeota                29                 0                29               130                 334    363
+
+dim(HOT_data)
+[1] 27  8
+```
+Now that your data is successfully loaded into R, it is much more available for exploratory statistical analysis. However, R has a notorious learning curve
+
+* Next, we will compute a distance matrix on the vectors of ORF abundances for each sample, however the `dist()` function that calculates our distance matrix expects our vectors to be horizontal so we will first have to transpose the Data Frame using the `t()` function:
+```
+HOT_data.t <- t(HOT_data) # transpose HOT_data
+HOT_data.t.dist <- dist(HOT_data.t) # calculate the euclidian distance between the rows
+HOT_data.t.dist
+                    X1_upper_euphotic X6_upper_euphotic X2_chlorophyllmax X3_below_euphotic X5_uppermesopelagic    X7_omz
+X6_upper_euphotic            765.7101                                                                                    
+X2_chlorophyllmax           1142.0981         1818.7837                                                                  
+X3_below_euphotic           1111.6870         1763.4653          334.7357                                                
+X5_uppermesopelagic          740.6281          673.0988         1523.3811         1379.8196                              
+X7_omz                      1116.8384          757.1618         2037.5839         1900.8661            600.6963          
+X4_deepabyss                1077.8265          875.1011         1917.5917         1719.1178            616.8630  644.1785
+```
+The `dist()` function compute the euclidian distance by default. 
+
+* We are now ready to perform a hierarchical clustering on our sample's distances using the `hclust()` function, plotting our result with the `plot()` function:
+```
+HOT_data.euclid.fit <- hclust(HOT_data.t.dist)
+plot(HOT_data.euclid.fit, main="Distance: Euclidian, Clustering:Complete")
+```
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering.png)
+
+Note that you can generally add a tile to anything using the `main=` option.
+
+* The default clustering method is called complete, will not labour upon the choice too much, however, it is important and widely researched area within statistical analysis, there exist a wide variety of distances, similarity metrics, and clustering methods to use for different occasions. A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
+
+```
+try(library("ecodist"), install.packages("ecodist")) # try load, otherwise install
+library("ecodist") # try to load again
+HOT_data.t.bcdist <- bcdist(HOT_data.t)
+HOT_data.bcdist.ward.fit <- hclust(HOT_data.t.bcdist, method="ward")
+plot(HOT_data.bcdist.ward.fit, main="Distance: Bray-Curtis, Clustering:Ward's")
+```
+
+
+
+
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
