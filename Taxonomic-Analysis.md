@@ -269,7 +269,7 @@ Note that you can generally add a tile to anything using the `main=` option.
 
 * The default clustering method is called complete, will not labour upon the choice too much, however, it is important and widely researched area within statistical analysis, there exist a wide variety of distances, similarity metrics, and clustering methods to use for different occasions. A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
 
-```
+```python
 try(library("ecodist"), install.packages("ecodist")) # try load, otherwise install
 library("ecodist") # try to load again
 HOT_data.t.bcdist <- bcdist(HOT_data.t)
@@ -279,6 +279,14 @@ plot(HOT_data.bcdist.ward.fit, main="Distance: Bray-Curtis, Clustering:Ward's")
 
 ![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering.png)
 
+A good way to visualize these distance matrices and assess via the `heatmap.2()` function in the `gplots` package:
 
+```python
+library("gplots")
+library("RColorBrewer") # for colours
+
+heatmap.2(as.matrix(HOT_data.t.dist), margin=c(14,14), Rowv=as.dendrogram(HOT_data.euclid.fit), Colv=as.dendrogram(HOT_data.euclid.fit), col=brewer.pal(8,"GnBu"), trace="none", denscol="black",
+main="Heatmap of Euclidian Distances with Complete Clustering")
+```
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
