@@ -9,8 +9,8 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 
 ## Prerequisites
 
-* Install MEGAN (<http://ab.inf.uni-tuebingen.de/software/megan5/>
-* Install R Studio (<http://www.rstudio.com/>)
+* Install MEGAN - <http://ab.inf.uni-tuebingen.de/software/megan5/>
+* Install R Studio - <http://www.rstudio.com/>
 
 ## Downloads
 
