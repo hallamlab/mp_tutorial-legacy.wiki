@@ -23,6 +23,8 @@ Goals of this section are:
 
 ## Taxonomic Annotation Methods
 
+Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. 
+
 **Ribosomal rRNA Genes**
 
 Traditionally, phylogenomic studies in biology have relied on differences in morphology to classify species and taxa into evolutionary categories. Assuming that morphology and other phenotypes are correlated with the underlying inheritance of genetic information, they can be used to infer evolutionary relationships between species, enabling the construction of phylogenetic trees that detail likely evolutionary histories. Microorganisms are much less morphologically diverse than multicellular organisms, often limited to non-descript rod and cone shapes when viewed under the microscope. The development of culturing methods in the early 20th century allowed for further classification of bacteria based on their chemical and environmental growth requirements; however, even when these growth requirements and morphology are combined, the amount of taxonomic and evolutionary trends that can be inferred is limited. So it was initially thought that microorganisms were quite simple and that most of the genetic and functional diversity was constrained to the multicellular organisms within the ‘five kingdoms’ model of life.
@@ -381,5 +383,4 @@ g # plot it, whew!
 ```
 ![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_bubble_log_bray.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_bubble_log_bray.png)
 
-
-Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
+It is relatively simple for R to output plots in vector-based `.pdf` and `.svg` plots which can then be prepared in a graphic design program like Adobe Illustrator to be integrated together with other figures. For instance, the bubble plot above could integrated with the bootstrapped Bray-Curtis Wald-clustering dendrogram to create a dense figure of information.
