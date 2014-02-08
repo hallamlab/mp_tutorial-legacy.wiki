@@ -14,7 +14,7 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 
 ### Downloads
 
-* Slides
+* Presentation Slides
 * Complete R Script (mp_tutorial_taxonomic_analysis.R)
 
 ### Taxonomic Annotation Methods
@@ -385,15 +385,15 @@ g # plot it, whew!
 It is relatively simple for R to output plots in vector-based `.pdf` and `.svg` plots which can then be prepared in a graphic design program like Adobe Illustrator to be integrated together with other figures. For instance, the bubble plot above could integrated with the bootstrapped Bray-Curtis Wald-clustering dendrogram to create a dense figure of information.
 
 ### Readings & References
-* [N. R. Pace, A Molecular View of Microbial Diversity and the Biosphere, Science 276, 734–740 (1997).](http://www.ncbi.nlm.nih.gov/pubmed/9115194) [pdf]
-* [Ciccarelli et al. Toward Automatic Reconstruction of a Highly Resolved Tree of Life. Science. (2006)](http://www.ncbi.nlm.nih.gov/pubmed/16513982) [pdf] 
-* [D. H. Huson, A. F. Auch, J. Qi, S. C. Schuster, MEGAN analysis of metagenomic data, Genome Res 17, 377–386 (2007).](http://www.ncbi.nlm.nih.gov/pubmed/17255551) [pdf]
-* [T. Z. DeSantis et al., Greengenes, a chimera-checked 16S rRNA gene database and workbench compatible with ARB, Appl. Environ. Microbiol. 72, 5069–5072 (2006).](http://www.ncbi.nlm.nih.gov/pubmed/16820507) [pdf]
-* [E. Pruesse et al., SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB, Nucleic Acids Research 35, 7188–7196 (2007).](http://nar.oxfordjournals.org/content/35/21/7188.abstract) [pdf]
-* D. H. Huson, S. Mitra, H.-J. Ruscheweyh, N. Weber, S. C. Schuster, Integrative analysis of environmental sequences using MEGAN4, Genome Res 21, 1552–1560 (2011). [pdf]
-* D. H. Huson, User Manual for MEGAN V5.1.4, (2014). [pdf]
-* D. Borcard, F. Gillet, P. Legendre, Numerical Ecology with R (Springer, 2011).
-* P. Legendre, L. Legendre, Numerical Ecology (Elsevier, 2012).
-* R. Suzuki, H. Shimodaira, Pvclust: an R package for assessing the uncertainty in hierarchical clustering, Bioinformatics 22, 1540–1542 (2006). [pdf]
-* B. Efron, E. Halloran, S. Holmes, Bootstrap confidence levels for phylogenetic trees, Proceedings of the National Academy of Sciences 93, 13429–13434 (1996). [pdf]
-* L. Wilkinson, D. Wills, D. Rope, A. Norton, R. Dubbs, The Grammar of Graphics (Springer, 2006).
+* [N. R. Pace, A Molecular View of Microbial Diversity and the Biosphere, Science 276, 734–740 (1997).](http://www.ncbi.nlm.nih.gov/pubmed/9115194) [pdf](../raw/master/taxonomic_analysis/papers/Science_1997_Pace.pdf)
+* [Ciccarelli et al. Toward Automatic Reconstruction of a Highly Resolved Tree of Life. Science. (2006)](http://www.ncbi.nlm.nih.gov/pubmed/16513982) [pdf](../raw/master/taxonomic_analysis/papers/Science_2006_Ciccarelli.pdf)
+* [D. H. Huson, A. F. Auch, J. Qi, S. C. Schuster, MEGAN analysis of metagenomic data, Genome Res 17, 377–386 (2007).](http://www.ncbi.nlm.nih.gov/pubmed/17255551) [pdf](../raw/master/taxonomic_analysis/papers/Genome_Res_2007_Huson.pdf)
+* [T. Z. DeSantis et al., Greengenes, a chimera-checked 16S rRNA gene database and workbench compatible with ARB, Appl. Environ. Microbiol. 72, 5069–5072 (2006).](http://www.ncbi.nlm.nih.gov/pubmed/16820507) [pdf](../raw/master/taxonomic_analysis/papers/Appl_Environ_Microbiol_2006_DeSantis.pdf)
+* [E. Pruesse et al., SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB, Nucleic Acids Research 35, 7188–7196 (2007).](http://nar.oxfordjournals.org/content/35/21/7188.abstract) [pdf](../raw/master/taxonomic_analysis/papers/Nucleic_Acids_Research_2007_Pruesse.pdf)
+* D. H. Huson, S. Mitra, H.-J. Ruscheweyh, N. Weber, S. C. Schuster, Integrative analysis of environmental sequences using MEGAN4, Genome Res 21, 1552–1560 (2011). [pdf](../raw/master/taxonomic_analysis/papers/Genome_Res_2011_Huson.pdf)
+* D. H. Huson, User Manual for MEGAN V5.1.4, (2014). [pdf](../raw/master/taxonomic_analysis/papers/megan5_manual.pdf)
+* [D. Borcard, F. Gillet, P. Legendre, Numerical Ecology with R (Springer, 2011).](http://www.amazon.ca/Numerical-Ecology-R-Daniel-Borcard/dp/1441979751/ref=sr_1_1?s=books&ie=UTF8&qid=1391895419&sr=1-1&keywords=Numerical+Ecology+in+R)
+* [P. Legendre, L. Legendre, Numerical Ecology (Elsevier, 2012).](http://www.amazon.ca/Numerical-Ecology-Pierre-Legendre/dp/0444538682/ref=dp_ob_title_bk)
+* [R. Suzuki, H. Shimodaira, Pvclust: an R package for assessing the uncertainty in hierarchical clustering, Bioinformatics 22, 1540–1542 (2006).](http://bioinformatics.oxfordjournals.org/content/22/12/1540.full) [pdf](../raw/master/taxonomic_analysis/papers/Bioinformatics_2006_Suzuki.pdf)
+* [B. Efron, E. Halloran, S. Holmes, Bootstrap confidence levels for phylogenetic trees, Proceedings of the National Academy of Sciences 93, 13429–13434 (1996).](http://www.pnas.org/content/93/23/13429.full) [pdf](../raw/master/taxonomic_analysis/papers/Proceedings_of_the_National_Academy_of_Sciences_1996_Efron.pdf)
+* [L. Wilkinson, D. Wills, D. Rope, A. Norton, R. Dubbs, The Grammar of Graphics (Springer, 2006).](http://www.amazon.com/Grammar-Graphics-Statistics-Computing/dp/0387245448)
