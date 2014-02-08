@@ -1,23 +1,23 @@
 In this portion of the tutorial we will focus on the taxonomic output of MetaPathways. We are going to focus on three specific taxonomic outputs of MetaPathways and their use in conjunction with the [Metagenome Analyzer software (MEGAN)](http://ab.inf.uni-tuebingen.de/software/megan/), as well as downstream analyses in the R statistical environment. 
 
-## Tutorial Goals:
+### Tutorial Goals:
 
 1. Understand the basic background of the taxonomic signal related to the 16S rRNA, Clusters of Orthologous Genes (COGs), and MEGAN taxonomy.
 2. Be able to prime taxonomic search results from MetaPathways for analysis in MEGAN via some convenient python scripts
 3. Understand the declination of taxonomy in MEGAN and its ability to export samples
 4. Basics of downstream hierarchical clustering in the R statistical environment.
 
-## Prerequisites
+### Prerequisites
 
 * Install MEGAN - <http://ab.inf.uni-tuebingen.de/software/megan5/>
 * Install R Studio - <http://www.rstudio.com/>
 
-## Downloads
+### Downloads
 
 * Slides
 * Complete R Script (mp_tutorial_taxonomic_analysis.R)
 
-## Taxonomic Annotation Methods
+### Taxonomic Annotation Methods
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. 
 
@@ -44,7 +44,7 @@ Some functional protein annotations are have enough specificity to a particular 
 
 ![../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png](../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png)
 
-## Priming MetaPathways output for MEGAN
+### Priming MetaPathways output for MEGAN
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. Search hits can be imported into MEGAN in the following comma-separated format
 ```
 read, identity, score
@@ -52,7 +52,7 @@ read_001, Proteobacteria, 100
 ```
 where the `read`, `identity`, and `score` positions represent the original DNA read identifier, the taxonomic annotation, and the search score, respectively.
 
-#### Silva and Greengenes Outputs
+###### Silva and Greengenes Outputs
 The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output results/rRNA folder taking the form of: `xxxxxxx.rRNAfile`
 
 The script [metapathways_rRNA_to_megan.py]() has been implemented to reformat taxonomic files. Example usage is as follows:
@@ -64,7 +64,7 @@ where the `-i`, `-o` specify multiple input files and an output directory, while
 metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*silva* -o . --dsv
 ```
 
-##### A Note on Unix Command-line file globs 
+####### A Note on Unix Command-line file globs 
 Often scripts will accept one or many files as input. On the unix command line, this is done via 'glob' pattern matching. The `*` character specifies any set of characters. So in a directory with files: `file1.txt`, `file2.txt`, and `file3.txt`, the following glob would select all three:
 ```
 file*
@@ -80,7 +80,7 @@ Since globs can get quite complicated, it can be useful to use the list command 
 ls HOT_Sanger/*/results/rRNA/*silva*
 ```
 
-#### COG Taxonomy
+###### COG Taxonomy
 
 With COG it is best to take the results from the parsed-BLAST or LAST output directly. These are located in the blast_results directory of the output and have the following file pattern
 ```
@@ -95,14 +95,14 @@ which can be though off as finding all the files containing `lastout` and ending
 I'll come up with the example.
 ```
 
-#### RefSeq Megan Taxonomy
+###### RefSeq Megan Taxonomy
 Finally we can use MEGAN in the traditional way and do the same with the RefSeq results `<sample>.refseq.[blast/last]out.parsed.txt`, also found in the `blast_results/` folder, using the `metapathways_last_to_megan.py` script.
 
 ```
 python metapathways_last_to_megan.py
 ```
 
-## Loading Results into MEGAN
+### Loading Results into MEGAN
 
 Once you have generated the megan-compatible `.megan.csv` or `.megan.dsv` files by one of the above scripts you it is a relatively simple process to load these into megan:
 ```
@@ -157,7 +157,7 @@ The read taxonomies will be extracted and placed on the NCBI Taxonomy using the 
 
 There are many analytical features of MEGAN that you can explore (e.g. microbial charts, word maps, etc.) which are all described in the MEGAN4 paper (Huson et al., 2011) as well as the MEGAN software manual.
 
-## Export Taxonomy Results from MEGAN
+### Export Taxonomy Results from MEGAN
 
 We will now describe how to extract results from MEGAN. This is particularly useful for declining the taxonomic tree before preforming a downstream analysis in a statistical environment like R
 
@@ -211,7 +211,7 @@ Bacteroidetes	 189	 129	 80	 103	 126	 237	 211
 ```
 You should now have a file that can be loaded into an R Data Frame.
 
-## Hierarchical Clustering in R
+### Hierarchical Clustering in R
 
 We will now go over the basis of hierarchical clustering your exported MEGAN file in the R Statistical Environment.
 
@@ -384,7 +384,7 @@ g # plot it, whew!
 
 It is relatively simple for R to output plots in vector-based `.pdf` and `.svg` plots which can then be prepared in a graphic design program like Adobe Illustrator to be integrated together with other figures. For instance, the bubble plot above could integrated with the bootstrapped Bray-Curtis Wald-clustering dendrogram to create a dense figure of information.
 
-## Readings & References
+### Readings & References
 * [N. R. Pace, A Molecular View of Microbial Diversity and the Biosphere, Science 276, 734–740 (1997).](http://www.ncbi.nlm.nih.gov/pubmed/9115194) [pdf]
 * [Ciccarelli et al. Toward Automatic Reconstruction of a Highly Resolved Tree of Life. Science. (2006)](http://www.ncbi.nlm.nih.gov/pubmed/16513982) [pdf] 
 * [D. H. Huson, A. F. Auch, J. Qi, S. C. Schuster, MEGAN analysis of metagenomic data, Genome Res 17, 377–386 (2007).](http://www.ncbi.nlm.nih.gov/pubmed/17255551) [pdf]
