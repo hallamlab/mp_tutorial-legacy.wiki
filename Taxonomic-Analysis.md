@@ -31,7 +31,8 @@ Traditionally, phylogenomic studies in biology have relied on differences in mor
 
 However, with the ability to examine the DNA via the development molecular sequencing techniques, certain genes were discovered to be taxonomically relevant. The most prominent of which are Ribosomal rRNA genes, which were discovered to have hyper-variable regions that could be strongly associated with taxonomic identity (Figure 1a and 1b), and were highly-conserved in terms of sequence because of the essential nature of messenger mRNA into functional proteins. From the comparison of rRNA sequences between microorganisms, a novel phylogenetic ‘tree-of-life’ emerged showing the now generally accepted three domains of life: (1) Bacteria, (2) Archaea, and (3) Eukaryotes, usurping the previous ‘five kingdom’ model, and revealing a soberingly large unexplored taxonomic diversity existing within microorganisms (Figure 1c).
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/figure_X_rRNA_tree_nh.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/figure_X_rRNA_tree_nh.png)
+![../raw/master/taxonomic_analysis/images/figure_X_rRNA_tree_nh.png](../raw/master/taxonomic_analysis/images/figure_X_rRNA_tree_nh.png)
+
 
 Figure 1: The small-subunit 16S rRNA gene is highly correlated with taxonomic signal. (a) The E. coli 16S rRNA transcript and its folding structure contains four main domains (5’, C, 3’M and 3’m) and nine hyper-variable regions (V1-V9) correspond to areas of higher mutation mutation rate relative to the rest of the molecule which can be highly correlated with taxonomy. (b) A linearized diagram of the 16S rRNA showing the relative position of the hyper variable regions and the domains. (c) By aligning rRNA sequences from multiple organisms a three-domain phylogenetic tree can be generated showing a large proportion of genetic diversity is representing by microorganisms.
 
