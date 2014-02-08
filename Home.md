@@ -25,13 +25,13 @@ Time | Topic | Speaker
 10:30 AM - 11:30 AM | Registration | Diane Fairley (<dfairley@mail.ubc.ca>)
 11:30 AM - 12:00 PM | [[Introduction|Introduction]] | Steven Hallam (<shallam@mail.ubc.ca>)
 12:00 PM - 12:45 PM | [[Overview of MetaPathways|Overview-of-MetaPathways]] | Kishori Konwar (<kishori@mail.ubc.ca>)
-12:45 - 1:30 PM | [[Taxonomic Analysis|Taxonomic-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
+12:45 - 1:30 PM | [[MetaPathways v2.0|Comparative-Analysis-with-MetaPathways-v2.0]] | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
 1:30 - 2:30 PM | Lunch Break |
-2:30 - 3:15 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
+2:30 - 3:15 PM | [[Taxonomic Analysis|Taxonomic-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 3:15 - 4:00 PM | [[MLTreeMap|MLTreeMap]] | Tyler Nelson (<tyler.nelson@alumni.ubc.ca>)
 4:00 - 4:15 PM | Coffee Break |
-4:15 - 5:00 PM | [[Comparative Analysis with MetaPathways v2.0|Comparative-Analysis-with-MetaPathways-v2.0]] | Shang-Ju (Michael) Wu (<michaeldubyu@gmail.com>)
-5:00 - 5:45 PM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
+4:15 - 5:00 PM | [[Canonical Analysis|Canonical-Analysis]] | Christopher Lawson (<clawson@civil.ubc.ca>)
+5:00 - 5:45 PM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 
 #### Day 2 (Wednesday, February 12, 2014)
 
@@ -39,7 +39,7 @@ This day will finish up highlighting MetaPathways analyses in LSC Room 1312. The
 
 Time | Topic | Speaker
 :--:|:--:|:--:
-9:00 - 9:45 AM | [[Pathway Analysis|Pathway-Analysis]] | Niels Hanson (<nielsh@mail.ubc.ca>)
+9:00 - 9:45 AM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
 9:45 - 10:30 AM | [[Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
 10:30 - 10:45 AM | Coffee Break 
 10:45 - 11:30 AM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
