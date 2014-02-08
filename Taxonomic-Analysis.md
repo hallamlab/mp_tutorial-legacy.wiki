@@ -14,8 +14,8 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 
 ### Downloads
 
-* Presentation Slides
-* Complete R Script (mp_tutorial_taxonomic_analysis.R)
+* Presentation Slides - 
+* Complete R Script - [mp_tutorial_taxonomic_analysis.R](../raw/master/taxonomic_analysis/code/mp_tutorial_taxonomic_analysis.R)
 
 ### Taxonomic Annotation Methods
 
