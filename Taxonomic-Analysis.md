@@ -340,4 +340,12 @@ plot(HOT_data.bcdist.pv_fit)
 
 ![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_boot.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_boot.png)
 
+Finally, we will look at a few methods of viewing the our taxonomic profile in relation to our clusterings. As a first attempt will use the previous `heatmap.2` function:
+```python
+my_colours <- brewer.pal(8,"Blues") # another colour scheme
+HOT_data.log <- log(HOT_data+1) # log transform
+HOT_heat <- heatmap.2(as.matrix(HOT_data.log), margin=c(14,14), col=my_colours, Colv=bc_dend, trace="none", denscol="black")
+```
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_heat_log_bray.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_heat_log_bray.png)
+
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
