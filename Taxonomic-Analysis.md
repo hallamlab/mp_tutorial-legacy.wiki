@@ -323,7 +323,7 @@ plot(HOT_data.pv_fit)
 ```
 Note that the `pvclust` function has a whole new set of defaults (see `?pvclust` in the R terminal). Unfortunately, there is no Bray-Curtis distance programmed in, but we have written a function `pvclust_bcdist.R` that quickly adds it as the function using `hclust` under the hood.
 
-```
+```python
 library("devtools") # used to source functions from the internet
 source_url('http://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/code/pvclust_bcdist.R')
 # alternatively, you might want to download the above function and load using source()
@@ -331,6 +331,7 @@ source_url('http://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analy
 HOT_data.bcdist.pv_fit <- pvclust(HOT_data, method.hclust="ward", method.dist="bray–curtis", n=1000)
 plot(HOT_data.bcdist.pv_fit)
 ```
+
 
 
 
