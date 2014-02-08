@@ -7,7 +7,7 @@ The Tutorial will be taking place at the February 11-13, 2014 at the [Life Scien
 * **By Bus**: Most East-West Vancouver Buses head to UBC. Popular ones include #99, #49, #41, #33, #25, #4, and more. See the Translink website for more information [http://www.translink.ca/](http://www.translink.ca/).
 
 ### Schedule
-The MetaPathways Tutorial sessions will take place February 11 and 12, 2014 at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC). Unless otherwise specified, events are held in LSC Room 1312.
+The MetaPathways Tutorial sessions will take place February 11 and 12, 2014 at the Life Sciences Centre at UBC (2350 Health Sciences Mall, UBC). Unless otherwise specified, events are held in **LSC Room 1312**.
 
 #### Day 1 (Tuesday, February 11, 2014)
 
