@@ -1,6 +1,6 @@
 In this portion of the tutorial we will focus on the taxonomic output of MetaPathways. We are going to focus on three specific taxonomic outputs of MetaPathways and their use in conjunction with the [Metagenome Analyzer software (MEGAN)](http://ab.inf.uni-tuebingen.de/software/megan/), as well as downstream analyses in the R statistical environment. 
 
-Goals of this section are:
+## Tutorial Goals:
 
 1. Understand the basic background of the taxonomic signal related to the 16S rRNA, Clusters of Orthologous Genes (COGs), and MEGAN taxonomy.
 2. Be able to prime taxonomic search results from MetaPathways for analysis in MEGAN via some convenient python scripts
@@ -46,7 +46,7 @@ While the ribosomal rRNA genes are the most common and widely-accepted method fo
 
 Some functional protein annotations are have enough specificity to a particular taxonomy. However, because of the coding variability that exists within functional protein sequences, this kind of taxonomy analysis is highly variable and prone to error. One metagenomic read is likely to have homology functional sequences from a variety of genomes.  However, because this method uses a large breadth of genes to infer taxonomy, its is possible detect a taxonomy in metagenomic samples outside of the specifically identified marker genes directly to metagenomes. To protect against its variability, the taxonomic signal of many hits to an individual read are collapsed to their lowest common ancestor (LCA) on the NCBI Taxonomy phylogenetic ‘tree-of-life.’ This LCA algorithm is the central method incorporated into the highly popular Metagenome Analyzer (MEGAN) software. A slightly tempered version of the LCA method based on similarity of the top-two BLAST hits is the default ‘MEGAN taxonomy’ method, and is currently one of the most popular ways to extract taxonomic signal from a metagenome (**Figure 2b**).
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png)
+![../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png](../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png)
 
 ## Priming MetaPathways output for MEGAN
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. Search hits can be imported into MEGAN in the following comma-separated format
@@ -125,15 +125,15 @@ head 1_upper_euphotic.refseq.blastout.parsed.txt.megan.csv
 
 * Start MEGAN and select File > Import CSV Format...
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_1.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_1.png)
+![../raw/master/taxonomic_analysis/images/megan_import_1.png](../raw/master/taxonomic_analysis/images/megan_import_1.png)
 
 * At the options window select "Read, Class, Score", ensure that the separator is set to "Comma", and that the Taxonomy classification is checked
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_2.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_2.png)
+![../raw/master/taxonomic_analysis/images/megan_import_2.png](../raw/master/taxonomic_analysis/images/megan_import_2.png)
 
 * MEGAN will now ask you for LCA Parameters:
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_3.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_3.png)
+![../raw/master/taxonomic_analysis/images/megan_import_3.png](../raw/master/taxonomic_analysis/images/megan_import_3.png)
 
 `Min Support` - refers to the minimum number of reads associated with a taxa before LCA is applied
 
@@ -145,19 +145,19 @@ Note: When using with 16S data it might be advisable to set minimal Support but 
 
 The read taxonomies will be extracted and placed on the NCBI Taxonomy using the specified LCA parameters. In order to compare **multiple samples** repeat the above process until all the samples you want to compare are loaded; you should have multiple windows cluttering up your screen:
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_4.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_4.png)
+![../raw/master/taxonomic_analysis/images/megan_import_4.png](../raw/master/taxonomic_analysis/images/megan_import_4.png)
 
 * to create a combined tree, navigate to the menu options > compare
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_5.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_5.png)
+![../raw/master/taxonomic_analysis/images/megan_import_5.png](../raw/master/taxonomic_analysis/images/megan_import_5.png)
 
 * select the samples you want to compare. Note that you can arrange, normalize, or merge samples at this point
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_6.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_6.png)
+![../raw/master/taxonomic_analysis/images/megan_import_6.png](../raw/master/taxonomic_analysis/images/megan_import_6.png)
 
 * you should now have a combined tree with multiple samples being visualized at each node, there are a number of options to display which is worth your time exploring
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_7.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_7.png)
+![../raw/master/taxonomic_analysis/images/megan_import_7.png](../raw/master/taxonomic_analysis/images/megan_import_7.png)
 
 There are many analytical features of MEGAN that you can explore (e.g. microbial charts, word maps, etc.) which are all described in the MEGAN4 paper (Huson et al., 2011) as well as the MEGAN software manual.
 
@@ -169,23 +169,23 @@ We will now describe how to extract results from MEGAN. This is particularly use
 
 * Select the nodes you want to extract reads from using the Select menu. Popular ideas are to select All leaves, to extract all reads from all samples the level of the tree you just declined.
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_1.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_1.png)
+![../raw/master/taxonomic_analysis/images/megan_export_1.png](../raw/master/taxonomic_analysis/images/megan_export_1.png)
 
 * Next, use the File > Export > CSV Format... command
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_2.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_2.png)
+![../raw/master/taxonomic_analysis/images/megan_export_2.png](../raw/master/taxonomic_analysis/images/megan_export_2.png)
 
 * Select the format taxon-name, count(s)
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_3.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_3.png)
+![../raw/master/taxonomic_analysis/images/megan_export_3.png](../raw/master/taxonomic_analysis/images/megan_export_3.png)
 
 * Choose your separator (tab is preferred)
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_4.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_4.png)
+![../raw/master/taxonomic_analysis/images/megan_export_4.png](../raw/master/taxonomic_analysis/images/megan_export_4.png)
 
 * Create an informative file name (perhaps labeled with the suffix `tsv.txt`) and save to convenient location on your hard disk, we will be accessing this file later for downstream analysis
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_5.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_5.png)
+![../raw/master/taxonomic_analysis/images/megan_export_5.png](../raw/master/taxonomic_analysis/images/megan_export_5.png)
 
 * Check out your extracted file and note that it is a matrix of read counts for each sample, declined to the appropreate taxonomy on the vertical axis with values separated by tabs.
 ```
@@ -273,7 +273,7 @@ HOT_data.euclid.fit <- hclust(HOT_data.t.dist)
 plot(HOT_data.euclid.fit, main="Distance: Euclidian, Clustering:Complete")
 ```
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering.png)
+![../raw/master/taxonomic_analysis/images/euclidian_clustering.png](../raw/master/taxonomic_analysis/images/euclidian_clustering.png)
 
 Note that you can generally add a tile to anything using the `main=` option.
 
@@ -287,7 +287,7 @@ HOT_data.bcdist.ward.fit <- hclust(HOT_data.t.bcdist, method="ward")
 plot(HOT_data.bcdist.ward.fit, main="Distance: Bray-Curtis, Clustering:Ward's")
 ```
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering.png)
+![../raw/master/taxonomic_analysis/images/bray_ward_clustering.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering.png)
 
 A good way to visualize these distance matrices and assess via the `heatmap.2()` function in the `gplots` package:
 
@@ -299,7 +299,7 @@ my_colours <- brewer.pal(8,"GnBu") # my colours
 heatmap.2(as.matrix(HOT_data.t.dist), margin=c(14,14), Rowv=euclid_dend, Colv=euclid_dend, col=my_colours, trace="none", denscol="black")
 ```
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png)
+![../raw/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png](../raw/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png)
 
 Here is our first one of our complicated R calls. The function `heatmap.2()` has a bunch of features, and we are forced to use them because the defaults are not so great. We'll mention our changes here, but a full listing of all the options can be found by typeing `?heatmap.2` in the R terminal:
 
@@ -323,7 +323,7 @@ my_bc_colours <- brewer.pal(8,"BuPu") # my colours
 heatmap.2(as.matrix(HOT_data.t.bcdist), margin=c(14,14), Rowv=bc_dend, Colv=bc_dend, col=my_bc_colours, trace="none", denscol="black")
 ```
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png)
+![../raw/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png)
 
 One other issue with clustering is its stability which can be assessed by a Monte Carlo subsampling technique known as bootstrapping in order to obtain empirical _p_-values. This can be done with the r package `pvclust`. You must also specify a number of bootstraps with the `n` parameter, usually 1000 is adequate, but it may take a few minutes for your computer to complete the clustering
 ```python
@@ -332,7 +332,7 @@ HOT_data.pv_fit <- pvclust(HOT_data, method.hclust="complete", method.dist="eucl
 plot(HOT_data.pv_fit)
 ```
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering_boot.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering_boot.png)
+![../raw/master/taxonomic_analysis/images/bray_ward_clustering_boot.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering_boot.png)
 
 P-values are reported at each node of the tree in two varieties Approximately Unbiased (AU) in Red and Bootstrapped P-values (BP) in green. Generally the AU values are preferred, but there are cases where this is not all ways the case (Suzuki, 2006).
 Note that the `pvclust` function has a whole new set of defaults (see `?pvclust` in the R terminal). Unfortunately, there is no Bray-Curtis distance programmed in, but we have written a function `pvclust_bcdist.R` that quickly adds it as the function using `hclust` under the hood.
@@ -346,7 +346,7 @@ HOT_data.bcdist.pv_fit <- pvclust(HOT_data, method.hclust="ward", method.dist="b
 plot(HOT_data.bcdist.pv_fit)
 ```
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_boot.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_boot.png)
+![../raw/master/taxonomic_analysis/images/euclidian_clustering_boot.png](../raw/master/taxonomic_analysis/images/euclidian_clustering_boot.png)
 
 Finally, we will look at a few methods of viewing the our taxonomic profile in relation to our clusterings. As a first attempt will use the previous `heatmap.2` function:
 ```python
@@ -354,7 +354,7 @@ my_colours <- brewer.pal(8,"Blues") # another colour scheme
 HOT_data.log <- log(HOT_data+1) # log transform
 HOT_heat <- heatmap.2(as.matrix(HOT_data.log), margin=c(14,14), col=my_colours, Colv=bc_dend, trace="none", denscol="black")
 ```
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_heat_log_bray.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_heat_log_bray.png)
+![../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png](../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png)
 
 Note that here we applied a log transform to pull in in the large values found in _Proteobacteria_. Data transforms are another thing to think about in terms of scaling, centring and relativizing count data, the outcome is very case dependant. However, taking a simple monotone transforms, like the log and square root,  are generally a good procedure to deal with overly large values. Chris will discuss some other transforms later in his talk on [[Canonical Analysis]].
 
@@ -384,6 +384,6 @@ g <- g + theme_bw() # use a white background
 g <- g + theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) # rotate and centre labels
 g # plot it, whew!
 ```
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_bubble_log_bray.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_bubble_log_bray.png)
+![../raw/master/taxonomic_analysis/images/HOT_bubble_log_bray.png](../raw/master/taxonomic_analysis/images/HOT_bubble_log_bray.png)
 
 It is relatively simple for R to output plots in vector-based `.pdf` and `.svg` plots which can then be prepared in a graphic design program like Adobe Illustrator to be integrated together with other figures. For instance, the bubble plot above could integrated with the bootstrapped Bray-Curtis Wald-clustering dendrogram to create a dense figure of information.
