@@ -15,6 +15,8 @@ Goals of this section are:
 * [E. Pruesse et al., SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB, Nucleic Acids Research 35, 7188–7196 (2007).](http://nar.oxfordjournals.org/content/35/21/7188.abstract) [pdf]
 * D. H. Huson, S. Mitra, H.-J. Ruscheweyh, N. Weber, S. C. Schuster, Integrative analysis of environmental sequences using MEGAN4, Genome Res 21, 1552–1560 (2011). [pdf]
 * D. H. Huson, User Manual for MEGAN V5.1.4, (2014). [pdf]
+* R. Suzuki, H. Shimodaira, Pvclust: an R package for assessing the uncertainty in hierarchical clustering, Bioinformatics 22, 1540–1542 (2006).
+* B. Efron, E. Halloran, S. Holmes, Bootstrap confidence levels for phylogenetic trees, Proceedings of the National Academy of Sciences 93, 13429–13434 (1996).
 
 ## Taxonomic Annotation Methods
 
@@ -321,6 +323,10 @@ library(pvclust)
 HOT_data.pv_fit <- pvclust(HOT_data, method.hclust="complete", method.dist="euclidian", n=1000) # in this case no transform is need
 plot(HOT_data.pv_fit)
 ```
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering_boot.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering_boot.png)
+
+P-values are reported at each node of the tree in two varieties Approximately Unbiased (AU) in Red and Bootstrapped P-values (BP) in green. Generally the AU values are preferred, but there are cases where this is not all ways the case (Suzuki, 2006).
 Note that the `pvclust` function has a whole new set of defaults (see `?pvclust` in the R terminal). Unfortunately, there is no Bray-Curtis distance programmed in, but we have written a function `pvclust_bcdist.R` that quickly adds it as the function using `hclust` under the hood.
 
 ```python
@@ -332,7 +338,6 @@ HOT_data.bcdist.pv_fit <- pvclust(HOT_data, method.hclust="ward", method.dist="b
 plot(HOT_data.bcdist.pv_fit)
 ```
 
-
-
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_boot.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_boot.png)
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
