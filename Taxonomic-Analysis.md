@@ -267,7 +267,7 @@ plot(HOT_data.euclid.fit, main="Distance: Euclidian, Clustering:Complete")
 
 Note that you can generally add a tile to anything using the `main=` option.
 
-* The default clustering method is called complete, will not labour upon the choice too much, however, it is important and widely researched area within statistical analysis, there exist a wide variety of distances, similarity metrics, and clustering methods to use for different occasions. A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
+* The default clustering method is called complete, will not labour upon the choice too much, however, it is important and widely researched area within statistical analysis, there exist a wide variety of distances, similarity metrics, and clustering methods to use for different occasions (See Chapters 3 and 4 of [_Numerical Ecology with R_](http://www.springer.com/statistics/life+sciences,+medicine+%26+health/book/978-1-4419-7975-9) or Chapter 8 of [_Numerical Ecology_](https://www.elsevier.com/books/numerical-ecology/legendre/978-0-444-53868-0), both by Legendre et al.). A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
 
 ```python
 try(library("ecodist"), install.packages("ecodist")) # try load, otherwise install
@@ -284,9 +284,54 @@ A good way to visualize these distance matrices and assess via the `heatmap.2()`
 ```python
 library("gplots")
 library("RColorBrewer") # for colours
-
-heatmap.2(as.matrix(HOT_data.t.dist), margin=c(14,14), Rowv=as.dendrogram(HOT_data.euclid.fit), Colv=as.dendrogram(HOT_data.euclid.fit), col=brewer.pal(8,"GnBu"), trace="none", denscol="black",
-main="Heatmap of Euclidian Distances with Complete Clustering")
+euclid_dend <- as.dendrogram(HOT_data.euclid.fit) # get ordering for heatmap
+my_colours <- brewer.pal(8,"GnBu") # my colours
+heatmap.2(as.matrix(HOT_data.t.dist), margin=c(14,14), Rowv=euclid_dend, Colv=euclid_dend, col=my_colours, trace="none", denscol="black")
 ```
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png)
+
+Here is our first one of our complicated R calls. The function `heatmap.2()` has a bunch of features, and we are forced to use them because the defaults are not so great. We'll mention our changes here, but a full listing of all the options can be found by typeing `?heatmap.2` in the R terminal:
+
+`as.matrix(HOT_data.t.dist)` - `heatmap.2` only accepts things in 'matrix' format, not Data Frames, so we have to do a quick cast using the `as.matrix()` function
+
+`margin=c(14,14)` - the defaults don't plot well by default so we have to shift them by an amount in x and y directions (this could change depending on your machine's setup)
+
+`Rowv` and `Colv` - by default Euclidian distance and complete clustering will be used, but if you want to override this functionality you can specify the clustering on both the x and y axes using the `as.dendrogram()` function on your fit object, e.g., `euclid_dend <- as.dendrogram(HOT_data.euclid.fit)` above.
+
+`col` - many function in R use the `col` option to specify a colours as a vector of strings containing colour keywords, or to be more specific using hexadecimal keyword to specify the amount of red, green, and blue components. Cynthia Brewer has famously developed an excellent set of defaults called [ColorBrewer](http://colorbrewer2.org/) which we can take advantage of using the `brewer.pal` function from the `RColorBrewer` package.
+
+`denscol` - the default colour is hard to see
+
+`trace` - line statistic that is not immediately useful to the plot
+
+We can also make a similar plot for the Bray-Curtis and Ward clustering. To differentate them I changed the colouring scheme.
+
+```python
+bc_dend <- as.dendrogram(HOT_data.bcdist.ward.fit) # get ordering for heatmap
+my_bc_colours <- brewer.pal(8,"BuPu") # my colours
+heatmap.2(as.matrix(HOT_data.t.bcdist), margin=c(14,14), Rowv=bc_dend, Colv=bc_dend, col=my_bc_colours, trace="none", denscol="black")
+```
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png)
+
+One other issue with clustering is its stability which can be assessed by a Monte Carlo subsampling technique known as bootstrapping in order to obtain empirical _p_-values. This can be done with the r package `pvclust`. You must also specify a number of bootstraps with the `n` parameter, usually 1000 is adequate, but it may take a few minutes for your computer to complete the clustering
+```python
+library(pvclust)
+HOT_data.pv_fit <- pvclust(HOT_data, method.hclust="complete", method.dist="euclidian", n=1000) # in this case no transform is need
+plot(HOT_data.pv_fit)
+```
+Note that the `pvclust` function has a whole new set of defaults (see `?pvclust` in the R terminal). Unfortunately, there is no Bray-Curtis distance programmed in, but we have written a function `pvclust_bcdist.R` that quickly adds it as the function using `hclust` under the hood.
+
+```
+library("devtools") # used to source functions from the internet
+source_url('http://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/code/pvclust_bcdist.R')
+# alternatively, you might want to download the above function and load using source()
+# e.g. source('/where/I/downloaded/pvclust_bcdist.R')
+HOT_data.bcdist.pv_fit <- pvclust(HOT_data, method.hclust="ward", method.dist="bray–curtis", n=1000)
+plot(HOT_data.bcdist.pv_fit)
+```
+
+
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
