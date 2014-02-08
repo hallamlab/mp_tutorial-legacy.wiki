@@ -84,7 +84,7 @@ python metapathways_cog_to_megan.py -i <output>/*/blast_results/*lastout*.parsed
 ```
 which can be though off as finding all the files containing `lastout` and ending in `.parsed.txt` and creating files in my current directory (aka `.`). As a practical example, we can use the HOT data again:
 ```
-
+I'll come up with the example.
 ```
 
 #### RefSeq Megan Taxonomy
