@@ -13,6 +13,8 @@ Goals of this section are:
 * [D. H. Huson, A. F. Auch, J. Qi, S. C. Schuster, MEGAN analysis of metagenomic data, Genome Res 17, 377–386 (2007).](http://www.ncbi.nlm.nih.gov/pubmed/17255551) [pdf]
 * [T. Z. DeSantis et al., Greengenes, a chimera-checked 16S rRNA gene database and workbench compatible with ARB, Appl. Environ. Microbiol. 72, 5069–5072 (2006).](http://www.ncbi.nlm.nih.gov/pubmed/16820507) [pdf]
 * [E. Pruesse et al., SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB, Nucleic Acids Research 35, 7188–7196 (2007).](http://nar.oxfordjournals.org/content/35/21/7188.abstract) [pdf]
+* D. H. Huson, S. Mitra, H.-J. Ruscheweyh, N. Weber, S. C. Schuster, Integrative analysis of environmental sequences using MEGAN4, Genome Res 21, 1552–1560 (2011). [pdf]
+* D. H. Huson, User Manual for MEGAN V5.1.4, (2014). [pdf]
 
 ## Taxonomic Annotation Methods
 
@@ -121,9 +123,85 @@ head 1_upper_euphotic.refseq.blastout.parsed.txt.megan.csv
 
 * MEGAN will now ask you for LCA Parameters:
 
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_3.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_3.png)
+
 `Min Support` - refers to the minimum number of reads associated with a taxa before LCA is applied
+
 `Min Score` - refers to the minimum BLAST/LAST score required to associate a read with a specific taxa
+
 `Top Percent` - if two reads are found with the same taxonomy are within this percentage of each other LCA will be calculated just using these two reads
+
+The read taxonomies will be extracted and placed on the NCBI Taxonomy using the specified LCA parameters. In order to compare **multiple samples** repeat the above process until all the samples you want to compare are loaded; you should have multiple windows cluttering up your screen:
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_4.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_4.png)
+
+* to create a combined tree, navigate to the menu options > compare
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_5.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_5.png)
+
+* select the samples you want to compare. Note that you can arrange, normalize, or merge samples at this point
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_6.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_6.png)
+
+* you should now have a combined tree with multiple samples being visualized at each node, there are a number of options to display which is worth your time exploring
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_7.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_import_7.png)
+
+There are many analytical features of MEGAN that you can explore (e.g. microbial charts, word maps, etc.) which are all described in the MEGAN4 paper (Huson et al., 2011) as well as the MEGAN software manual.
+
+## Export Taxonomy Results from MEGAN
+
+We will now describe how to extract results from MEGAN. This is particularly useful for declining the taxonomic tree before preforming a downstream analysis in a statistical environment like R
+
+* First, decline the taxonomy to your desired level using the the Tree > Collapse at Level (e.g., phylum or class) or right-click options to uncollapse a given node (e.g., expand _proteobacteria_ to the _alpha-_, _beta-_, _gamma-_, and _delta-_ subgroups).
+
+* Select the nodes you want to extract reads from using the Select menu. Popular ideas are to select All leaves, to extract all reads from all samples the level of the tree you just declined.
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_1.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_1.png)
+
+* Next, use the File > Export > CSV Format... command
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_2.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_2.png)
+
+* Select the format taxon-name, count(s)
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_3.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_3.png)
+
+* Choose your separator (tab is preferred)
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_4.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_4.png)
+
+* Create an informative file name (perhaps labeled with the suffix `tsv.txt`) and save to convenient location on your hard disk, we will be accessing this file later for downstream analysis
+
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_5.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/megan_export_5.png)
+
+* Check out your extracted file and note that it is a matrix of read counts for each sample, declined to the appropreate taxonomy on the vertical axis with values separated by tabs.
+```
+nielsh$ head HOT_megan_table.txt 
+#Datasets	 1_upper_euphotic.refseq.blastout.parsed.txt	 6_upper_euphotic.refseq.blastout.parsed.txt	 2_chlorophyllmax.refseq.blastout.parsed.txt	 3_below_euphotic.refseq.blastout.parsed.txt	 5_uppermesopelagic.refseq.blastout.parsed.txt	 7_omz.refseq.blastout.parsed.txt	 4_deepabyss.refseq.blastout.parsed.txt
+Actinobacteria <phylum>	 173	 271	 194	 181	 349	 299	 252
+Aquificae <phylum>	 0	 0	 0	 0	 0	 7	 5
+Armatimonadetes	 0	 0	 0	 7	 6	 0	 6
+Bacteroidetes	 189	 129	 80	 103	 126	 237	 211
+Chlorobi	 6	 0	 7	 9	 6	 18	 16
+Ignavibacteriae	 0	 0	 0	 0	 9	 12	 10
+Lentisphaerae	 6	 0	 0	 0	 0	 13	 9
+Verrucomicrobia	 139	 245	 112	 159	 240	 252	 279
+Chloroflexi <phylum>	 96	 11	 71	 331	 282	 284	 771
+```
+This format is called the **long table** format, where variables are placed both vertically and horizontally. We will discuss this in more detail later in the [[Introduction to Downstream Analysis in R]] tutorial.
+
+* There is one small change that has to be made to this file to improve its read-ability in R. Remove the `#Datasets` tag in the corner and replace the text with `taxa` using your favourite text editor
+
+e.g.
+```
+taxa	 1_upper_euphotic.refseq.blastout.parsed.txt	 6_upper_euphotic.refseq.blastout.parsed.txt	 2_chlorophyllmax.refseq.blastout.parsed.txt	 3_below_euphotic.refseq.blastout.parsed.txt	 5_uppermesopelagic.refseq.blastout.parsed.txt	 7_omz.refseq.blastout.parsed.txt	 4_deepabyss.refseq.blastout.parsed.txt
+Actinobacteria <phylum>	 173	 271	 194	 181	 349	 299	 252
+Aquificae <phylum>	 0	 0	 0	 0	 0	 7	 5
+Armatimonadetes	 0	 0	 0	 7	 6	 0	 6
+Bacteroidetes	 189	 129	 80	 103	 126	 237	 211
+```
+You should now have a file that can be loaded into an R Data Frame.
 
 When dealing with 16S data it might be advisable to set the Min
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
