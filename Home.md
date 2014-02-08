@@ -48,9 +48,10 @@ This concludes the official tutorial sessions and virtual component of the event
 
 Time | Room |Topic | Speaker
 :--:|:--:|:--:|:--:
-1:00 - 4:00 PM | LSC Room 1410 | Break-out Session II | Steven Hallam (<shallam@mail.ubc.ca>)
-4:00 - 5:00 PM | LSC Room 1410 | Break-out presentations |
-5:00b- 5:15 PM | LSC Room 1410 | Debrief and Discuss | Steven Hallam (<shallam@mail.ubc.ca>)
+1:00 - 2:30 PM | LSC Room 1410 | Break-out Session II | Steven Hallam (<shallam@mail.ubc.ca>)
+2:30 - 2:45 PM | | Break | 
+2:45 - 5:00 PM | LSC Room 1410 | Break-out Session III |
+5:00 - 5:45 PM | LSC Room 1410 | Break-out presentations | Steven Hallam (<shallam@mail.ubc.ca>)
 
 Optional social dinner at 7:00pm. Details TBA.
 
