@@ -57,7 +57,7 @@ Optional social dinner at 7:00pm. Details TBA.
 
 #### Day 3 (Thursday, February 13, 2014)
 
-This day will focus on the discussion of the Coal-Bed manuscript. Coffee will be provided.
+This day will focus on the discussion of the Coal Bed and other manuscripts. Coffee will be provided.
 
 Time | Room | Contact
 :--:|:--:|:--:
