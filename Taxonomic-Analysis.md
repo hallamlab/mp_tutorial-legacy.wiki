@@ -15,8 +15,11 @@ Goals of this section are:
 * [E. Pruesse et al., SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB, Nucleic Acids Research 35, 7188–7196 (2007).](http://nar.oxfordjournals.org/content/35/21/7188.abstract) [pdf]
 * D. H. Huson, S. Mitra, H.-J. Ruscheweyh, N. Weber, S. C. Schuster, Integrative analysis of environmental sequences using MEGAN4, Genome Res 21, 1552–1560 (2011). [pdf]
 * D. H. Huson, User Manual for MEGAN V5.1.4, (2014). [pdf]
+* D. Borcard, F. Gillet, P. Legendre, Numerical Ecology with R (Springer, 2011).
+* P. Legendre, L. Legendre, Numerical Ecology (Elsevier, 2012).
 * R. Suzuki, H. Shimodaira, Pvclust: an R package for assessing the uncertainty in hierarchical clustering, Bioinformatics 22, 1540–1542 (2006).
 * B. Efron, E. Halloran, S. Holmes, Bootstrap confidence levels for phylogenetic trees, Proceedings of the National Academy of Sciences 93, 13429–13434 (1996).
+* L. Wilkinson, D. Wills, D. Rope, A. Norton, R. Dubbs, The Grammar of Graphics (Springer, 2006).
 
 ## Taxonomic Annotation Methods
 
@@ -269,7 +272,7 @@ plot(HOT_data.euclid.fit, main="Distance: Euclidian, Clustering:Complete")
 
 Note that you can generally add a tile to anything using the `main=` option.
 
-* The default clustering method is called complete, will not labour upon the choice too much, however, it is important and widely researched area within statistical analysis, there exist a wide variety of distances, similarity metrics, and clustering methods to use for different occasions (See Chapters 3 and 4 of [_Numerical Ecology with R_](http://www.springer.com/statistics/life+sciences,+medicine+%26+health/book/978-1-4419-7975-9) or Chapter 8 of [_Numerical Ecology_](https://www.elsevier.com/books/numerical-ecology/legendre/978-0-444-53868-0), both by Legendre et al.). A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
+* The default clustering method is called complete, will not labour upon the choice too much, however, it is important and widely researched area within statistical analysis, there exist a wide variety of distances, similarity metrics, and clustering methods to use for different occasions (See Chapters 3 and 4 of [_Numerical Ecology with R_](http://www.springer.com/statistics/life+sciences,+medicine+%26+health/book/978-1-4419-7975-9) or Chapter 8 of [_Numerical Ecology_](https://www.elsevier.com/books/numerical-ecology/legendre/978-0-444-53868-0), by Borcard et al. (2011) and Legendre et al. (2012), respectively. A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
 
 ```python
 try(library("ecodist"), install.packages("ecodist")) # try load, otherwise install
@@ -347,5 +350,36 @@ HOT_data.log <- log(HOT_data+1) # log transform
 HOT_heat <- heatmap.2(as.matrix(HOT_data.log), margin=c(14,14), col=my_colours, Colv=bc_dend, trace="none", denscol="black")
 ```
 ![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_heat_log_bray.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_heat_log_bray.png)
+
+Note that here we applied a log transform to pull in in the large values found in _Proteobacteria_. Data transforms are another thing to think about in terms of scaling, centring and relativizing count data, the outcome is very case dependant. However, taking a simple monotone transforms, like the log and square root,  are generally a good procedure to deal with overly large values. Chris will discuss some other transforms later in his talk on [[Canonical Analysis]].
+
+Finally another visualization R package that is becoming popular ggplot2 (http://ggplot2.org/, <http://docs.ggplot2.org/>), based on the principles outlined in the Grammar of Graphics (Wilkinson et al., 2006). This package is extremely powerful, but also very complicated to use. We will aspects of it in more detail in [[Introduction to Downstream Analysis in R]] on Wednesday.
+
+```python
+library(ggplot2)
+library(reshape2) # transform our Data from wide to long format
+HOT_data.log$taxa = rownames(HOT_data.log) # add taxa from rownames to Data Frame
+HOT_data.log.m <- melt(HOT_data.log)
+colnames(HOT_data.log.m)[2] = "sample" # rename variable column to sample
+
+# in order to plot things in properly, the order of each variable has to be explicitly set
+name_order <- HOT_data.bcdist.ward.fit$labels[HOT_data.bcdist.ward.fit$order] # get order of samples from clustering
+HOT_data.log.m$sample <- factor(HOT_data.log.m$sample, levels=name_order) # set order of samples
+HOT_data.log.m$taxa <- factor(HOT_data.log.m$taxa, levels=unique(HOT_data.log.m$taxa)) # set order of taxa
+
+# cut bray-curtis clustering to get groups
+bc_ward_groups <- cutree(HOT_data.bcdist.ward.fit, h=0.2) # slice dendrogram for groups (hight=0.2)
+HOT_data.log.m$clust_group <- as.vector(bc_ward_groups[as.vector(HOT_data.log.m[,"sample"])])
+HOT_data.log.m$clust_group <- as.factor(HOT_data.log.m$clust_group) # set group numbers as factors
+
+# finally create the bubble plot
+g <- ggplot(subset(HOT_data.log.m, value >0), aes(x=sample, y=taxa, color=clust_group))
+g <- g + geom_point(aes(size=value)) # plot the points and scale them to value
+g <- g + theme_bw() # use a white background
+g <- g + theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) # rotate and centre labels
+g # plot it, whew!
+```
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_bubble_log_bray.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/HOT_bubble_log_bray.png)
+
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. COG results are searched like any other taxonomic database, and annotations are returned with their declination on the COG functional hierarchy, results being found in the results/annotation_table/ folder. Finally, the LCA taxonomy method is written into the MetaPathways code, and is provided in a taxonomy field in the results/annotation_table/ folder
