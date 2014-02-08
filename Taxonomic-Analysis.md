@@ -263,7 +263,7 @@ HOT_data.euclid.fit <- hclust(HOT_data.t.dist)
 plot(HOT_data.euclid.fit, main="Distance: Euclidian, Clustering:Complete")
 ```
 
-![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering.png)
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/euclidian_clustering.png)
 
 Note that you can generally add a tile to anything using the `main=` option.
 
@@ -277,6 +277,7 @@ HOT_data.bcdist.ward.fit <- hclust(HOT_data.t.bcdist, method="ward")
 plot(HOT_data.bcdist.ward.fit, main="Distance: Bray-Curtis, Clustering:Ward's")
 ```
 
+![https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering.png](https://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/images/bray_ward_clustering.png)
 
 
 
