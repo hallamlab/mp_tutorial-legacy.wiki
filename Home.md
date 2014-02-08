@@ -39,19 +39,18 @@ This day will finish up highlighting MetaPathways analyses in LSC Room 1312. The
 
 Time | Topic | Speaker
 :--:|:--:|:--:
-9:00 - 9:45 AM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
-9:45 - 10:30 AM | [[Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | Kan Cheung (<kanc328@me.com>) <br> Maya Bhatia (<mayab3@mail.ubc.ca>)
-10:30 - 10:45 AM | Coffee Break 
-10:45 - 11:30 AM | Debrief & Discussion | Steven Hallam (<shallam@mail.ubc.ca>)
+9:00 - 9:45 AM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>) <br> Kan Cheung (<kanc328@me.com>)
+9:45 - 10:30 AM | [[Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | Maya Bhatia (<mayab3@mail.ubc.ca>)
+10:30 - 11:30 AM | Breakout Session I | Steven Hallam (<shallam@mail.ubc.ca>)
 11:30 - 1:00 PM | Lunch Break |
 
-This concludes the official tutorial sessions and virtual component of the event. At this point we will transition to LSC Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting.
+This concludes the official tutorial sessions and virtual component of the event. At this point we will transition to LSC Room 1410 to have Break-out analysis sessions centred around specific topics, and to perform any final troubleshooting. Coffee and snacks will be provided.
 
 Time | Room |Topic | Speaker
 :--:|:--:|:--:|:--:
-1:00 - 1:15 PM | LSC Room 1410 | Intro to Break-out Sessions | Steven Hallam (<shallam@mail.ubc.ca>)
-1:15 - 4:30 PM | LSC Room 1410 | Break-out Sessions |
-4:30 - 5:00 PM | LSC Room 1410 | Debrief and Discuss | Steven Hallam (<shallam@mail.ubc.ca>)
+1:00 - 4:00 PM | LSC Room 1410 | Break-out Session II | Steven Hallam (<shallam@mail.ubc.ca>)
+4:00 - 5:00 PM | LSC Room 1410 | Break-out presentations |
+5:00b- 5:15 PM | LSC Room 1410 | Debrief and Discuss | Steven Hallam (<shallam@mail.ubc.ca>)
 
 Optional social dinner at 7:00pm. Details TBA.
 
