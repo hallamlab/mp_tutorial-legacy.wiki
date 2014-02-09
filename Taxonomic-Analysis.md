@@ -29,7 +29,6 @@ However, with the ability to examine the DNA via the development molecular seque
 
 ![../raw/master/taxonomic_analysis/images/figure_X_rRNA_tree_nh.png](../raw/master/taxonomic_analysis/images/figure_X_rRNA_tree_nh.png)
 
-
 Figure 1: The small-subunit 16S rRNA gene is highly correlated with taxonomic signal. (a) The E. coli 16S rRNA transcript and its folding structure contains four main domains (5’, C, 3’M and 3’m) and nine hyper-variable regions (V1-V9) correspond to areas of higher mutation mutation rate relative to the rest of the molecule which can be highly correlated with taxonomy. (b) A linearized diagram of the 16S rRNA showing the relative position of the hyper variable regions and the domains. (c) By aligning rRNA sequences from multiple organisms a three-domain phylogenetic tree can be generated showing a large proportion of genetic diversity is representing by microorganisms.
 
 Newly sequenced Ribosomal rRNA genes from metagenomic and targeted amplification studies (e.g., pyrotags), both small (16S and 18S) and large (23S and 28S) rRNA subunits, are now extensively cataloged and curated within specialized databases (GreenGenes, Silva, RDP2, etc.), ever growing the representative taxonomic databases available. Searching these databases is now the well-accepted way to generate a taxonomic profile from environmental sequences; however, because of variable amplification of ‘universal’ primers during a targeted rRNA sequencing experiment, e.g., the biases that occur during the polymerase chain reaction (PCR) step, the profiles obtained are often only semi-quantitative, leading some researchers to focus on the range and patterns of taxonomic diversity rather than the abundance of its members. With metagenomics, since sequencing is not targeted by primers, the reverse is true. The abundances of observed 16S are likely more quantitative (barring any natural copy number changes during the natural bacterial life cycle). But, since sequencing is untargeted, the range of taxonomic diversity observed may be limited to the most abundant taxa, leaving much of the ‘rare biosphere’ unrepresented in the sample. Combined pyrotag and metagenomic sequencing of samples is a common strategy to reconcile the limitations of each method.
@@ -53,9 +52,9 @@ read_001, Proteobacteria, 100
 where the `read`, `identity`, and `score` positions represent the original DNA read identifier, the taxonomic annotation, and the search score, respectively.
 
 ###### Silva and Greengenes Outputs
-The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output results/rRNA folder taking the form of: `xxxxxxx.rRNAfile`
+The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output `results/rRNA/` folder taking the form of: `<sample>.<database>.rRNA.stats.txt`
 
-The script [metapathways_rRNA_to_megan.py]() has been implemented to reformat taxonomic files. Example usage is as follows:
+The script [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py) has been implemented to reformat taxonomic files. Example usage is as follows:
 ```
 metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
 ```
