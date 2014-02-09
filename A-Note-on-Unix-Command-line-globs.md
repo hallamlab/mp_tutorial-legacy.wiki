@@ -1,4 +1,3 @@
-### A Note on Unix Command-line file globs 
 Often scripts will accept one or many files as input. On the unix command line, this is done via 'glob' pattern matching. The `*` character specifies any set of characters. So in a directory with files: `file1.txt`, `file2.txt`, and `file3.txt`, the following glob would select all three:
 ```
 file*
