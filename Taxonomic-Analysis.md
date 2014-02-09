@@ -227,7 +227,7 @@ We will now go over the basis of hierarchical clustering your exported MEGAN fil
 
 * The first thing to do is to set your working directory to the __convenient__ location where you saved your  exported MEGAN file using the `setwd()` function and then read in your file as a dataframe using the `read.table()` function.
 ```R
-setwd()
+setwd("~/Desktop/HOT_R_analysis")
 HOT_data <- read.table("HOT_megan_table.txt", header=TRUE, sep="\t")
 ```
 Here the `header=TRUE` tells the `read.table()` function to use the text in the first line as variable names, while the `sep="\t"` helps with the parsing of tab characters.
@@ -256,7 +256,7 @@ tail(HOT_data)
 dim(HOT_data)
 [1] 27  8
 ```
-Now that your data is successfully loaded into R, it is much more available for exploratory statistical analysis. However, R has a notorious learning curve
+Now that your data is successfully loaded into R, it is much more available for exploratory statistical analysis. However, R has a notorious learning curve.
 
 * Next, we will compute a distance matrix on the vectors of ORF abundances for each sample, however the `dist()` function that calculates our distance matrix expects our vectors to be horizontal so we will first have to transpose the Data Frame using the `t()` function:
 ```
@@ -271,7 +271,7 @@ X5_uppermesopelagic          740.6281          673.0988         1523.3811       
 X7_omz                      1116.8384          757.1618         2037.5839         1900.8661            600.6963          
 X4_deepabyss                1077.8265          875.1011         1917.5917         1719.1178            616.8630  644.1785
 ```
-The `dist()` function compute the euclidian distance by default. 
+The `dist()` function computes the euclidian distance by default. 
 
 * We are now ready to perform a hierarchical clustering on our sample's distances using the `hclust()` function, plotting our result with the `plot()` function:
 ```
@@ -281,9 +281,9 @@ plot(HOT_data.euclid.fit, main="Distance: Euclidian, Clustering:Complete")
 
 ![../raw/master/taxonomic_analysis/images/euclidian_clustering.png](../raw/master/taxonomic_analysis/images/euclidian_clustering.png)
 
-Note that you can generally add a tile to anything using the `main=` option.
+Note that you can generally add a title to anything using the `main=` option.
 
-* The default clustering method is called complete, will not labour upon the choice too much, however, it is important and widely researched area within statistical analysis, there exist a wide variety of distances, similarity metrics, and clustering methods to use for different occasions (See Chapters 3 and 4 of [_Numerical Ecology with R_](http://www.springer.com/statistics/life+sciences,+medicine+%26+health/book/978-1-4419-7975-9) or Chapter 8 of [_Numerical Ecology_](https://www.elsevier.com/books/numerical-ecology/legendre/978-0-444-53868-0), by Borcard et al. (2011) and Legendre et al. (2012), respectively. A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
+* The default clustering method is called complete, but we will not labour upon the choice too much. It is an important and widely researched area within statistical analysis, and there exists a wide variety of distances, similarity metrics, and clustering methods to use for different occasions (See Chapters 3 and 4 of [_Numerical Ecology with R_](http://www.springer.com/statistics/life+sciences,+medicine+%26+health/book/978-1-4419-7975-9) or Chapter 8 of [_Numerical Ecology_](https://www.elsevier.com/books/numerical-ecology/legendre/978-0-444-53868-0), by Borcard et al. (2011) and Legendre et al. (2012), respectively. A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
 
 ```python
 try(library("ecodist"), install.packages("ecodist")) # try load, otherwise install
@@ -295,7 +295,7 @@ plot(HOT_data.bcdist.ward.fit, main="Distance: Bray-Curtis, Clustering:Ward's")
 
 ![../raw/master/taxonomic_analysis/images/bray_ward_clustering.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering.png)
 
-A good way to visualize these distance matrices and assess via the `heatmap.2()` function in the `gplots` package:
+A good way to visualize and assess these distance matrices is via the `heatmap.2()` function in the `gplots` package:
 
 ```python
 library("gplots")
@@ -331,7 +331,7 @@ heatmap.2(as.matrix(HOT_data.t.bcdist), margin=c(14,14), Rowv=bc_dend, Colv=bc_d
 
 ![../raw/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png)
 
-One other issue with clustering is its stability which can be assessed by a Monte Carlo subsampling technique known as bootstrapping in order to obtain empirical _p_-values. This can be done with the r package `pvclust`. You must also specify a number of bootstraps with the `n` parameter, usually 1000 is adequate, but it may take a few minutes for your computer to complete the clustering
+One other issue with clustering is its stability which can be assessed by a Monte Carlo subsampling technique known as bootstrapping in order to obtain empirical _p_-values. This can be done with the r package `pvclust`. You must also specify a number of bootstraps with the `n` parameter, usually 1000 is adequate, but it may take a few minutes for your computer to complete the clustering.
 ```python
 library(pvclust)
 HOT_data.pv_fit <- pvclust(HOT_data, method.hclust="complete", method.dist="euclidian", n=1000) # in this case no transform is need
@@ -362,9 +362,9 @@ HOT_heat <- heatmap.2(as.matrix(HOT_data.log), margin=c(14,14), col=my_colours, 
 ```
 ![../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png](../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png)
 
-Note that here we applied a log transform to pull in in the large values found in _Proteobacteria_. Data transforms are another thing to think about in terms of scaling, centring and relativizing count data, the outcome is very case dependant. However, taking a simple monotone transforms, like the log and square root,  are generally a good procedure to deal with overly large values. Chris will discuss some other transforms later in his talk on [[Canonical Analysis]].
+Note that here we applied a log transform to pull in in the large values found in _Proteobacteria_. Data transforms are another thing to think about in terms of scaling, centring and relativizing count data, the outcome is very case dependant. However, taking simple monotone transforms, like the log and square root,  are generally a good procedure to deal with overly large values. Chris will discuss some other transforms later in his talk on [[Canonical Analysis]].
 
-Finally another visualization R package that is becoming popular ggplot2 (http://ggplot2.org/, <http://docs.ggplot2.org/>), based on the principles outlined in the Grammar of Graphics (Wilkinson et al., 2006). This package is extremely powerful, but also very complicated to use. We will aspects of it in more detail in [[Introduction to Downstream Analysis in R]] on Wednesday.
+Finally another visualization R package that is becoming popular is ggplot2 (http://ggplot2.org/, <http://docs.ggplot2.org/>), based on the principles outlined in the Grammar of Graphics (Wilkinson et al., 2006). This package is extremely powerful, but also very complicated to use. We will aspects of it in more detail in [[Introduction to Downstream Analysis in R]] on Wednesday.
 
 ```python
 library(ggplot2)
