@@ -17,7 +17,7 @@ The R Statistical environment is a extremely useful and powerful framework for d
 
 * Presentation Slides: [MetaPathways_Tutorial_Downstream_Analysis_R.pdf]()
 * Perl Pathway Extractor Script: [extract_pathway_table_from_pgdb.pl]()
-* Compete R Script: [mp_tutorial_downstream_analysis_r.R]()
+* Compete R Script: [mp_tutorial_downstream_analysis.R]()
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
