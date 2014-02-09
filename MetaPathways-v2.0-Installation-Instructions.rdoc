@@ -15,7 +15,8 @@ Launch the MetaPathways2 application through finder to begin.
 == For Linux-based systems :
 === Download : 
 
-Click here for an archive. Uncompress to a location of choice, and simply ./MetaPathways2 to begin.
+Click here for an archive. Uncompress to a location of choice.
+Run ./MetaPathways2.sh to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
 == For Windows-based systems :
 
