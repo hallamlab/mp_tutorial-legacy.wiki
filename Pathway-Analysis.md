@@ -25,4 +25,5 @@ This section will focus on the use of the features of Pathway Tools to analyize 
 
 * [P. D. Karp, S. Paley, P. Romero, The pathway tools software, Bioinformatics 18, S225–S232 (2002).](http://www.ncbi.nlm.nih.gov/pubmed/12169551)
 * [P. D. Karp, M. Latendresse, R. Caspi, The pathway tools pathway prediction algorithm, Stand Genomic Sci 5, 424–429 (2011).](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3368424/)
-* [Biocyc Webinars](http://biocyc.org/webinar.shtml) 
+* [Biocyc Webinars](http://biocyc.org/webinar.shtml)
+* P. D. Karp, The Pathway Tools Version 17.5: User Guide, (2014). [pdf]()
