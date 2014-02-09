@@ -227,7 +227,7 @@ We will now go over the basis of hierarchical clustering your exported MEGAN fil
 
 * The first thing to do is to set your working directory to the __convenient__ location where you saved your  exported MEGAN file using the `setwd()` function and then read in your file as a dataframe using the `read.table()` function.
 ```R
-setwd("~/Desktop/HOT_R_analysis")
+setwd("~/Desktop/HOT")
 HOT_data <- read.table("HOT_megan_table.txt", header=TRUE, sep="\t")
 ```
 Here the `header=TRUE` tells the `read.table()` function to use the text in the first line as variable names, while the `sep="\t"` helps with the parsing of tab characters.
