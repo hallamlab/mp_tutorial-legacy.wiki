@@ -15,13 +15,14 @@ Launch the MetaPathways2 application through finder to begin.
 == For Linux-based systems :
 === Download : 
 
-Click here for an archive. Uncompress to a location of choice.
-Run ./MetaPathways2.sh to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
+1. Click here for an archive. Uncompress to a location of choice.
+2. Run ./MetaPathways2.sh to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
 == For Windows-based systems :
 
 === Download : 
-Click here for an archive. Unzip to a folder of your choosing and execute MetaPathways2.exe to begin using.
+1. Click here for an archive.
+2. Unzip to a folder of your choosing and execute MetaPathways2.exe to begin using.
 
 = Setup
 On your first time using the application, you will be prompted to provide the paths to the binaries of Python, Perl, and Pathway Tools. On most unix-based systems, the locations of these executables can be discovered by typing 'which python', and 'which perl' into your terminal. The results of these commands can be pasted directly into the relevant fields. 
