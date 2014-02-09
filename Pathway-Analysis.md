@@ -11,7 +11,7 @@ This section will focus on the use of the features of Pathway Tools to analyize 
 ### Prerequisites
 
 * Install Pathway Tools <http://biocyc.org/download-bundle.shtml>
-* Perl
+* Perl v5.0 <http://www.perl.org/>
 
 ### Downloads
 
