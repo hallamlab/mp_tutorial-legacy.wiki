@@ -1,1 +1,27 @@
-This is the material for Pathway Analysis.
+This section will focus on the use of the features of Pathway Tools to analyize predicted MetaCyc pathways metagenomic samples. Since Pathway Tools was really intended for individual genomes many features are inoperable, need a significant amount modification to work, or simply do not apply. This tutorial will focus on analyses that can be performed.
+
+### Tutorial Goals:
+
+1. A brief overview of the Pathway Tools and the Pathologic Algorithm
+2. Understand how to load processed Environmental Pathway Genome Databases (ePGDBs) into Pathway Tools
+3. Understand how to explore predicted Pathways in Pathway Tools in the Cellular Overview, Pathway, and Reaction pages.
+4. Understand how pathways in the cellular overview can be highlighted and compared with each other
+5. Understand how the 'Omics Tools' feature to overlay quantitative metadata about pathways, e.g., ORF abundance.
+
+### Prerequisites
+
+* Install Pathway Tools <http://biocyc.org/download-bundle.shtml>
+* Perl
+
+### Downloads
+
+* Presentation Slides: [MetaPathways_Tutorial_Pathway_Analysis.pdf]()
+* HOT Fosmid-end ePGDBs: [HOT_Sanger_ePGDBs.zip]()
+* Perl Pathway Extractor Script: [extract_pathway_table_from_pgdb.pl]()
+* ORF Abundance Table: [HOT_Sanger_Omics_ORF_Tables.zip]()
+
+### Readings & References
+
+* P. D. Karp, S. Paley, P. Romero, The pathway tools software, Bioinformatics 18, S225–S232 (2002).
+* P. D. Karp, M. Latendresse, R. Caspi, The pathway tools pathway prediction algorithm, Stand Genomic Sci 5, 424–429 (2011).
+* [Biocyc Webinars](http://biocyc.org/webinar.shtml) 
