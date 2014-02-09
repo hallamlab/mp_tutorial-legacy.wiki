@@ -9,6 +9,7 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 
 ### Prerequisites
 
+* Python 2.x or greater
 * Install MEGAN - <http://ab.inf.uni-tuebingen.de/software/megan5/>
 * Install R Studio - <http://www.rstudio.com/>
 
@@ -51,7 +52,7 @@ read_001, Proteobacteria, 100
 ```
 where the `read`, `identity`, and `score` positions represent the original DNA read identifier, the taxonomic annotation, and the search score, respectively.
 
-###### Silva and Greengenes Outputs
+#### Silva and Greengenes Outputs
 The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output `results/rRNA/` folder taking the form of: `<sample>.<database>.rRNA.stats.txt`
 
 The script [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py) has been implemented to reformat taxonomic files. Example usage is as follows:
@@ -59,11 +60,11 @@ The script [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/cod
 metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
 ```
 where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0's new 'Delimiter Separated Value' standard. For example the command below would create MEGAN compatible input of the 16S hits found in Silva for each each Hawaii Ocean Time-series sample located in the pipeline output file HOT_Sanger/:
-```
+```bash
 metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*silva* -o . --dsv
 ```
 
-####### A Note on Unix Command-line file globs 
+#### A Note on Unix Command-line file globs 
 Often scripts will accept one or many files as input. On the unix command line, this is done via 'glob' pattern matching. The `*` character specifies any set of characters. So in a directory with files: `file1.txt`, `file2.txt`, and `file3.txt`, the following glob would select all three:
 ```
 file*
@@ -72,33 +73,33 @@ finding all files that start file. You can actually be more specific. Say there 
 ```
 file*.txt
 ```
-The `metapathways_rRNA_to_megan.py` example use: `HOT_Sanger/*/results/rRNA/*silva*` showing files in different directories can be selected. `HOT_Sanger/*/` asks for all directories within `HOT_Sanger/`. Since MetaPathways' has a standard filename and directory structure, this can be exploited to write powerful scripts to find many samples. The latter part of the glob `results/rRNA/*silva*` wants to find all files with text `silva` in the `results/rRNA/` directories. The `*silva*` pattern means that the text `silva` could be found anywhere in the filename, not just at the front or end. Together with the first part this says look at all my MetaPathways output folders, and find all the files in the directory `results/rRNA/` with the text `silva` in it. Which contain all our 16S rRNA hits from the Silva database.
+The `metapathways_rRNA_to_megan.py` example used: `HOT_Sanger/*/results/rRNA/*ssu*` showing files in different directories can be selected. `HOT_Sanger/*/` asks for all directories within `HOT_Sanger/`. Since MetaPathways' has a standard filename and directory structure, this can be exploited to write powerful scripts to find many samples. The latter part of the glob `results/rRNA/*ssu*` wants to find all files with text `silva` in the `results/rRNA/` directories. The `*ssu*` pattern means that the text `silva` could be found anywhere in the filename, not just at the front or end. Together with the first part this says look at all my MetaPathways output folders, and find all the files in the directory `results/rRNA/` with the text `ssu` in it. Which contain all our 16S rRNA hits from the Silva database.
 
 Since globs can get quite complicated, it can be useful to use the list command `ls` to test them before you apply them to some other command as input. For instance, the following command will tell us which files are going to be used as input to the `metapathways_rRNA_to_megan.py` script:
-```
+```bash
 ls HOT_Sanger/*/results/rRNA/*silva*
 ```
 
-###### COG Taxonomy
+#### COG Taxonomy
 
 With COG it is best to take the results from the parsed-BLAST or LAST output directly. These are located in the blast_results directory of the output and have the following file pattern
 ```
 <sample_name>/blast_results/<sample>.cog.[blast/last]out.parsed.txt
 ```
-Similar to the previous script, metapathways_cog_to_megan.py extracts the taxonomic counts from the parsed results file. As an example, one could explot the above file pattern like so
+Similar to the previous script, [metapathways_cog_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_cog_to_megan.py) extracts the taxonomic counts from the parsed results file. As an example, one could explot the above file pattern like so
 ```
-python metapathways_cog_to_megan.py -i <output>/*/blast_results/*lastout*.parsed.txt -o .
+python metapathways_cog_to_megan.py -i <output>/*/blast_results/*cog.lastout.*parsed.txt -o .
 ```
-which can be though off as finding all the files containing `lastout` and ending in `.parsed.txt` and creating files in my current directory (aka `.`). As a practical example, we can use the HOT data again:
+which can be though off as finding all the files containing `lastout` and ending in `.parsed.txt` and outputing `.megan.csv` files in my current directory (aka `.`). As a practical example, we can use the HOT data again:
 ```
-I'll come up with the example.
+python metapathways_cog_to_megan.py -i HOT_Sanger/*/blast_results/*cog.lastout.*parsed.txt -o .
 ```
+placing all the `cog.megan.csv` results in the current directory `.`.
 
-###### RefSeq Megan Taxonomy
-Finally we can use MEGAN in the traditional way and do the same with the RefSeq results `<sample>.refseq.[blast/last]out.parsed.txt`, also found in the `blast_results/` folder, using the `metapathways_last_to_megan.py` script.
-
+#### RefSeq Megan Taxonomy
+Finally, we can use MEGAN in the traditional way and do the same with the RefSeq results `<sample>.refseq.[blast/last]out.parsed.txt`, also found in the `blast_results/` folder, using the `metapathways_last_to_megan.py` script in a similar way to `metapathways_cog_to_megan.py` above
 ```
-python metapathways_last_to_megan.py
+python metapathways_last_to_megan.py -i HOT_Sanger/*/blast_results/*cog.lastout.*parsed.txt -o .
 ```
 
 ### Loading Results into MEGAN
