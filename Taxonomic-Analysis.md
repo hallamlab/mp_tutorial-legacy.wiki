@@ -307,7 +307,7 @@ heatmap.2(as.matrix(HOT_data.t.dist), margin=c(14,14), Rowv=euclid_dend, Colv=eu
 
 ![../raw/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png](../raw/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png)
 
-Here is our first one of our complicated R calls. The function `heatmap.2()` has a bunch of features, and we are forced to use them because the defaults are not so great. We'll mention our changes here, but a full listing of all the options can be found by typeing `?heatmap.2` in the R terminal:
+Here is our first one of our complicated R calls. The function `heatmap.2()` has a bunch of features, and we are forced to use them because the defaults are not so great. We'll mention our changes here, but a full listing of all the options can be found by typing `?heatmap.2` in the R terminal:
 
 `as.matrix(HOT_data.t.dist)` - `heatmap.2` only accepts things in 'matrix' format, not Data Frames, so we have to do a quick cast using the `as.matrix()` function
 
