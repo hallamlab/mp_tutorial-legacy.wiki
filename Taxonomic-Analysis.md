@@ -10,6 +10,7 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 ### Prerequisites
 
 * Python 2.x or greater
+* Unix (or Unix-like) command-line (e.g. OSX Terminal)
 * Install MEGAN - <http://ab.inf.uni-tuebingen.de/software/megan5/>
 * Install R Studio - <http://www.rstudio.com/>
 
