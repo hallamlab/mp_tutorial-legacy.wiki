@@ -8,8 +8,8 @@ All versions require a Python interpreter of version 2.7, a Perl interpreter, an
 
 === Download : 
 Click here for an archive. 
-1. Mount the dmg file and drag and drop the MetaPathways2.app to your applications to install it. 
-2. Unzip MetaPathways2.zip, which contains Python drivers, to a location of your choice (eg ~/MetaPathways2)
+1. Mount the MetaPathways2.dmg file and drag and drop the MetaPathways2 app to your Applications to install it. 
+2. Move the contents of the extracted archive, which contains the Python codebase, to a location of your choice (eg ~/MetaPathways2)
 Launch the MetaPathways2 application through finder to begin. 
 
 == For Linux-based systems :
