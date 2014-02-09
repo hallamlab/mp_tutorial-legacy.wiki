@@ -80,6 +80,8 @@ Since globs can get quite complicated, it can be useful to use the list command 
 ls HOT_Sanger/*/results/rRNA/*silva*
 ```
 
+If you found this section a little tough because you have limited experience with Unix command line. There are [lots of tutorial videos on youtube.com](http://www.youtube.com/results?search_query=introduction%20to%20unix%20command%20line&sm=3) to get you started. Following that, the book _Think Unix_ by J. Lasser is helpful for additional details.
+
 #### COG Taxonomy
 
 With COG it is best to take the results from the parsed-BLAST or LAST output directly. These are located in the blast_results directory of the output and have the following file pattern
@@ -159,7 +161,7 @@ There are many analytical features of MEGAN that you can explore (e.g. microbial
 
 ### Export Taxonomy Results from MEGAN
 
-We will now describe how to extract results from MEGAN. This is particularly useful for declining the taxonomic tree before preforming a downstream analysis in a statistical environment like R
+We will now describe how to extract results from MEGAN. This is particularly useful for declining the taxonomic tree before preforming a downstream analysis in a statistical environment like R.
 
 * First, decline the taxonomy to your desired level using the the Tree > Collapse at Level (e.g., phylum or class) or right-click options to uncollapse a given node (e.g., expand _proteobacteria_ to the _alpha-_, _beta-_, _gamma-_, and _delta-_ subgroups).
 
@@ -397,3 +399,4 @@ It is relatively simple for R to output plots in vector-based `.pdf` and `.svg` 
 * [R. Suzuki, H. Shimodaira, Pvclust: an R package for assessing the uncertainty in hierarchical clustering, Bioinformatics 22, 1540–1542 (2006).](http://bioinformatics.oxfordjournals.org/content/22/12/1540.full) [pdf](../raw/master/taxonomic_analysis/papers/Bioinformatics_2006_Suzuki.pdf)
 * [B. Efron, E. Halloran, S. Holmes, Bootstrap confidence levels for phylogenetic trees, Proceedings of the National Academy of Sciences 93, 13429–13434 (1996).](http://www.pnas.org/content/93/23/13429.full) [pdf](../raw/master/taxonomic_analysis/papers/Proceedings_of_the_National_Academy_of_Sciences_1996_Efron.pdf)
 * [L. Wilkinson, D. Wills, D. Rope, A. Norton, R. Dubbs, The Grammar of Graphics (Springer, 2006).](http://www.amazon.com/Grammar-Graphics-Statistics-Computing/dp/0387245448)
+* [J. Lasser, Think UNIX (Que Publishing, 2000).](http://books.google.ca/books?id=_ZF2CJ0XfGoC&pg=P)
