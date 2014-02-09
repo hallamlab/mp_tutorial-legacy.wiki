@@ -11,12 +11,12 @@ The R Statistical environment is a extremely useful and powerful framework for d
 ### Prerequitites
 
 * Install R Studio
-* Python 2.x or greater
+* Perl v5.x <http://www.perl.org/>
 
 ### Downloads
 
 * Presentation Slides: [MetaPathways_Tutorial_Downstream_Analysis_R.pdf]()
-* Compete R Script: [mp_tutorial_downstream_analysis_r.R]()
+* Perl Pathway Extractor Script: [extract_pathway_table_from_pgdb.pl]()
 * Compete R Script: [mp_tutorial_downstream_analysis_r.R]()
 
 ### Readings & References
