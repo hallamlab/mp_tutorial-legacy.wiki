@@ -97,9 +97,9 @@ python metapathways_cog_to_megan.py -i HOT_Sanger/*/blast_results/*cog.lastout.*
 placing all the `cog.megan.csv` results in the current directory `.`.
 
 #### RefSeq Megan Taxonomy
-Finally, we can use MEGAN in the traditional way and do the same with the RefSeq results `<sample>.refseq.[blast/last]out.parsed.txt`, also found in the `blast_results/` folder, using the `metapathways_last_to_megan.py` script in a similar way to `metapathways_cog_to_megan.py` above
+Finally, we can use MEGAN in the traditional way with the [metapathways_last_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_last_to_megan.py) script, parse the RefSeq results `<sample>.refseq.[blast/last]out.parsed.txt` found in the `blast_results/` folder.
 ```
-python metapathways_last_to_megan.py -i HOT_Sanger/*/blast_results/*cog.lastout.*parsed.txt -o .
+python metapathways_last_to_megan.py -i HOT_Sanger/*/blast_results/*refseq.lastout.*parsed.txt -o .
 ```
 
 ### Loading Results into MEGAN
