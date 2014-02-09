@@ -17,8 +17,13 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 
 * Presentation Slides: MetaPathways_Tutorial_Taxonomic_Analysis.pdf
 * MetaPathways output: Hawaii-ocean Time-series (HOT) Fosmid-ends - [HOT_Sanger.zip](../raw/master/taxonomic_analysis/code/HOT_Sanger.zip)
-* metapathways_to_megan Python scripts: [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py), [metapathways_COG_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_COG_to_megan.py), [metapathways_RefSeq_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_RefSeq_to_megan.py)
+* metapathways_to_megan Python scripts: [metapathways_rRNA_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py), [metapathways_COG_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_COG_to_megan.py), [metapathways_RefSeq_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_RefSeq_to_megan.py)
 * Complete R Script:  [mp_tutorial_taxonomic_analysis.R](../raw/master/taxonomic_analysis/code/mp_tutorial_taxonomic_analysis.R)
+
+#### Result Files
+Here are results in case you get stuck at one point.
+* MetaPathways (.megan.csv files): [HOT_Sanger_megan.csv.zip](../raw/master/taxonomic_analysis/asdf)
+* MEGAN Output: [HOT_megan_table.txt](../raw/master/taxonomic_analysis/adsf)
 
 ### Taxonomic Annotation Methods
 
