@@ -58,3 +58,6 @@ To use a database for rRNA Annotation, it must be placed within the *taxonomic/*
 *Note:* This 'blastDB' folder does not have to sit with the python code, as long as you've specified a folder for the setup , it will happily work (in case you like to keep your databases in one particular hard drive and the like).
 
 And that concludes mandatory installation procedures.
+
+# Questions or Concerns?
+Email me! - Michael Wu - michaeldubyu@gmail.com
