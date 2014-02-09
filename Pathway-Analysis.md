@@ -2,11 +2,11 @@ This section will focus on the use of the features of Pathway Tools to analyize 
 
 ### Tutorial Goals:
 
-1. A brief overview of the Pathway Tools and the Pathologic Algorithm
-2. Understand how to load processed Environmental Pathway Genome Databases (ePGDBs) into Pathway Tools
-3. Understand how to explore predicted Pathways in Pathway Tools in the Cellular Overview, Pathway, and Reaction pages.
-4. Understand how pathways in the cellular overview can be highlighted and compared with each other
-5. Be able to extract pathway and associated ORFs into long and wide formats.
+1. Give a brief overview of the Pathway Tools and the Pathologic Algorithm
+2. Load processed Environmental Pathway Genome Databases (ePGDBs) into Pathway Tools
+3. Explore predicted Pathways in Pathway Tools in the Cellular Overview, Pathway, and Reaction pages.
+4. Highlight predicted pathways on the cellular overview and compare samples
+5. Extract pathway and associated ORFs into long and wide formats.
 5. Understand how the 'Omics Tools' feature to overlay quantitative metadata about pathways, e.g., ORF abundance.
 
 ### Prerequisites
