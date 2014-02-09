@@ -28,22 +28,22 @@ MetaPathways also needs to know where the Python driver code sits, and will comp
 # Reference Databases
 There is a folder named 'blastDB' within the top level of the python codebase. It has the following structure :
 
-\MetaPathways2 
-  \blastDB
-     \taxonomic
-        - LSURef_111_tax_silva
-        - formatted
-           - LSURef_111_tax_silva.nhr
-           - LSURef_111_tax_silva.nin
-           - LSURef_111_tax_silva.nsq
-     \functional
-        - CAZy_2013-07-13
-        - formatted
-           - CAZy_2013-07-13.phr
-           - CAZy_2013-07-13.pin
-           - CAZy_2013-07-13.prj
-           - CAZy_2013-07-13.psq
-           ... etc
-     \functional_categories
+`\MetaPathways2 `
+  `\blastDB`
+     `\taxonomic`
+        `- LSURef_111_tax_silva`
+        `- formatted`
+           `- LSURef_111_tax_silva.nhr`
+           `- LSURef_111_tax_silva.nin`
+           `- LSURef_111_tax_silva.nsq`
+     `\functional`
+        `- CAZy_2013-07-13`
+        `- formatted`
+           `- CAZy_2013-07-13.phr`
+           `- CAZy_2013-07-13.pin`
+           `- CAZy_2013-07-13.prj`
+           `- CAZy_2013-07-13.psq`
+           `... etc`
+     `\functional_categories`
 
 **Note:** This 'blastDB' folder does not have to sit with the python code, as long as you've setup MetaPathways2 to point to something with this folder structure, it will happily work.
