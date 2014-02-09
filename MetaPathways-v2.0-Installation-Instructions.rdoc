@@ -13,6 +13,8 @@ Click here for an archive.
 Launch the MetaPathways2 application through finder to begin. 
 
 == For Linux-based systems :
+=== Download : 
+
 Click here for an archive. Uncompress to a location of choice, and simply ./MetaPathways2 to begin.
 
 == For Windows-based systems :
