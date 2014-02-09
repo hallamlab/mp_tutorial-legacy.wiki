@@ -20,6 +20,8 @@ This day will focus on reviewing and describing all the features and analyses wi
 
 Participants are **strongly encouraged** to bring their laptop computers for on-hand feedback and support by members of the Bioinformatics Team. **If possible, please let us know which operating system you use, e.g., Windows (XP, 7, or 8), Mac, or Unix**.
 
+**WARNING: Tutorial pages are very much in development. You can look but don't expect everything to work yet**
+
 Time | Topic | Speaker
 :--:|:--:|:--:
 10:30 AM - 11:30 AM | Registration | Diane Fairley (<dfairley@mail.ubc.ca>)
