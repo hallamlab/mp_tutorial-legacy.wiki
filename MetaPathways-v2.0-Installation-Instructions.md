@@ -60,11 +60,15 @@ You can simply place all the samples you wish to process into one folder, and se
 
 Then, pipeline stages can be specified with either a `run`, `redo`, or `skip` option. To purge existing data, click the checkbox below. Grids can also be setup through the `Grid Setup` window.
 
-![Imgur](http://i.imgur.com/qb5M9hE.png)
+![Imgur](http://i.imgur.com/ArfaGFm.png?1)
 
 When you have determined your parameters and specifications for the pipeline are correct, click on`Run`.
 
-![Imgur](http://i.imgur.com/X8rk3JB.png)
+![Imgur](http://i.imgur.com/v7kHCAY.png?1)
+
+Note that there is a drop down menu at the top right - this allows you to switch between samples to inspect their status. The left table below the progress bar denotes which stages of the pipeline have already run, and the right table denotes the steps taken from the log file of that sample. The bottom denotes the pipeline raw output (what is usually given to `stdout`).
+
+Once all pipeline stages have finished to desired to completion, you may proceed to the `results` page.
 
 # Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
