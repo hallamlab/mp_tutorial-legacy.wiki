@@ -28,7 +28,7 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 # Reference Databases
 There is a folder named 'blastDB' within the top level of the python codebase. It should be set up with the following example structure :
 
-->![Imgur](http://i.imgur.com/o31yQ4R.png)<-
+![Imgur](http://i.imgur.com/o31yQ4R.png)
 
 To use a database for ORF Annotation, it must be placed within the `functional` folder. If it is unformatted, MetaPathways2 will automatically format the database and place the formatted database files into the `functional/formatted` folder. (So, if you have already formatted database files, you simply have to place the formatted files into the `functional/formatted` folder, and ensure that the original database file sits within the `functional` folder for MetaPathways2 to pick it up and begin using it immediately without formatting it again).
 
@@ -38,13 +38,28 @@ To use a database for rRNA Annotation, it must be placed within the `taxonomic` 
 
 # Running the Pipeline With the GUI
 
-->![Initial Startup (with a less messy desktop)](http://i.imgur.com/Wt3NFMz.png?1)<-
+![Initial Startup (with a less messy desktop)](http://i.imgur.com/Wt3NFMz.png?1)
 
 On your first time using the application, you will be prompted to provide the paths to the binaries of Python, Perl, and Pathway Tools. On most unix-based systems, the locations of these executables can be discovered by typing `which python`, and `which perl` into your terminal. The results of these commands can be pasted directly into the relevant fields. 
 
 MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file `MetaPathways.py` within the location you've specified. 
 
+![Imgur](http://i.imgur.com/5vE1noI)
+
 It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section `Reference Databases`.
+
+Once these have been specified, you may proceed to the next stage, which includes parameter setup. These parameters essentially reflect what is contained within the `template_param.txt` file.
+
+![Imgur](http://i.imgur.com/tYQPXIj)
+
+Then come input and output folder specifications.
+
+![Imgur](http://i.imgur.com/Q9eKI61)
+
+You can simply place all the samples you wish to process into one folder, and select this folder as input. MetaPathways will automatically determine which samples to run based on the sample type you specify additionally (default fasta). Output will be placed in different folders for each sample in the output folder you've specified.
+
+
+
 
 # Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
