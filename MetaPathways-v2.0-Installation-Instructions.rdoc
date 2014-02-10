@@ -19,7 +19,7 @@ Launch the MetaPathways2 application through finder to begin.
 2. Run ./MetaPathways2.sh to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
 == For Windows-based systems :
-*NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below 'Running the Pipeline By Hand'.
+*NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below 'Running the Pipeline By Hand', and 'Visualization of Results'.
 
 === Download : 
 1. Click here for an archive.
@@ -61,12 +61,17 @@ To use a database for rRNA Annotation, it must be placed within the *taxonomic/*
 
 And that concludes mandatory installation procedures.
 
+= = Running the Pipeline With the GUI
+On the first 
+
 = Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
 
 python MetaPathways.py -c template_config.txt -p template_param.txt -i /path/to/input/folder -o /path/to/output/folder -v -r overlay(or overwrite)
 
 Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit https://github.com/hallamlab/MetaPathways/wiki/MetaPathways-v1.0-Installation#wiki-5-configuring-the-template_configtxt.
+
+= Visualization of Results
 
 = Questions or Concerns?
 Email me! - Michael Wu - michaeldubyu@gmail.com
