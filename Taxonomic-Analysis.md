@@ -18,7 +18,7 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 
 * Presentation Slides: MetaPathways_Tutorial_Taxonomic_Analysis.pdf
 * MetaPathways output: Hawaii-ocean Time-series (HOT) Fosmid-ends - [HOT_Sanger.zip](https://dl.dropboxusercontent.com/u/551265/HOT_Sanger.zip)
-* metapathways_to_megan Python scripts: [metapathways_rRNA_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py), [metapathways_COG_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_cog_to_megan.py), [metapathways_last_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_last_to_megan.py)
+* metapathways_to_megan Python scripts: [metapathways_rRNA_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py), [metapathways_cog_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_cog_to_megan.py), [metapathways_last_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_last_to_megan.py)
 * Complete R Script:  [mp_tutorial_taxonomic_analysis.R](../raw/master/taxonomic_analysis/code/mp_tutorial_taxonomic_analysis.R)
 
 #### Result Files
