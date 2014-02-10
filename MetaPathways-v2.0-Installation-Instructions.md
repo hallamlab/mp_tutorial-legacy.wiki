@@ -7,10 +7,10 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 ##  For Mac OS/X
 
 ### Download : 
-Click here for an archive. 
-1. Mount the MetaPathways2.dmg file and drag and drop the MetaPathways2 app to your Applications to install it. 
-2. Move the contents of the extracted archive, which contains the Python codebase, to a location of your choice (eg ~/MetaPathways2)
-Launch the MetaPathways2 application through finder to begin. 
+1. Click here for an archive.
+2. Mount the MetaPathways2.dmg file and drag and drop the MetaPathways2 app to your Applications to install it. 
+3. Move the contents of the extracted archive, which contains the Python codebase, to a location of your choice (eg ~/MetaPathways2)
+4. Launch the MetaPathways2 application through finder to begin. 
 
 ## For Linux-based systems :
 ### Download : 
@@ -46,7 +46,7 @@ It also requires that the location of the reference database folder `blastDB` is
 # Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
 
-`python MetaPathways.py -c template_config.txt -p template_param.txt -i /path/to/input/folder -o /path/to/output/folder -v -r overlay(or overwrite)`
+`python MetaPathways.py -c template_config.txt -p template_param.txt -i /path/to/input/folder -o /path/to/output/folder -v -r overlay/overwrite`
 
 Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit [this document](https://github.com/hallamlab/MetaPathways/wiki/MetaPathways-v1.0-Installation#wiki-5-configuring-the-template_configtxt).
 
