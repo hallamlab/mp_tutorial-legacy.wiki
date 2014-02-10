@@ -18,7 +18,7 @@ This section will focus on the use of the features of Pathway Tools to analyize 
 
 * Presentation Slides: [MetaPathways_Tutorial_Pathway_Analysis.pdf](), [MetaPathways_Tutorial_Pathway_Analysis.pptx]()
 * HOT Fosmid-end ePGDBs: [HOT_Sanger_ePGDBs.zip](../raw/master/pathway_analysis/files/HOT_Sanger_ePGDBs.zip)
-* Perl Pathway Extractor Script: [extract_pathway_table_from_pgdb.pl](../raw/master/pathway_analysis/code/extract_pathway_table_from_pgdb.pl) and [extract_pathways_demp.sh](../raw/master/pathway_analysis/code/extract_pathways_demp.sh)
+* Perl Pathway Extractor Script: [extract_pathway_table_from_pgdb.pl](../raw/master/pathway_analysis/code/extract_pathway_table_from_pgdb.pl) and [extract_pathways_demo.sh](../raw/master/pathway_analysis/code/extract_pathways_demo.sh)
 * ORF Files: [1_upper_euphotic_rxn.wide.txt](../raw/master/pathway_analysis/files/1_upper_euphotic_rxn.wide.txt), [HOT_Sanger_rxn_log.wide.txt](../raw/master/pathway_analysis/files/HOT_Sanger_rxn_log.wide.txt)
 
 ### Extract pathways and associated ORFs into long and wide table formats
