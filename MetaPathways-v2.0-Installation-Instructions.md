@@ -46,7 +46,7 @@ MetaPathways also needs to know where the Python driver code sits, and will comp
 
 ![Imgur](http://i.imgur.com/D5i2z6b.png?1)
 
-It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section `Reference Databases`.
+It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section [reference databases.](https://github.com/nielshanson/mp_tutorial/wiki/MetaPathways-v2.0-Installation-Instructions#wiki-reference-databases)
 
 Once these have been specified, you may proceed to the next stage, which includes parameter setup. These parameters essentially reflect what is contained within the `template_param.txt` file.
 
