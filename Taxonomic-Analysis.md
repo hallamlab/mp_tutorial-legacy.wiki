@@ -3,8 +3,8 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 ### Tutorial Goals:
 
 1. Understand the basic background of the taxonomic signal related to the 16S rRNA, Clusters of Orthologous Genes (COGs), and MEGAN taxonomy.
-2. Be able to prime taxonomic search results from MetaPathways for analysis in MEGAN via some convenient python scripts
-3. Understand the declination of taxonomy in MEGAN and its ability to export samples
+2. Be able to prime taxonomic search results from MetaPathways for analysis in MEGAN via some convenient python scripts.
+3. Understand the declination of taxonomy in MEGAN and its ability to export samples.
 4. Basics of downstream hierarchical clustering in the R statistical environment.
 
 ### Prerequisites
@@ -44,11 +44,11 @@ Newly sequenced Ribosomal rRNA genes from metagenomic and targeted amplification
 
 **Clusters of Orthologous Genes (COGs)**
 
-While the ribosomal rRNA genes are the most common and widely-accepted method for the generation of taxonomic profiles from environmental samples, there are alternative methods based on other collections of genes that orthologous transferred between taxa, again using differences in the protein sequences as a metric of taxonomic similarity, of major note are the Clusters of Orthologous Genes (COGs). COGs are constructed via triangle-homology method, the notion that any group of at least three proteins from distant genomes that are more similar to each other than they are to any other proteins are likely to form an orthologous set (**Figure 2a**). These results are then are then annotated and constructed manually by curators taking great care to detect instances of horizontal gene transfer (HGT) event, the ability of microorganisms to pass genes laterally to each other within the environment, and paralogous proteins confusing the taxonomic signal which assumes a stable linear disent of genes within a lineage of taxa. A secondary concern is the single copy number across taxa, which allows for quantitative interpretation of a taxonomic profile generated from a COG. COGs are often used to construct phylogenetic trees from an alignment of orthologous gene sequences using a number of tree-building methods (e.g., Neighbor Joining, Maximum Parsimony, Maximum Likelihood, and, most recently, Bayesian Methodologies).
+While the ribosomal rRNA genes are the most common and widely-accepted method for the generation of taxonomic profiles from environmental samples, there are alternative methods based on other collections of genes that orthologous transferred between taxa, again using differences in the protein sequences as a metric of taxonomic similarity, of major note are the Clusters of Orthologous Genes (COGs). COGs are constructed via triangle-homology method, the notion that any group of at least three proteins from distant genomes that are more similar to each other than they are to any other proteins are likely to form an orthologous set (**Figure 2a**). These results are then annotated and constructed manually by curators taking great care to detect instances of horizontal gene transfer (HGT), the ability of microorganisms to pass genes laterally to each other within the environment, and paralogous proteins confusing the taxonomic signal which assumes a stable linear disent of genes within a lineage of taxa. A secondary concern is the single copy number across taxa, which allows for quantitative interpretation of a taxonomic profile generated from a COG. COGs are often used to construct phylogenetic trees from an alignment of orthologous gene sequences using a number of tree-building methods (e.g., Neighbor Joining, Maximum Parsimony, Maximum Likelihood, and, most recently, Bayesian Methodologies).
 
 **RefSeq Functional Taxonomy**
 
-Some functional protein annotations are have enough specificity to a particular taxonomy. However, because of the coding variability that exists within functional protein sequences, this kind of taxonomy analysis is highly variable and prone to error. One metagenomic read is likely to have homology functional sequences from a variety of genomes.  However, because this method uses a large breadth of genes to infer taxonomy, its is possible detect a taxonomy in metagenomic samples outside of the specifically identified marker genes directly to metagenomes. To protect against its variability, the taxonomic signal of many hits to an individual read are collapsed to their lowest common ancestor (LCA) on the NCBI Taxonomy phylogenetic ‘tree-of-life.’ This LCA algorithm is the central method incorporated into the highly popular Metagenome Analyzer (MEGAN) software. A slightly tempered version of the LCA method based on similarity of the top-two BLAST hits is the default ‘MEGAN taxonomy’ method, and is currently one of the most popular ways to extract taxonomic signal from a metagenome (**Figure 2b**).
+Some functional protein annotations are have enough specificity to a particular taxonomy. However, because of the coding variability that exists within functional protein sequences, this kind of taxonomy analysis is highly variable and prone to error. One metagenomic read is likely to have homology functional sequences from a variety of genomes.  However, because this method uses a large breadth of genes to infer taxonomy, it is possible detect a taxonomy in metagenomic samples outside of the specifically identified marker genes directly to metagenomes. To protect against its variability, the taxonomic signal of many hits to an individual read are collapsed to their lowest common ancestor (LCA) on the NCBI Taxonomy phylogenetic ‘tree-of-life.’ This LCA algorithm is the central method incorporated into the highly popular Metagenome Analyzer (MEGAN) software. A slightly tempered version of the LCA method based on similarity of the top-two BLAST hits is the default ‘MEGAN taxonomy’ method, and is currently one of the most popular ways to extract taxonomic signal from a metagenome (**Figure 2b**).
 
 ![../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png](../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png)
 
@@ -69,7 +69,7 @@ The script [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/cod
 ```
 metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
 ```
-where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0's new 'Delimiter Separated Value' standard. For example the command below would create MEGAN compatible input of the 16S hits found in Silva for each each Hawaii Ocean Time-series sample located in the pipeline output file HOT_Sanger/:
+where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0's new 'Delimiter Separated Value' standard. For example, the command below would create MEGAN compatible input of the 16S hits found in Silva for each each Hawaii Ocean Time-series sample located in the pipeline output file HOT_Sanger/:
 ```bash
 metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*ssu*.rRNA.stats.txt -o . 
 ```
@@ -149,7 +149,7 @@ The read taxonomies will be extracted and placed on the NCBI Taxonomy using the 
 
 ![../raw/master/taxonomic_analysis/images/megan_import_6.png](../raw/master/taxonomic_analysis/images/megan_import_6.png)
 
-* you should now have a combined tree with multiple samples being visualized at each node, there are a number of options to display which is worth your time exploring
+* you should now have a combined tree with multiple samples being visualized at each node. There are a number of options to display which is worth your time exploring
 
 ![../raw/master/taxonomic_analysis/images/megan_import_7.png](../raw/master/taxonomic_analysis/images/megan_import_7.png)
 
@@ -177,11 +177,11 @@ We will now describe how to extract results from MEGAN. This is particularly use
 
 ![../raw/master/taxonomic_analysis/images/megan_export_4.png](../raw/master/taxonomic_analysis/images/megan_export_4.png)
 
-* Create an informative file name (perhaps labeled with the suffix `tsv.txt`) and save to convenient location on your hard disk, we will be accessing this file later for downstream analysis
+* Create an informative file name (perhaps labelled with the suffix `tsv.txt`) and save to convenient location on your hard disk, we will be accessing this file later for downstream analysis
 
 ![../raw/master/taxonomic_analysis/images/megan_export_5.png](../raw/master/taxonomic_analysis/images/megan_export_5.png)
 
-* Check out your extracted file and note that it is a matrix of read counts for each sample, declined to the appropreate taxonomy on the vertical axis with values separated by tabs.
+* Check out your extracted file and note that it is a matrix of read counts for each sample, declined to the appropriate taxonomy on the vertical axis with values separated by tabs.
 ```
 nielsh$ head HOT_megan_table.txt 
 #Datasets	 1_upper_euphotic.refseq.blastout.parsed.txt	 6_upper_euphotic.refseq.blastout.parsed.txt	 2_chlorophyllmax.refseq.blastout.parsed.txt	 3_below_euphotic.refseq.blastout.parsed.txt	 5_uppermesopelagic.refseq.blastout.parsed.txt	 7_omz.refseq.blastout.parsed.txt	 4_deepabyss.refseq.blastout.parsed.txt
