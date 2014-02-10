@@ -37,6 +37,9 @@ To use a database for rRNA Annotation, it must be placed within the `taxonomic` 
 *Note:* This `blastDB` folder does not have to sit with the python code, as long as you've specified a folder for the setup , it will happily work (in case you like to keep your databases in one particular hard drive and the like).
 
 # Running the Pipeline With the GUI
+
+[Initial Startup (with a less messy desktop)](http://i.imgur.com/Wt3NFMz.png)
+
 On your first time using the application, you will be prompted to provide the paths to the binaries of Python, Perl, and Pathway Tools. On most unix-based systems, the locations of these executables can be discovered by typing `which python`, and `which perl` into your terminal. The results of these commands can be pasted directly into the relevant fields. 
 
 MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file `MetaPathways.py` within the location you've specified. 
