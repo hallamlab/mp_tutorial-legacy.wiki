@@ -23,7 +23,8 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 
 #### Result Files
 Here are results in case you get stuck at one point.
-* MetaPathways (.megan.csv files): [HOT_Sanger_megan.csv.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger_megan.csv.zip)
+* MetaPathways (.megan.csv.txt files): [HOT_Sanger_megan_csvs.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger_megan_csvs.zip)
+* MetaPathways (.megan.csv.txt files): [HOT_Sanger_megan_dsvs.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger_megan_dsvs.zip)
 * MEGAN Output: [HOT_megan_table.txt](../raw/master/taxonomic_analysis/files/HOT_megan_table.txt)
 
 ### 1. Taxonomic Annotation Methods
