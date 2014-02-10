@@ -44,13 +44,13 @@ On your first time using the application, you will be prompted to provide the pa
 
 MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file `MetaPathways.py` within the location you've specified. 
 
-![Imgur](http://i.imgur.com/5vE1noI.png)
+![Imgur](http://i.imgur.com/D5i2z6b.png?1)
 
 It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section `Reference Databases`.
 
 Once these have been specified, you may proceed to the next stage, which includes parameter setup. These parameters essentially reflect what is contained within the `template_param.txt` file.
 
-![Imgur](http://i.imgur.com/tYQPXIj.png)
+![Imgur](http://i.imgur.com/hgDIO2i.png?1)
 
 Then come input and output folder specifications. Click on `Stages` at the top to proceed.
 
@@ -63,6 +63,8 @@ Then, pipeline stages can be specified with either a `run`, `redo`, or `skip` op
 ![Imgur](http://i.imgur.com/qb5M9hE.png)
 
 When you have determined your parameters and specifications for the pipeline are correct, click on`Run`.
+
+![Imgur](http://i.imgur.com/X8rk3JB.png)
 
 # Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
