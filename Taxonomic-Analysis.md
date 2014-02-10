@@ -61,9 +61,9 @@ read_001, Proteobacteria, 100
 ```
 where the `read`, `identity`, and `score` positions represent the original DNA read identifier, the taxonomic annotation, and the search score, respectively.
 
-#### Silva and Greengenes Outputs
+#### Silva and GreenGenes Outputs
 
-First start with the MetaPathways output files from the Hawaii ocean time-series (HOT) fosmid-ends as an example [HOT_Sanger.zip](https://dl.dropboxusercontent.com/u/551265/HOT_Sanger.zip). The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output `results/rRNA/` folder taking the form of: `<sample>.<database>.rRNA.stats.txt`
+First start with the MetaPathways output files from the Hawaii ocean time-series (HOT) fosmid-ends as an example [HOT_Sanger.zip](https://dl.dropboxusercontent.com/u/551265/HOT_Sanger.zip). The raw BLAST files from the Silva and GreenGenes rRNA databases are processed and placed in the output `results/rRNA/` folder taking the form of: `<sample>.<database>.rRNA.stats.txt`
 
 The script [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py) has been implemented to reformat taxonomic files. Example usage is as follows:
 ```
@@ -102,7 +102,7 @@ If you had problems running any of the above scripts, you can still follow along
 
 ### 3. Loading Results into MEGAN
 
-Once you have generated the megan-compatible `.megan.csv` or `.megan.dsv` files by one of the above scripts you it is a relatively simple process to load these into megan:
+Once you have generated the MEGAN-compatible `.megan.csv` or `.megan.dsv` files by one of the above scripts you it is a relatively simple process to load these into MEGAN:
 ```
 head 1_upper_euphotic.refseq.blastout.parsed.txt.megan.csv
 1_upper_euphotic_7770_0, Synechococcus sp. WH 8109, 1642
@@ -220,7 +220,7 @@ HOT_data <- read.table("HOT_megan_table.txt", header=TRUE, sep="\t", row.names=1
 ```
 Here the `header=TRUE` tells the `read.table()` function to use the text in the first line as variable names, `sep="\t"` helps with the parsing of tab characters, and `row.names=1` says the first column of the matrix should be used as row names (can't be any duplicates).
 
-* Even though your data loaded properly is its good practice to take a quick look the parsing job by using the `head()`, `tail()`, and `dim()` functions to check the first and last few lines, as well as the dimension of the loaded file.
+* Even though your data loaded properly it is good practice to take a quick look the parsing job by using the `head()`, `tail()`, and `dim()` functions to check the first and last few lines, as well as the dimension of the loaded file.
 
 ```
 head(HOT_data)
@@ -271,7 +271,7 @@ plot(HOT_data.euclid.fit, main="Distance: Euclidian, Clustering:Complete")
 
 Note that you can generally add a title to anything using the `main=` option.
 
-* The default clustering method is called complete, but we will not labour upon the choice too much. It is an important and widely researched area within statistical analysis, and there exists a wide variety of distances, similarity metrics, and clustering methods to use for different occasions (See Chapters 3 and 4 of [_Numerical Ecology with R_](http://www.springer.com/statistics/life+sciences,+medicine+%26+health/book/978-1-4419-7975-9) or Chapter 8 of [_Numerical Ecology_](https://www.elsevier.com/books/numerical-ecology/legendre/978-0-444-53868-0), by Borcard et al. (2011) and Legendre et al. (2012), respectively. A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's_method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
+* The default clustering method is called complete, but we will not labour upon the choice too much. It is an important and widely researched area within statistical analysis, and there exists a wide variety of distances, similarity metrics, and clustering methods to use for different occasions (See Chapters 3 and 4 of [_Numerical Ecology with R_](http://www.springer.com/statistics/life+sciences,+medicine+%26+health/book/978-1-4419-7975-9) or Chapter 8 of [_Numerical Ecology_](https://www.elsevier.com/books/numerical-ecology/legendre/978-0-444-53868-0), by Borcard et al. (2011) and Legendre et al. (2012), respectively. A long-time favourite of ecologists is known as the [Bray-Curtis similarity](http://en.wikipedia.org/wiki/Bray–Curtis_dissimilarity) and [Ward's method](http://en.wikipedia.org/wiki/Ward's_method). However, these are not usually loaded into R by default but are contained in the `ecodist` package:
 
 ```python
 try(library("ecodist"), install.packages("ecodist")) # try load, otherwise install
@@ -309,7 +309,7 @@ Here is our first one of our complicated R calls. The function `heatmap.2()` has
 
 `trace` - line statistic that is not immediately useful to the plot
 
-We can also make a similar plot for the Bray-Curtis and Ward clustering. To differentate them I changed the colouring scheme.
+We can also make a similar plot for the Bray-Curtis and Ward clustering. To differentiate them I changed the colouring scheme.
 
 ```python
 bc_dend <- as.dendrogram(HOT_data.bcdist.ward.fit) # get ordering for heatmap
@@ -319,7 +319,7 @@ heatmap.2(as.matrix(HOT_data.t.bcdist), margin=c(14,14), Rowv=bc_dend, Colv=bc_d
 
 ![../raw/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png)
 
-One other issue with clustering is its stability which can be assessed by a Monte Carlo subsampling technique known as bootstrapping in order to obtain empirical _p_-values. This can be done with the r package `pvclust`. You must also specify a number of bootstraps with the `n` parameter, usually 1000 is adequate, but it may take a few minutes for your computer to complete the clustering.
+One other issue with clustering is its stability which can be assessed by a Monte Carlo subsampling technique, known as bootstrapping, in order to obtain empirical _p_-values. This can be done with the r package `pvclust`. You must also specify a number of bootstraps with the `n` parameter, usually 1000 is adequate, but it may take a few minutes for your computer to complete the clustering.
 ```python
 library(pvclust)
 HOT_data.pv_fit <- pvclust(HOT_data, method.hclust="complete", method.dist="euclidian", n=1000) # in this case no transform is need
@@ -328,7 +328,7 @@ plot(HOT_data.pv_fit)
 
 ![../raw/master/taxonomic_analysis/images/bray_ward_clustering_boot.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering_boot.png)
 
-P-values are reported at each node of the tree in two varieties Approximately Unbiased (AU) in Red and Bootstrapped P-values (BP) in green. Generally the AU values are preferred, but there are cases where this is not all ways the case (Suzuki, 2006).
+P-values are reported at each node of the tree in two varieties Approximately Unbiased (AU) in Red and Bootstrapped P-values (BP) in green. Generally the AU values are preferred, but this is not always the case (Suzuki, 2006).
 Note that the `pvclust` function has a whole new set of defaults (see `?pvclust` in the R terminal). Unfortunately, there is no Bray-Curtis distance programmed in, but we have written a function `pvclust_bcdist.R` that quickly adds it as the function using `hclust` under the hood.
 
 ```python
@@ -350,9 +350,9 @@ HOT_heat <- heatmap.2(as.matrix(HOT_data.log), margin=c(14,14), col=my_colours, 
 ```
 ![../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png](../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png)
 
-Note that here we applied a log transform to pull in in the large values found in _Proteobacteria_. Data transforms are another thing to think about in terms of scaling, centring and relativizing count data, the outcome is very case dependant. However, taking simple monotone transforms, like the log and square root,  are generally a good procedure to deal with overly large values. Chris will discuss some other transforms later in his talk on [[Canonical Analysis]].
+Note that here we applied a log transform to pull the large values found in _Proteobacteria_. Data transforms are another thing to think about in terms of scaling, centring and relativizing count data, but the outcome is very case dependant. However, taking simple monotone transforms, like the log and square root,  are generally a good procedure to deal with overly large values. Chris will discuss some other transforms later in his talk on [[Canonical Analysis]].
 
-Finally another visualization R package that is becoming popular is ggplot2 (http://ggplot2.org/, <http://docs.ggplot2.org/>), based on the principles outlined in the Grammar of Graphics (Wilkinson et al., 2006). This package is extremely powerful, but also very complicated to use. We will aspects of it in more detail in [[Introduction to Downstream Analysis in R]] on Wednesday.
+Finally another visualization R package that is becoming popular is ggplot2 (http://ggplot2.org/, <http://docs.ggplot2.org/>), based on the principles outlined in the Grammar of Graphics (Wilkinson et al., 2006). This package is extremely powerful, but also very complicated to use. We will talk about aspects of it in more detail in [[Introduction to Downstream Analysis in R]] on Wednesday.
 
 ```python
 library(ggplot2)
@@ -361,13 +361,13 @@ HOT_data.log$taxa = rownames(HOT_data.log) # add taxa from rownames to Data Fram
 HOT_data.log.m <- melt(HOT_data.log)
 colnames(HOT_data.log.m)[2] = "sample" # rename variable column to sample
 
-# in order to plot things in properly, the order of each variable has to be explicitly set
+# in order to plot things properly, the order of each variable has to be explicitly set
 name_order <- HOT_data.bcdist.ward.fit$labels[HOT_data.bcdist.ward.fit$order] # get order of samples from clustering
 HOT_data.log.m$sample <- factor(HOT_data.log.m$sample, levels=name_order) # set order of samples
 HOT_data.log.m$taxa <- factor(HOT_data.log.m$taxa, levels=unique(HOT_data.log.m$taxa)) # set order of taxa
 
 # cut bray-curtis clustering to get groups
-bc_ward_groups <- cutree(HOT_data.bcdist.ward.fit, h=0.2) # slice dendrogram for groups (hight=0.2)
+bc_ward_groups <- cutree(HOT_data.bcdist.ward.fit, h=0.2) # slice dendrogram for groups (height=0.2)
 HOT_data.log.m$clust_group <- as.vector(bc_ward_groups[as.vector(HOT_data.log.m[,"sample"])])
 HOT_data.log.m$clust_group <- as.factor(HOT_data.log.m$clust_group) # set group numbers as factors
 
@@ -380,7 +380,7 @@ g # plot it, whew!
 ```
 ![../raw/master/taxonomic_analysis/images/HOT_bubble_log_bray.png](../raw/master/taxonomic_analysis/images/HOT_bubble_log_bray.png)
 
-It is relatively simple for R to output plots in vector-based `.pdf` and `.svg` plots which can then be prepared in a graphic design program like Adobe Illustrator to be integrated together with other figures. For instance, the bubble plot above could integrated with the bootstrapped Bray-Curtis Wald-clustering dendrogram to create a dense figure of information.
+It is relatively simple for R to output plots in vector-based `.pdf` and `.svg` plots, which can then be prepared in a graphic design program like Adobe Illustrator, to be integrated together with other figures. For instance, the bubble plot above could integrated with the bootstrapped Bray-Curtis Wald-clustering dendrogram to create a dense figure of information.
 
 ### Readings & References
 * [N. R. Pace, A Molecular View of Microbial Diversity and the Biosphere, Science 276, 734–740 (1997).](http://www.ncbi.nlm.nih.gov/pubmed/9115194) [pdf](../raw/master/taxonomic_analysis/papers/Science_1997_Pace.pdf)
