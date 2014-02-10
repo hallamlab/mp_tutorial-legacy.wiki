@@ -53,6 +53,7 @@ Some functional protein annotations are have enough specificity to a particular 
 ![../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png](../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png)
 
 ### Priming MetaPathways output for MEGAN
+
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. Search hits can be imported into MEGAN in the following comma-separated format
 ```
 read, identity, score
@@ -61,7 +62,8 @@ read_001, Proteobacteria, 100
 where the `read`, `identity`, and `score` positions represent the original DNA read identifier, the taxonomic annotation, and the search score, respectively.
 
 #### Silva and Greengenes Outputs
-The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output `results/rRNA/` folder taking the form of: `<sample>.<database>.rRNA.stats.txt`
+
+First start with the MetaPathways output files from the Hawaii ocean time-series (HOT) fosmid-ends as an example [HOT_Sanger.zip](../raw/master/taxonomic_analysis/code/HOT_Sanger.zip). The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output `results/rRNA/` folder taking the form of: `<sample>.<database>.rRNA.stats.txt`
 
 The script [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py) has been implemented to reformat taxonomic files. Example usage is as follows:
 ```
