@@ -1,50 +1,34 @@
-= Installation
+# Installation
 Here the installation process and dependencies are outlined. Below, usage notes and further installation steps universal to all operating systems are described. Note that MetaPathways2 is comprised of two components - a graphical user interface in C++, and separate Python code. In many ways, the MetaPathways2 application is a driver for the underlying Python libraries which compose the pipeline.
 
-==  Dependencies :
+##  Dependencies :
 All versions require Python 2.7, a version of the Perl interpreter, and the latest version of Pathway Tools to be installed on the system in order for the pipeline to function as intended.
 
-==  For Mac OS/X
+##  For Mac OS/X
 
-=== Download : 
+### Download : 
 Click here for an archive. 
 1. Mount the MetaPathways2.dmg file and drag and drop the MetaPathways2 app to your Applications to install it. 
 2. Move the contents of the extracted archive, which contains the Python codebase, to a location of your choice (eg ~/MetaPathways2)
 Launch the MetaPathways2 application through finder to begin. 
 
-== For Linux-based systems :
-=== Download : 
+## For Linux-based systems :
+### Download : 
 
 1. Click here for an archive. Uncompress to a location of choice.
 2. Run ./MetaPathways2.sh to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
-== For Windows-based systems :
+## For Windows-based systems :
 *NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below 'Running the Pipeline By Hand', and 'Visualization of Results'.
 
-=== Download : 
+### Download : 
 1. Click here for an archive.
 2. Unzip to a folder of your choosing and execute MetaPathways2.exe to begin using.
 
-= Reference Databases
+# Reference Databases
 There is a folder named 'blastDB' within the top level of the python codebase. It should be set up with the following example structure :
 
- \MetaPathways2
-   \blastDB
-       \taxonomic
-         - LSURef_111_tax_silva
-         - formatted
-            - LSURef_111_tax_silva.nhr
-            - LSURef_111_tax_silva.nin
-            - LSURef_111_tax_silva.nsq
-      \functional
-         - CAZy_2013-07-13
-         - formatted
-            - CAZy_2013-07-13.phr
-            - CAZy_2013-07-13.pin
-            - CAZy_2013-07-13.prj
-            - CAZy_2013-07-13.psq
-            ... etc
-      \functional_categories
+
 
 To use a database for ORF Annotation, it must be placed within the *functional/* folder. If it is unformatted, MetaPathways2 will automatically format the database and place the formatted database files into the *functional/formatted* folder. (So, if you have already formatted database files, you simply have to place the formatted files into the *functional/formatted* folder, and ensure that the original database file sits within the *functional* folder for MetaPathways2 to pick it up and begin using it immediately without formatting it again).
 
@@ -52,21 +36,21 @@ To use a database for rRNA Annotation, it must be placed within the *taxonomic/*
 
 *Note:* This 'blastDB' folder does not have to sit with the python code, as long as you've specified a folder for the setup , it will happily work (in case you like to keep your databases in one particular hard drive and the like).
 
-= Running the Pipeline With the GUI
+# Running the Pipeline With the GUI
 On your first time using the application, you will be prompted to provide the paths to the binaries of Python, Perl, and Pathway Tools. On most unix-based systems, the locations of these executables can be discovered by typing 'which python', and 'which perl' into your terminal. The results of these commands can be pasted directly into the relevant fields. 
 
 MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file 'MetaPathways.py' within the location you've specified. 
 
 It also requires that the location of the reference database folder 'blastDB' is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section 'Reference Databases'.
 
-= Running the Pipeline By Hand
+# Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
 
-python MetaPathways.py -c template_config.txt -p template_param.txt -i /path/to/input/folder -o /path/to/output/folder -v -r overlay(or overwrite)
+`python MetaPathways.py -c template_config.txt -p template_param.txt -i /path/to/input/folder -o /path/to/output/folder -v -r overlay(or overwrite)`
 
 Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit https://github.com/hallamlab/MetaPathways/wiki/MetaPathways-v1.0-Installation#wiki-5-configuring-the-template_configtxt.
 
-= Visualization of Results
+# Visualization of Results
 
-= Questions or Concerns?
+# Questions or Concerns?
 Email me! - Michael Wu - michaeldubyu@gmail.com
