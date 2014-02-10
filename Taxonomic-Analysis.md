@@ -26,7 +26,7 @@ Here are results in case you get stuck at one point.
 * MetaPathways (.megan.csv files): [HOT_Sanger_megan.csv.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger_megan.csv.zip)
 * MEGAN Output: [HOT_megan_table.txt](../raw/master/taxonomic_analysis/files/HOT_megan_table.txt)
 
-### Taxonomic Annotation Methods
+### 1. Taxonomic Annotation Methods
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. 
 
@@ -100,7 +100,7 @@ python metapathways_last_to_megan.py -i HOT_Sanger/*/blast_results/*refseq*parse
 
 If you had problems running any of the above scripts, you can still follow along by downloading and extracting [HOT_Sanger_megan.csv.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger_megan.csv.zip).
 
-### Loading Results into MEGAN
+### 2. Loading Results into MEGAN
 
 Once you have generated the megan-compatible `.megan.csv` or `.megan.dsv` files by one of the above scripts you it is a relatively simple process to load these into megan:
 ```
@@ -155,7 +155,7 @@ The read taxonomies will be extracted and placed on the NCBI Taxonomy using the 
 
 There are many analytical features of MEGAN that you can explore (e.g. microbial charts, word maps, etc.) which are all described in the MEGAN4 paper (Huson et al., 2011) as well as the MEGAN software manual.
 
-### Export Taxonomy Results from MEGAN
+### 3. Export Taxonomy Results from MEGAN
 
 We will now describe how to extract results from MEGAN. This is particularly useful for declining the taxonomic tree before preforming a downstream analysis in a statistical environment like R.
 
@@ -209,7 +209,7 @@ Bacteroidetes	 189	 129	 80	 103	 126	 237	 211
 ```
 You should now have a file that can be loaded into an R Data Frame.
 
-### Hierarchical Clustering in R
+### 4. Hierarchical Clustering in R
 
 We will now go over the basis of hierarchical clustering your [exported MEGAN file](../raw/master/taxonomic_analysis/files/HOT_megan_table.txt) in the R Statistical Environment.
 
