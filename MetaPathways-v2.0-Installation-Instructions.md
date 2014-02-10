@@ -28,27 +28,27 @@ Launch the MetaPathways2 application through finder to begin.
 # Reference Databases
 There is a folder named 'blastDB' within the top level of the python codebase. It should be set up with the following example structure :
 
+![Database setup example.](http://i.imgur.com/iyYpCTz.png)
 
+To use a database for ORF Annotation, it must be placed within the `functional` folder. If it is unformatted, MetaPathways2 will automatically format the database and place the formatted database files into the `functional/formatted` folder. (So, if you have already formatted database files, you simply have to place the formatted files into the `functional/formatted` folder, and ensure that the original database file sits within the `functional` folder for MetaPathways2 to pick it up and begin using it immediately without formatting it again).
 
-To use a database for ORF Annotation, it must be placed within the *functional/* folder. If it is unformatted, MetaPathways2 will automatically format the database and place the formatted database files into the *functional/formatted* folder. (So, if you have already formatted database files, you simply have to place the formatted files into the *functional/formatted* folder, and ensure that the original database file sits within the *functional* folder for MetaPathways2 to pick it up and begin using it immediately without formatting it again).
+To use a database for rRNA Annotation, it must be placed within the `taxonomic` folder. If it is unformatted, MetaPathways2 will automatically format the database and place the formatted database files into the `taxonomic/formatted` folder. (So, if you have already formatted database files, you simply have to place the formatted files into the `taxonomic/formatted` folder, and ensure that the original database file sits within the `taxonomic` folder for MetaPathways2 to pick it up and begin using it immediately without formatting it again).
 
-To use a database for rRNA Annotation, it must be placed within the *taxonomic/* folder. If it is unformatted, MetaPathways2 will automatically format the database and place the formatted database files into the *taxonomic/formatted* folder. (So, if you have already formatted database files, you simply have to place the formatted files into the *taxonomic/formatted* folder, and ensure that the original database file sits within the *taxonomic* folder for MetaPathways2 to pick it up and begin using it immediately without formatting it again).
-
-*Note:* This 'blastDB' folder does not have to sit with the python code, as long as you've specified a folder for the setup , it will happily work (in case you like to keep your databases in one particular hard drive and the like).
+*Note:* This `blastDB` folder does not have to sit with the python code, as long as you've specified a folder for the setup , it will happily work (in case you like to keep your databases in one particular hard drive and the like).
 
 # Running the Pipeline With the GUI
-On your first time using the application, you will be prompted to provide the paths to the binaries of Python, Perl, and Pathway Tools. On most unix-based systems, the locations of these executables can be discovered by typing 'which python', and 'which perl' into your terminal. The results of these commands can be pasted directly into the relevant fields. 
+On your first time using the application, you will be prompted to provide the paths to the binaries of Python, Perl, and Pathway Tools. On most unix-based systems, the locations of these executables can be discovered by typing `which python`, and `which perl` into your terminal. The results of these commands can be pasted directly into the relevant fields. 
 
-MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file 'MetaPathways.py' within the location you've specified. 
+MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file `MetaPathways.py` within the location you've specified. 
 
-It also requires that the location of the reference database folder 'blastDB' is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section 'Reference Databases'.
+It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section `Reference Databases`.
 
 # Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
 
 `python MetaPathways.py -c template_config.txt -p template_param.txt -i /path/to/input/folder -o /path/to/output/folder -v -r overlay(or overwrite)`
 
-Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit https://github.com/hallamlab/MetaPathways/wiki/MetaPathways-v1.0-Installation#wiki-5-configuring-the-template_configtxt.
+Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit [this document](https://github.com/hallamlab/MetaPathways/wiki/MetaPathways-v1.0-Installation#wiki-5-configuring-the-template_configtxt).
 
 # Visualization of Results
 
