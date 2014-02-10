@@ -96,6 +96,8 @@ Finally, we can use MEGAN in the traditional way with the [metapathways_last_to_
 python metapathways_last_to_megan.py -i HOT_Sanger/*/blast_results/*refseq.lastout.*parsed.txt -o .
 ```
 
+If you had problems running any of the above scripts, you can still follow along by downloading and extracting [HOT_Sanger_megan.csv.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger_megan.csv.zip).
+
 ### Loading Results into MEGAN
 
 Once you have generated the megan-compatible `.megan.csv` or `.megan.dsv` files by one of the above scripts you it is a relatively simple process to load these into megan:
