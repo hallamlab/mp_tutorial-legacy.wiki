@@ -44,17 +44,17 @@ On your first time using the application, you will be prompted to provide the pa
 
 MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file `MetaPathways.py` within the location you've specified. 
 
-![Imgur](http://i.imgur.com/5vE1noI)
+![Imgur](http://i.imgur.com/5vE1noI.png)
 
 It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section `Reference Databases`.
 
 Once these have been specified, you may proceed to the next stage, which includes parameter setup. These parameters essentially reflect what is contained within the `template_param.txt` file.
 
-![Imgur](http://i.imgur.com/tYQPXIj)
+![Imgur](http://i.imgur.com/tYQPXIj.png)
 
 Then come input and output folder specifications.
 
-![Imgur](http://i.imgur.com/Q9eKI61)
+![Imgur](http://i.imgur.com/Q9eKI61.png)
 
 You can simply place all the samples you wish to process into one folder, and select this folder as input. MetaPathways will automatically determine which samples to run based on the sample type you specify additionally (default fasta). Output will be placed in different folders for each sample in the output folder you've specified.
 
