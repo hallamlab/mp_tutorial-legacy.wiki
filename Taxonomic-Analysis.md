@@ -71,7 +71,7 @@ metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
 ```
 where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0's new 'Delimiter Separated Value' standard. For example the command below would create MEGAN compatible input of the 16S hits found in Silva for each each Hawaii Ocean Time-series sample located in the pipeline output file HOT_Sanger/:
 ```bash
-metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*silva* -o . --dsv
+metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*ssu*.rRNA.stats.txt -o . 
 ```
 
 The above example used Unix-style globs to find multiple files. For a primer on how these work see [[A Note on Unix Command-line globs]].
@@ -84,7 +84,7 @@ With COG it is best to take the results from the parsed-BLAST or LAST output dir
 ```
 Similar to the previous script, [metapathways_cog_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_cog_to_megan.py) extracts the taxonomic counts from the parsed results file. As an example, one could explot the above file pattern like so
 ```
-python metapathways_cog_to_megan.py -i <output>/*/blast_results/*cog.lastout.*parsed.txt -o .
+python metapathways_cog_to_megan.py -i <output>/*/blast_results/*cog*parsed.txt -o .
 ```
 which can be though off as finding all the files containing `lastout` and ending in `.parsed.txt` and outputing `.megan.csv` files in my current directory (aka `.`). As a practical example, we can use the HOT data again:
 ```
@@ -95,7 +95,7 @@ placing all the `cog.megan.csv` results in the current directory `.`.
 #### RefSeq Megan Taxonomy
 Finally, we can use MEGAN in the traditional way with the [metapathways_last_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_last_to_megan.py) script, parse the RefSeq results `<sample>.refseq.[blast/last]out.parsed.txt` found in the `blast_results/` folder.
 ```
-python metapathways_last_to_megan.py -i HOT_Sanger/*/blast_results/*refseq.lastout.*parsed.txt -o .
+python metapathways_last_to_megan.py -i HOT_Sanger/*/blast_results/*refseq*parsed.txt -o .
 ```
 
 If you had problems running any of the above scripts, you can still follow along by downloading and extracting [HOT_Sanger_megan.csv.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger_megan.csv.zip).
