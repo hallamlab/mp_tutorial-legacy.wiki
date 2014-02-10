@@ -52,7 +52,7 @@ Some functional protein annotations are have enough specificity to a particular 
 
 ![../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png](../raw/master/taxonomic_analysis/images/figure_X_COGs_MEGAN.png)
 
-### Priming MetaPathways output for MEGAN
+### 2. Priming MetaPathways output for MEGAN
 
 Within MetaPathways all three methods of taxonomic identification, rRNA genes, COGs, and Megan LCA Taxonomy, are implemented. The identification of rRNA genes from the GreenGenes and Silva databases is performed via a seed-and-extend sequence homology algorithm BLAST with parameters being controlled as modifiable parameters, parsed result files can be found in the results/rRNA/ folder. Search hits can be imported into MEGAN in the following comma-separated format
 ```
@@ -100,7 +100,7 @@ python metapathways_last_to_megan.py -i HOT_Sanger/*/blast_results/*refseq*parse
 
 If you had problems running any of the above scripts, you can still follow along by downloading and extracting [HOT_Sanger_megan.csv.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger_megan.csv.zip).
 
-### 2. Loading Results into MEGAN
+### 3. Loading Results into MEGAN
 
 Once you have generated the megan-compatible `.megan.csv` or `.megan.dsv` files by one of the above scripts you it is a relatively simple process to load these into megan:
 ```
@@ -155,7 +155,7 @@ The read taxonomies will be extracted and placed on the NCBI Taxonomy using the 
 
 There are many analytical features of MEGAN that you can explore (e.g. microbial charts, word maps, etc.) which are all described in the MEGAN4 paper (Huson et al., 2011) as well as the MEGAN software manual.
 
-### 3. Export Taxonomy Results from MEGAN
+### 4. Export Taxonomy Results from MEGAN
 
 We will now describe how to extract results from MEGAN. This is particularly useful for declining the taxonomic tree before preforming a downstream analysis in a statistical environment like R.
 
@@ -209,7 +209,7 @@ Bacteroidetes	 189	 129	 80	 103	 126	 237	 211
 ```
 You should now have a file that can be loaded into an R Data Frame.
 
-### 4. Hierarchical Clustering in R
+### 5. Hierarchical Clustering in R
 
 We will now go over the basis of hierarchical clustering your [exported MEGAN file](../raw/master/taxonomic_analysis/files/HOT_megan_table.txt) in the R Statistical Environment.
 
