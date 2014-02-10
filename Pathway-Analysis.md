@@ -23,7 +23,7 @@ This section will focus on the use of the features of Pathway Tools to analyize 
 
 ### Extract pathways and associated ORFs into long and wide table formats
 
-Once ePGDBs are placed in the `ptools-local/pgdbs/user/ directory pathways can be extracted via the [extract_pathway_table_from_pgdb.pl]()
+Once ePGDBs are placed in the `ptools-local/pgdbs/user/ directory pathways can be extracted via the [extract_pathway_table_from_pgdb.pl](../tree/master/pathway_analysis/code/extract_pathway_table_from_pgdb.pl)
 
 ```python
 # Niels Hanson
