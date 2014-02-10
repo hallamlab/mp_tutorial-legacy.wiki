@@ -57,7 +57,8 @@ On your first time using the application, you will be prompted to provide the pa
 
 MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file 'MetaPathways.py' within the location you've specified. 
 
-It also requires that the location of the reference database folder 'blastDB' is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section 
+It also requires that the location of the reference database folder 'blastDB' is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section #wiki-reference-databases.
+
 = Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
 
