@@ -67,11 +67,11 @@ First start with the MetaPathways output files from the Hawaii ocean time-series
 
 The script [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py) has been implemented to reformat taxonomic files. Example usage is as follows:
 ```
-metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
+python metapathways_rRNA_to_megan.py -i [file_glob] -o output_directory --dsv
 ```
 where the `-i`, `-o` specify multiple input files and an output directory, while the `--dsv` flag is used to append the `.dsv` suffix to the output files for use with MEGAN v5.0's new 'Delimiter Separated Value' standard. For example, the command below would create MEGAN compatible input of the 16S hits found in Silva for each each Hawaii Ocean Time-series sample located in the pipeline output file HOT_Sanger/:
 ```bash
-metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*ssu*.rRNA.stats.txt -o . 
+python metapathways_rRNA_to_megan.py -i HOT_Sanger/*/results/rRNA/*ssu*.rRNA.stats.txt -o . 
 ```
 
 The above example used Unix-style globs to find multiple files. For a primer on how these work see [[A Note on Unix Command-line globs]].
