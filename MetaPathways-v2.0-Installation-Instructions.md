@@ -52,14 +52,17 @@ Once these have been specified, you may proceed to the next stage, which include
 
 ![Imgur](http://i.imgur.com/tYQPXIj.png)
 
-Then come input and output folder specifications.
+Then come input and output folder specifications. Click on `Stages` at the top to proceed.
 
 ![Imgur](http://i.imgur.com/Q9eKI61.png)
 
 You can simply place all the samples you wish to process into one folder, and select this folder as input. MetaPathways will automatically determine which samples to run based on the sample type you specify additionally (default fasta). Output will be placed in different folders for each sample in the output folder you've specified.
 
+Then, pipeline stages can be specified with either a `run`, `redo`, or `skip` option. To purge existing data, click the checkbox below. Grids can also be setup through the `Grid Setup` window.
 
+![Imgur](http://i.imgur.com/qb5M9hE.png)
 
+When you have determined your parameters and specifications for the pipeline are correct, click on`Run`.
 
 # Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
