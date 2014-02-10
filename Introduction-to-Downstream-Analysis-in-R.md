@@ -10,7 +10,7 @@ The R Statistical environment is a extremely useful and powerful framework for d
 
 ### Prerequitites
 
-* Install R Studio
+* Install R Studio <http://www.rstudio.com/>
 * Perl v5.x <http://www.perl.org/>
 
 ### Downloads
