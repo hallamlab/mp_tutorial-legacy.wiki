@@ -19,6 +19,7 @@ Launch the MetaPathways2 application through finder to begin.
 2. Run ./MetaPathways2.sh to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
 == For Windows-based systems :
+*NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below 'Running the Pipeline By Hand'.
 
 === Download : 
 1. Click here for an archive.
@@ -62,5 +63,3 @@ And that concludes mandatory installation procedures.
 
 = Questions or Concerns?
 Email me! - Michael Wu - michaeldubyu@gmail.com
-
-
