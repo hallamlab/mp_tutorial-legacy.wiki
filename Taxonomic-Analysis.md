@@ -210,7 +210,7 @@ You should now have a file that can be loaded into an R Data Frame.
 We will now go over the basis of hierarchical clustering your exported MEGAN file in the R Statistical Environment.
 
 * The first thing to do is to set your working directory to the __convenient__ location where you saved your  exported MEGAN file using the `setwd()` function and then read in your file as a dataframe using the `read.table()` function.
-```R
+```
 setwd("~/Desktop/")
 HOT_data <- read.table("HOT_megan_table.txt", header=TRUE, sep="\t", row.names=1)
 ```
