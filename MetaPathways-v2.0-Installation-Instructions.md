@@ -28,7 +28,7 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 # Reference Databases
 There is a folder named 'blastDB' within the top level of the python codebase. It should be set up with the following example structure :
 
-![Initial Startup (with a less messy background, hopefully)](http://i.imgur.com/Wt3NFMz.png?1)
+->[Imgur](http://i.imgur.com/Wt3NFMz.png?1)<-
 
 To use a database for ORF Annotation, it must be placed within the `functional` folder. If it is unformatted, MetaPathways2 will automatically format the database and place the formatted database files into the `functional/formatted` folder. (So, if you have already formatted database files, you simply have to place the formatted files into the `functional/formatted` folder, and ensure that the original database file sits within the `functional` folder for MetaPathways2 to pick it up and begin using it immediately without formatting it again).
 
