@@ -17,7 +17,7 @@ In this portion of the tutorial we will focus on the taxonomic output of MetaPat
 ### Downloads
 
 * Presentation Slides: MetaPathways_Tutorial_Taxonomic_Analysis.pdf
-* MetaPathways output: Hawaii-ocean Time-series (HOT) Fosmid-ends - [HOT_Sanger.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger.zip)
+* MetaPathways output: Hawaii-ocean Time-series (HOT) Fosmid-ends - [HOT_Sanger.zip](https://dl.dropboxusercontent.com/u/551265/HOT_Sanger.zip)
 * metapathways_to_megan Python scripts: [metapathways_rRNA_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py), [metapathways_COG_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_COG_to_megan.py), [metapathways_last_to_megan.py](../raw/master/taxonomic_analysis/code/metapathways_last_to_megan.py)
 * Complete R Script:  [mp_tutorial_taxonomic_analysis.R](../raw/master/taxonomic_analysis/code/mp_tutorial_taxonomic_analysis.R)
 
@@ -63,7 +63,7 @@ where the `read`, `identity`, and `score` positions represent the original DNA r
 
 #### Silva and Greengenes Outputs
 
-First start with the MetaPathways output files from the Hawaii ocean time-series (HOT) fosmid-ends as an example [HOT_Sanger.zip](../raw/master/taxonomic_analysis/files/HOT_Sanger.zip). The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output `results/rRNA/` folder taking the form of: `<sample>.<database>.rRNA.stats.txt`
+First start with the MetaPathways output files from the Hawaii ocean time-series (HOT) fosmid-ends as an example [HOT_Sanger.zip](https://dl.dropboxusercontent.com/u/551265/HOT_Sanger.zip). The raw BLAST files from the Silva and Greengenes rRNA databases are processed and placed in the output `results/rRNA/` folder taking the form of: `<sample>.<database>.rRNA.stats.txt`
 
 The script [metapathways_rRNA_to_megan.py](../tree/master/taxonomic_analysis/code/metapathways_rRNA_to_megan.py) has been implemented to reformat taxonomic files. Example usage is as follows:
 ```
