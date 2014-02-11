@@ -23,7 +23,7 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 
 ### Download : 
 1. Click here for an archive.
-2. Unzip to a folder of your choosing and execute MetaPathways2.exe to begin using.
+2. Unzip to a folder of your choosing and execute `MetaPathways2.exe` to begin using.
 
 # Reference Databases
 There is a folder named 'blastDB' within the top level of the python codebase. It should be set up with the following example structure :
