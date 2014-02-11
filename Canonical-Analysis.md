@@ -14,8 +14,8 @@ Tutorial slides:
 [Canonical_analysis.pptx]()
 
 Input files:
-[megan_output.csv]()
-[explanatory_variables.csv]()
+[megan_output.csv](https://www.dropbox.com/s/3jz5ukl81o7v1qg/HOT_megan_table.csv)
+[explanatory_variables.csv](https://www.dropbox.com/s/cz3s9tlao7520ig/HOT_ex_var2.csv)
 
 Source code:
 [Canonical.R](https://www.dropbox.com/s/o4nek1syjo8bpm7/Canonical.R)
