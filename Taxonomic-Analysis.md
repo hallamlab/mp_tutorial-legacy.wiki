@@ -247,6 +247,11 @@ dim(HOT_data)
 ```
 Now that your data is successfully loaded into R, it is much more available for exploratory statistical analysis. However, R has a notorious learning curve.
 
+* The first thing to do is to get a handle on your distribution. Always plot your data and experiment with a few transforms. Here, I settled on the log transform as it really pulled in the extreme values and centred the data. Chris will talk about other transforms common to ecological data in the next talk.
+
+![../raw/master/taxonomic_analysis/images/distributions.png](../raw/master/taxonomic_analysis/images/distributions.png)
+
+
 * Next, we will compute a distance matrix on the vectors of ORF abundances for each sample, however the `dist()` function that calculates our distance matrix expects our vectors to be horizontal so we will first have to transpose the Data Frame using the `t()` function:
 ```
 HOT_data.t <- t(HOT_data) # transpose HOT_data
