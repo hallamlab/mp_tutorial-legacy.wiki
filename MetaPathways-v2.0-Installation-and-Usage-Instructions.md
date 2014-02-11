@@ -153,4 +153,4 @@ These features described concludes a basic description of some of the abilities 
 * It is not recommended that the users attempt to use MLTreeMap with this version of MetaPathways released. A better revision is currently in development, and pipeline stages that involve it in this version may be broken.
 
 # Questions or Concerns?
-Email me! - Michael Wu - michaeldubyu@gmail.com
+Email me! - Michael Wu - <michaeldubyu@gmail.com> or [raise an issue](https://github.com/nielshanson/mp_tutorial/issues) directory to the repo.
