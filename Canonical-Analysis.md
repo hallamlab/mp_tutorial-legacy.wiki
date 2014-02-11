@@ -8,7 +8,7 @@ Materials for Canonical Analysis.
 
 Overall message: This tutorial introduces unconstrained and constrained ordination methods commonly used in microbial ecology to explore and interpret microbial community structure. 
 
-Tutorial objective:
+Tutorial objectives:
 
 1. Learn how to choose among various ordination techniques, compute them using correct options in R, and properly interpret them.
 
