@@ -349,8 +349,7 @@ library(pvclust)
 HOT_data.pv_fit <- pvclust(HOT_data, method.hclust="complete", method.dist="euclidian", n=1000) # in this case no transform is need
 plot(HOT_data.pv_fit)
 ```
-
-![../raw/master/taxonomic_analysis/images/bray_ward_clustering_boot.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering_boot.png)
+![../raw/master/taxonomic_analysis/images/euclidian_clustering_boot.png](../raw/master/taxonomic_analysis/images/euclidian_clustering_boot.png)
 
 P-values are reported at each node of the tree in two varieties Approximately Unbiased (AU) in Red and Bootstrapped P-values (BP) in green. Generally the AU values are preferred, but this is not always the case (Suzuki, 2006).
 Note that the `pvclust` function has a whole new set of defaults (see `?pvclust` in the R terminal). Unfortunately, there is no Bray-Curtis distance programmed in, but we have written a function `pvclust_bcdist.R` that quickly adds it as the function using `hclust` under the hood.
@@ -364,7 +363,7 @@ HOT_data.bcdist.pv_fit <- pvclust(HOT_data, method.hclust="ward", method.dist="b
 plot(HOT_data.bcdist.pv_fit)
 ```
 
-![../raw/master/taxonomic_analysis/images/euclidian_clustering_boot.png](../raw/master/taxonomic_analysis/images/euclidian_clustering_boot.png)
+![../raw/master/taxonomic_analysis/images/bray_ward_clustering_boot.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering_boot.png)
 
 Finally, we will look at a few methods of viewing the our taxonomic profile in relation to our clusterings. As a first attempt will use the previous `heatmap.2` function:
 ```python
@@ -376,8 +375,6 @@ HOT_heat <- heatmap.2(as.matrix(HOT_data), margin=c(14,14),
                                                denscol="black")
 ```
 ![../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png](../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png)
-
-Note that here we applied a log transform to pull the large values found in _Proteobacteria_. Data transforms are another thing to think about in terms of scaling, centring and relativizing count data, but the outcome is very case dependant. However, taking simple monotone transforms, like the log and square root,  are generally a good procedure to deal with overly large values. Chris will discuss some other transforms later in his talk on [[Canonical Analysis]].
 
 Finally another visualization R package that is becoming popular is ggplot2 (http://ggplot2.org/, <http://docs.ggplot2.org/>), based on the principles outlined in the Grammar of Graphics (Wilkinson et al., 2006). This package is extremely powerful, but also very complicated to use. We will talk about aspects of it in more detail in [[Introduction to Downstream Analysis in R]] on Wednesday.
 
