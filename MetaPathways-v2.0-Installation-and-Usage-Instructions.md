@@ -140,5 +140,8 @@ This essentially enables the user to delve as deep as they wish into the informa
 
 These features described concludes a basic description of some of the abilities of this pipeline. Many features, such as a MEGAN-like tree viewer are currently still being ironed out and tested, and may make their way into future releases.
 
+# Known Issues
+* It is not recommended that the users attempt to use MLTreeMap with this version of MetaPathways released. A better revision is currently in development, and pipeline stages that involve it in this version may be broken.
+
 # Questions or Concerns?
 Email me! - Michael Wu - michaeldubyu@gmail.com
