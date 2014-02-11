@@ -1,1 +1,1 @@
-Goto the [[MetaPathways v2.0 Installation Instructions]]. 
+Goto the [[MetaPathways v2.0 Installation and Usage Instructions]]. 
