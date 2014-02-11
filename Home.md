@@ -20,7 +20,7 @@ This day will focus on reviewing and describing all the features and analyses wi
 
 Participants are **strongly encouraged** to bring their laptop computers for on-hand feedback and support by members of the Bioinformatics Team. **If possible, please let us know which operating system you use, e.g., Windows (XP, 7, or 8), Mac, or Unix**.
 
-_Having a technical problem? Raise an [issue](https://github.com/nielshanson/mp_tutorial/issues) with some details so we can fix it._
+_Having a technical problem? [Raise an issue](https://github.com/nielshanson/mp_tutorial/issues) with some details so we can fix it._
 
 Time | Topic | Speaker
 :--:|:--:|:--:
