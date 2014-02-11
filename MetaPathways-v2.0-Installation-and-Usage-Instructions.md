@@ -15,7 +15,7 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 ## For Linux-based systems :
 ### Download : 
 
-1. Click here for an archive. 
+1. [Click here for an archive.](https://dl.dropboxusercontent.com/u/165423087/MetaPathways2/win/win.zip)
 2. Uncompress to a location of choice.
 3. Run `./MetaPathways2.sh` to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
