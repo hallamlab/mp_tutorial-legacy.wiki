@@ -23,7 +23,8 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 *NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below [Running the Pipeline By Hand](#wiki-running-the-pipeline-by-hand), and '[Visualization of Results](#wiki-visualization-of-results)'.
 
 ### Download : 
-1. [Click here for an archive.](https://dl.dropboxusercontent.com/u/165423087/MetaPathways2/win/win.zip)
+**UPDATED WINDOWS PACKAGE WITH THE PROPER LIBRARIES.**
+1. [Click here for an archive.](https://dl.dropboxusercontent.com/u/165423087/MetaPathways2/win/win_v2.zip)
 2. Unzip to a folder of your choosing and execute `MetaPathways2.exe` to begin using.
 
 # Reference Databases
