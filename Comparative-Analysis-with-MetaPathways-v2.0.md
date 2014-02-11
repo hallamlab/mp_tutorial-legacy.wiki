@@ -1,1 +1,1 @@
-Slides, Handouts, Examples, Additional Readings, and Other material for the Comparative Analysis with MetaPathways v2.0 presentation with Mike (and possibly Kishori).
+Goto the [[MetaPathways v2.0 Installation Instructions]]. 
