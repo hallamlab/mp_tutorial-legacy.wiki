@@ -12,7 +12,7 @@ The MetaPathways Tutorial sessions will take place February 11 and 12, 2014 at t
 #### Day 1 (Tuesday, February 11, 2014)
 
 This day will focus on reviewing and describing all the features and analyses within the MetaPathways pipeline, as well as downstream and surrounding analysis that can be performed with examples. A lot of information and analysis will be covered so participants might find it helpful to review some of the related reading material:
-* **[[MetaPathways v2.0 Installation Instructions|MetaPathways-v2.0-Installation-Instructions]]**
+* **[[MetaPathways v2.0 Installation and Usage Instructions]]**
 * [Konwar et al., MetaPathways: a modular pipeline for constructing pathway/genome databases from environmental sequence information, BMC Bioinformatics (2012).](http://www.biomedcentral.com/1471-2105/14/202) [pdf]
 (https://raw.github.com/nielshanson/mp_tutorial/master/papers/BMC_Bioinformatics_2013_Konwar.pdf)
 * [P. D. Karp et al., Pathway Tools version 13.0: integrated software for pathway/genome informatics and systems biology, Briefings in Bioinformatics (2010).](http://bib.oxfordjournals.org/content/11/1/40.abstract) [pdf](https://raw.github.com/nielshanson/mp_tutorial/master/papers/Brief_Bioinformatics_2010_Karp.pdf)
