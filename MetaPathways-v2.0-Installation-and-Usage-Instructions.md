@@ -121,14 +121,24 @@ Alternatively, you can simply manipulate the `level` ticker on the bottom to dis
 
 But we didn't just stop there. The real slick thing about this GUI is the 'comparative' part. Remember everything that was mentioned in [KEGG, COG, METACYC, and SEED Tables]([Imgur](http://i.imgur.com/8YUoKTp.png))?
 
-That can now be done with multiple samples. To begin, tick off `Comparative Mode` on the top left of the `Results` page, and then `Select Samples`.
+That can now be done with multiple samples. To begin, tick off `Comparative Mode` on the top left of the `Results` page, and then press the `Select Samples` button.
 
 ![Imgur](http://i.imgur.com/Aqm32j4.png)
 
-Tick off the samples you want to view. Then click ok. BAM!
+In this dialog, tick off the samples you want to view. SHAZZAM! 
 
+![Imgur](http://i.imgur.com/lAcA45V.png?1)
 
+You now have a way to visualize KEGG, COG, and METACYC results in both a hierarchal view within one window, or by a level-by-level, window-by-window basis.
 
+![Imgur](http://i.imgur.com/KbKeo6m.png?1)
+![Imgur](http://i.imgur.com/KbKeo6m.png?1)
+
+Furthermore, all functionality that exists for one table still exists for multiple tables - you can still export, and search on these tables.
+
+This essentially enables the user to delve as deep as they wish into the information that each reference database can provide - on a sample-by-sample, or level-by-level basis.
+
+These features described concludes a basic description of some of the abilities of this pipeline. Many features, such as a MEGAN-like tree viewer are currently still being ironed out and tested, and may make their way into future releases.
 
 # Questions or Concerns?
 Email me! - Michael Wu - michaeldubyu@gmail.com
