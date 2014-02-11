@@ -16,5 +16,5 @@ Tutorial objectives:
 
 3. Apply these techniques to Hawaii Ocean Times (HOT) metagenomic dataset.
 
-Source code: [Canonical.R](Canonical.R)
+Source code: [Canonical.R](/Users/christopherlawson/Dropbox/R_analysis/PCA/Canonical.R)
  
