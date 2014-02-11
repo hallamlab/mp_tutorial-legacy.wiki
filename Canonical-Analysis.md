@@ -8,7 +8,7 @@ Tutorial objectives:
 
 2. Interpret ecological structure in ‘species’ data using environmental variables from second dataset.
 
-3. Apply these techniques to Hawaii Ocean Times (HOT) metagenomic dataset.
+3. Apply these techniques to Hawaii Ocean Timeseries (HOT) metagenomic dataset.
 
 Tutorial slides:
 [Canonical_analysis.pptx](); [Canonical_analysis.pdf]()
