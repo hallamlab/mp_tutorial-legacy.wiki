@@ -94,11 +94,16 @@ Once a sample has been selected, there will be five tables presented - `KEGG`, `
 
 This table displays all the functional and taxonomic annotations that were made for this sample. Note that all columns can be sorted in any particular order. 
 
-![Imgur](http://i.imgur.com/PZ9ctH7.png)
+This table can be exported to a file format of your choice by clicking `Export` on the bottom right.
+
+![Imgur](http://i.imgur.com/jcqgSYF.png)
 
 Clicking the `contig_name` for any given sample will bring up the reads that are associated. Further, clicking "Show ORFs" will actually give a graphical representation of the contig with all its ORFS. Hovering over each strip will give information about that ORF.
 
+![Imgur](http://i.imgur.com/PZ9ctH7.png)
 ![Imgur](http://i.imgur.com/qDZRYG0.png)
+
+
 
 # Questions or Concerns?
 Email me! - Michael Wu - michaeldubyu@gmail.com
