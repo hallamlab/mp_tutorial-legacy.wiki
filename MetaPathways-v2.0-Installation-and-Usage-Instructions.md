@@ -76,7 +76,7 @@ MetaPathways does not explicitly require the GUI to run the underlying code. You
 
 `python MetaPathways.py -c template_config.txt -p template_param.txt -i /path/to/input/folder -o /path/to/output/folder -v -r overlay/overwrite`
 
-Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit [this document](#wiki-5-configuring-the-template_configtxt).
+Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit [this document](https://github.com/hallamlab/MetaPathways/wiki/MetaPathways-v1.0-Installation#wiki-5-configuring-the-template_configtxt).
 
 # Visualization of Results
 Note : Samples which already have their data pre-computed, either by hand, or by the GUI in a previous run can directly be visualized. You do not need to specify anything except the `file input` and `file output` directories as shown below.
