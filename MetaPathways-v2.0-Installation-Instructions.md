@@ -19,7 +19,7 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 2. Run ./MetaPathways2.sh to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
 ## For Windows-based systems :
-*NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below [Running the Pipeline By Hand](https://github.com/nielshanson/mp_tutorial/wiki/MetaPathways-v2.0-Installation-Instructions#wiki-running-the-pipeline-by-hand), and 'Visualization of Results'.
+*NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below [Running the Pipeline By Hand](https://github.com/nielshanson/mp_tutorial/wiki/MetaPathways-v2.0-Installation-Instructions#wiki-running-the-pipeline-by-hand), and '[Visualization of Results](https://github.com/nielshanson/mp_tutorial/wiki/MetaPathways-v2.0-Installation-Instructions#wiki-visualization-of-results)'.
 
 ### Download : 
 1. Click here for an archive.
@@ -68,7 +68,7 @@ When you have determined your parameters and specifications for the pipeline are
 
 Note that there is a drop down menu at the top right - this allows you to switch between samples to inspect their status. The left table below the progress bar denotes which stages of the pipeline have already run, and the right table denotes the steps taken from the log file of that sample. The bottom denotes the pipeline raw output (what is usually given to `stdout`).
 
-Once all pipeline stages have finished to desired to completion, you may proceed to the `results` page.
+Once all pipeline stages have finished to desired to completion, you may proceed to the `Results` page.
 
 # Running the Pipeline By Hand
 MetaPathways does not explicitly require the GUI to run the underlying code. You may run the pipeline directly by configuring your template_config.txt and template_param.txt files with desired parameters, and then issue the following commands at the folder where MetaPathways.py sits : 
@@ -78,6 +78,21 @@ MetaPathways does not explicitly require the GUI to run the underlying code. You
 Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit [this document](https://github.com/hallamlab/MetaPathways/wiki/MetaPathways-v1.0-Installation#wiki-5-configuring-the-template_configtxt).
 
 # Visualization of Results
+Note : Samples which already have their data pre-computed, either by hand, or by the GUI in a previous run can directly be visualized. You do not need to specify anything except the `file input` and `file output` directories as shown below.
+
+![Imgur](http://i.imgur.com/Q9eKI61.png)
+
+If you have just completed a run, you can also proceed to the `Results` page. Click on `Load Results`, which will prompt the GUI to load the sample names within the drop down menu. From here, you can then select which sample to visualize, which will refresh the data view.
+
+![Imgur](http://i.imgur.com/CqnwOnU.png?1)
+
+Once a sample has been selected, there will be five tables presented - `KEGG`, `COG`, `METACYC`, `SEED`, and `FUNCTIONAL AND TAXONOMIC`. We'll begin by examining the `FUNCTIONAL AND TAXONOMIC` table.
+
+## Functional and Taxonomic Annotation Table
+
+![Imgur](http://i.imgur.com/oCAtjOH.png?1)
+
+This table displays all the functional and taxonomic annotations that were made for this sample. Note that all columns can be sorted in any particular order. 
 
 # Questions or Concerns?
 Email me! - Michael Wu - michaeldubyu@gmail.com
