@@ -11,9 +11,9 @@ Tutorial objectives:
 3. Apply these techniques to Hawaii Ocean Times (HOT) metagenomic dataset.
 
 Tutorial slides:
-[Canonical_analysis]()
+[Canonical_analysis.pptx]()
 
 Input files:
-[megan_output]()
-[explanatory_variables]()
+[megan_output.csv]()
+[explanatory_variables.csv]()
  
