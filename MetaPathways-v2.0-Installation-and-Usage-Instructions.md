@@ -16,7 +16,7 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 ### Download : 
 
 1. Click here for an archive. Uncompress to a location of choice.
-2. Run ./MetaPathways2.sh to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
+2. Run `./MetaPathways2.sh` to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
 ## For Windows-based systems :
 *NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below [Running the Pipeline By Hand](#wiki-running-the-pipeline-by-hand), and '[Visualization of Results](#wiki-visualization-of-results)'.
@@ -46,7 +46,7 @@ MetaPathways also needs to know where the Python driver code sits, and will comp
 
 ![Imgur](http://i.imgur.com/D5i2z6b.png?1)
 
-It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section [reference databases.](https://github.com/nielshanson/mp_tutorial/wiki/MetaPathways-v2.0-Installation-Instructions#wiki-reference-databases)
+It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section [reference databases.](#wiki-reference-databases)
 
 Once these have been specified, you may proceed to the next stage, which includes parameter setup. These parameters essentially reflect what is contained within the `template_param.txt` file.
 
@@ -75,7 +75,7 @@ MetaPathways does not explicitly require the GUI to run the underlying code. You
 
 `python MetaPathways.py -c template_config.txt -p template_param.txt -i /path/to/input/folder -o /path/to/output/folder -v -r overlay/overwrite`
 
-Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit [this document](https://github.com/hallamlab/MetaPathways/wiki/MetaPathways-v1.0-Installation#wiki-5-configuring-the-template_configtxt).
+Veterans of MetaPathways may be familiar with this format, as it hasn't changed at all. If this all seems rather abstract, please visit [this document](#wiki-5-configuring-the-template_configtxt).
 
 # Visualization of Results
 Note : Samples which already have their data pre-computed, either by hand, or by the GUI in a previous run can directly be visualized. You do not need to specify anything except the `file input` and `file output` directories as shown below.
