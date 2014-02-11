@@ -16,4 +16,7 @@ Tutorial slides:
 Input files:
 [megan_output.csv]()
 [explanatory_variables.csv]()
+
+Source code:
+[Canonical.R](https://www.dropbox.com/s/o4nek1syjo8bpm7/Canonical.R)
  
