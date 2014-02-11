@@ -132,7 +132,7 @@ In this dialog, tick off the samples you want to view. SHAZZAM!
 You now have a way to visualize KEGG, COG, and METACYC results in both a hierarchal view within one window, or by a level-by-level, window-by-window basis.
 
 ![Imgur](http://i.imgur.com/KbKeo6m.png?1)
-![Imgur](http://i.imgur.com/KbKeo6m.png?1)
+![Imgur](http://i.imgur.com/7nSaWaK.png?1)
 
 Furthermore, all functionality that exists for one table still exists for multiple tables - you can still export, and search on these tables.
 
