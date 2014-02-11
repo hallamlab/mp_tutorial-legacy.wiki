@@ -3,9 +3,8 @@ The R Statistical environment is a extremely useful and powerful framework for d
 ### Tutorial Goals:
 
 1. Understand general problems when trying to load tabular formats in R.
-2. Understanding the Wide and Long table formats
-3. Subsetting dataframes
-4. Re-ordering data
+2. Re-ordering data & Subsetting Data Frames
+3. Understanding the 'wide' and 'long' table formats
 5. Using Visualization Frameworks: `ggplot2` and `lattice`
 
 ### Prerequitites
