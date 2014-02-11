@@ -43,8 +43,15 @@ To use a database for rRNA Annotation, it must be placed within the `taxonomic` 
 
 On your first time using the application, you will be prompted to provide the paths to the binaries of Python, Perl, and Pathway Tools. On most unix-based systems, the locations of these executables can be discovered by typing `which python`, and `which perl` into your terminal. The results of these commands can be pasted directly into the relevant fields. 
 
-MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file `MetaPathways.py` within the location you've specified. 
+MetaPathways also needs to know where the Python driver code sits, and will complain if it cannot detect the presence of the file `MetaPathways.py` within the location you've specified.
 
+Hint: You can use the `which` command on the terminal to find the locations of `python` and `perl`:
+```
+$ which perl
+/usr/bin/perl
+$ which python
+/usr/bin/python
+```
 ![Imgur](http://i.imgur.com/D5i2z6b.png?1)
 
 It also requires that the location of the reference database folder `blastDB` is specified correctly and setup, otherwise there will be no databases listed within the settings tab. See section [reference databases.](#wiki-reference-databases)
