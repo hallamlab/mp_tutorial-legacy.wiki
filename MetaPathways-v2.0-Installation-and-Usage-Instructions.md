@@ -94,7 +94,7 @@ Once a sample has been selected, there will be five tables presented - `KEGG`, `
 
 This table displays all the functional and taxonomic annotations that were made for this sample. Note that all columns can be sorted in any particular order. 
 
-This table can be exported to a file format of your choice by clicking `Export` on the bottom right.
+This table can be exported to a file format of your choice by clicking `Export` on the bottom right. You can even specify the order of the columns of the exported file by ticking off desired columns in that order. File formats can be chosen as desired.
 
 ![Imgur](http://i.imgur.com/jcqgSYF.png)
 
@@ -102,6 +102,31 @@ Clicking the `contig_name` for any given sample will bring up the reads that are
 
 ![Imgur](http://i.imgur.com/PZ9ctH7.png)
 ![Imgur](http://i.imgur.com/qDZRYG0.png)
+
+## KEGG, COG, METACYC, and SEED Tables
+
+These tables all display results by their respective `function`, `categories`, and `pathways/reactions`. You can browse the subsections by double clicking any cell on a particular row. 
+
+![Imgur](http://i.imgur.com/WVMsopd.png?1)
+
+And you can navigate through different levels of results, to dive into more specific functions, categories, or pathway/reactions with each database.
+
+![Imgur](http://i.imgur.com/WVMsopd.png?1)
+
+Alternatively, you can simply manipulate the `level` ticker on the bottom to display different data hierarchies without having to open up a new window.
+
+![Imgur](http://i.imgur.com/8YUoKTp.png)
+
+## Comparative Analysis
+
+But we didn't just stop there. The real slick thing about this GUI is the 'comparative' part. Remember everything that was mentioned in [KEGG, COG, METACYC, and SEED Tables]([Imgur](http://i.imgur.com/8YUoKTp.png))?
+
+That can now be done with multiple samples. To begin, tick off `Comparative Mode` on the top left of the `Results` page, and then `Select Samples`.
+
+![Imgur](http://i.imgur.com/Aqm32j4.png)
+
+Tick off the samples you want to view. Then click ok. BAM!
+
 
 
 
