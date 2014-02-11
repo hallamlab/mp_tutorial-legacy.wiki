@@ -249,6 +249,14 @@ Now that your data is successfully loaded into R, it is much more available for 
 
 * The first thing to do is to get a handle on your distribution. Always plot your data and experiment with a few transforms. Here, I settled on the log transform as it really pulled in the extreme values and centred the data. Chris will talk about other transforms common to ecological data in the next talk.
 
+```
+par(mfrow=c(1,2)) # multiple plots in one graph
+hist(as.matrix(HOT_data))
+hist(as.matrix(log(HOT_data + 1)))
+HOT_data <- log(HOT_data + 1)
+par(mfrow=c(1,1))
+```
+
 ![../raw/master/taxonomic_analysis/images/distributions.png](../raw/master/taxonomic_analysis/images/distributions.png)
 
 
@@ -296,7 +304,12 @@ library("gplots")
 library("RColorBrewer") # for colours
 euclid_dend <- as.dendrogram(HOT_data.euclid.fit) # get ordering for heatmap
 my_colours <- brewer.pal(8,"GnBu") # my colours
-heatmap.2(as.matrix(HOT_data.t.dist), margin=c(14,14), Rowv=euclid_dend, Colv=euclid_dend, col=my_colours, trace="none", denscol="black")
+heatmap.2(as.matrix(HOT_data.t.dist), margin=c(14,14), 
+                                      Rowv=euclid_dend, 
+                                      Colv=euclid_dend, 
+                                      col=my_colours, 
+                                      trace="none", 
+                                      denscol="black")
 ```
 
 ![../raw/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png](../raw/master/taxonomic_analysis/images/euclidian_clustering_heatmap.png)
@@ -320,7 +333,12 @@ We can also make a similar plot for the Bray-Curtis and Ward clustering. To diff
 ```python
 bc_dend <- as.dendrogram(HOT_data.bcdist.ward.fit) # get ordering for heatmap
 my_bc_colours <- brewer.pal(8,"BuPu") # my colours
-heatmap.2(as.matrix(HOT_data.t.bcdist), margin=c(14,14), Rowv=bc_dend, Colv=bc_dend, col=my_bc_colours, trace="none", denscol="black")
+heatmap.2(as.matrix(HOT_data.t.bcdist), margin=c(14,14), 
+                                        Rowv=bc_dend, 
+                                        Colv=bc_dend, 
+                                        col=my_bc_colours, 
+                                        trace="none", 
+                                        denscol="black")
 ```
 
 ![../raw/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png](../raw/master/taxonomic_analysis/images/bray_ward_clustering_heatmap.png)
@@ -351,8 +369,11 @@ plot(HOT_data.bcdist.pv_fit)
 Finally, we will look at a few methods of viewing the our taxonomic profile in relation to our clusterings. As a first attempt will use the previous `heatmap.2` function:
 ```python
 my_colours <- brewer.pal(8,"Blues") # another colour scheme
-HOT_data.log <- log(HOT_data+1) # log transform
-HOT_heat <- heatmap.2(as.matrix(HOT_data.log), margin=c(14,14), col=my_colours, Colv=bc_dend, trace="none", denscol="black")
+HOT_heat <- heatmap.2(as.matrix(HOT_data), margin=c(14,14), 
+                                               col=my_colours, 
+                                               Colv=bc_dend, 
+                                               trace="none", 
+                                               denscol="black")
 ```
 ![../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png](../raw/master/taxonomic_analysis/images/HOT_heat_log_bray.png)
 
@@ -363,22 +384,22 @@ Finally another visualization R package that is becoming popular is ggplot2 (htt
 ```python
 library(ggplot2)
 library(reshape2) # transform our Data from wide to long format
-HOT_data.log$taxa = rownames(HOT_data.log) # add taxa from rownames to Data Frame
-HOT_data.log.m <- melt(HOT_data.log)
-colnames(HOT_data.log.m)[2] = "sample" # rename variable column to sample
+HOT_data$taxa = rownames(HOT_data) # add taxa from rownames to Data Frame
+HOT_data.m <- melt(HOT_data)
+colnames(HOT_data.m)[2] = "sample" # rename variable column to sample
 
-# in order to plot things properly, the order of each variable has to be explicitly set
+# in order to plot things in properly, the order of each variable has to be explicitly set
 name_order <- HOT_data.bcdist.ward.fit$labels[HOT_data.bcdist.ward.fit$order] # get order of samples from clustering
-HOT_data.log.m$sample <- factor(HOT_data.log.m$sample, levels=name_order) # set order of samples
-HOT_data.log.m$taxa <- factor(HOT_data.log.m$taxa, levels=unique(HOT_data.log.m$taxa)) # set order of taxa
+HOT_data.m$sample <- factor(HOT_data.m$sample, levels=name_order) # set order of samples
+HOT_data.m$taxa <- factor(HOT_data.m$taxa, levels=unique(HOT_data.m$taxa)) # set order of taxa
 
 # cut bray-curtis clustering to get groups
-bc_ward_groups <- cutree(HOT_data.bcdist.ward.fit, h=0.2) # slice dendrogram for groups (height=0.2)
-HOT_data.log.m$clust_group <- as.vector(bc_ward_groups[as.vector(HOT_data.log.m[,"sample"])])
-HOT_data.log.m$clust_group <- as.factor(HOT_data.log.m$clust_group) # set group numbers as factors
+bc_ward_groups <- cutree(HOT_data.bcdist.ward.fit, h=0.12) # slice dendrogram for groups (hight=0.2)
+HOT_data.m$clust_group <- as.vector(bc_ward_groups[as.vector(HOT_data.m[,"sample"])])
+HOT_data.m$clust_group <- as.factor(HOT_data.m$clust_group) # set group numbers as factors
 
 # finally create the bubble plot
-g <- ggplot(subset(HOT_data.log.m, value >0), aes(x=sample, y=taxa, color=clust_group))
+g <- ggplot(subset(HOT_data.m, value >0), aes(x=sample, y=taxa, color=clust_group))
 g <- g + geom_point(aes(size=value)) # plot the points and scale them to value
 g <- g + theme_bw() # use a white background
 g <- g + theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) # rotate and centre labels
