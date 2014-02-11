@@ -90,7 +90,7 @@ Once a sample has been selected, there will be five tables presented - `KEGG`, `
 
 ## Functional and Taxonomic Annotation Table
 
-![Imgur](http://i.imgur.com/oCAtjOH.png?1)
+![Imgur](http://i.imgur.com/FC1Zfzc.png?1)
 
 This table displays all the functional and taxonomic annotations that were made for this sample. Note that all columns can be sorted in any particular order. 
 
