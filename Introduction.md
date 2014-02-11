@@ -3,8 +3,8 @@ Steven will introduce people to the analysis of environmental genomes using Path
 - who's who introductions
 
 ### Downloads
-Slides: [MP_tutorial_sh.pdf](https://dl.dropboxusercontent.com/u/551265/MP_tutorial_sh.pdf), [MP_tutorial_sh.pptx](https://dl.dropboxusercontent.com/u/551265/MP_tutorial_sh.pptx)
+Slides: [MP_tutorial_sh.pdf](https://www.dropbox.com/s/rwjlxipqhan42cq/MP_tutorial_sh.pdf), [MP_tutorial_sh.pptx](https://www.dropbox.com/s/0n99oi2y2nhkvjd/MP_tutorial_sh.pptx)
 
-Handout Super-graphic: [supergraphic_HOT_sum.pdf](../raw/master/intro/supergraphic_HOT_sum.pdf)
+Handout Super-graphic: [supergraphic_HOT_sum.pdf](https://www.dropbox.com/s/dw4vvlxc0d8t5it/supergraphic_HOT_sum.pdf)
 
 
