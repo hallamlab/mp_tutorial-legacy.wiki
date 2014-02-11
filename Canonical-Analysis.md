@@ -1,11 +1,5 @@
 Materials for Canonical Analysis.
 
-
-### Downloads
-
-* Presentation Slides: [file.pdf](), [file.pptx]()
-
-
 This tutorial introduces unconstrained and constrained ordination methods commonly used in microbial ecology to explore and interpret microbial community structure. 
 
 Tutorial objectives:
@@ -16,5 +10,7 @@ Tutorial objectives:
 
 3. Apply these techniques to Hawaii Ocean Times (HOT) metagenomic dataset.
 
-Source code: [Canonical.R](/Users/christopherlawson/Dropbox/R_analysis/PCA/Canonical.R)
+Input files:
+[megan_output](/Users/christopherlawson/Desktop/workshop/HOT_megan_table.csv)
+[explanatory_variables](/Users/christopherlawson/Desktop/workshop/HOT_ex_var.csv)
  
