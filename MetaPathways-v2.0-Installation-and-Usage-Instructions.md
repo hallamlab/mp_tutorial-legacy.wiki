@@ -2,7 +2,7 @@
 Here the installation process and dependencies are outlined. Below, usage notes and further installation steps universal to all operating systems are described. Note that MetaPathways2 is comprised of two components - a graphical user interface in C++, and separate Python code. In many ways, the MetaPathways2 application is a driver for the underlying Python libraries which compose the pipeline.
 
 # Sample Input/Output
-You may find sample input and output files at https://www.dropbox.com/home/Public/MetaPathways2 .
+You may find sample input and output files at [here](https://www.dropbox.com/sh/cetypg9tgargzct/lgRqevlrdU) .
 
 ##  Dependencies :
 All versions require Python 2.7, a version of the Perl interpreter, and the latest version of Pathway Tools to be installed on the system in order for the pipeline to function as intended.
