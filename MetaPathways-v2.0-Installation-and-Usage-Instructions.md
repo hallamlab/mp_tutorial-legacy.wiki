@@ -25,7 +25,7 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 ### Download : 
 **UPDATED WINDOWS PACKAGE WITH THE PROPER LIBRARIES.**
 
-1. Currently generating a new executable - should be up later tonight pending upload (1935)
+1. [Click here.](https://dl.dropboxusercontent.com/u/165423087/MetaPathways2/win/win_v2.rar)
 2. Unzip to a folder of your choosing and execute `MetaPathways2.exe` to begin using.
 
 # Reference Databases
