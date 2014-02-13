@@ -16,6 +16,7 @@ This day will focus on reviewing and describing all the features and analyses wi
 * [Konwar et al., MetaPathways: a modular pipeline for constructing pathway/genome databases from environmental sequence information, BMC Bioinformatics (2012).](http://www.biomedcentral.com/1471-2105/14/202) [pdf]
 (https://raw.github.com/nielshanson/mp_tutorial/master/papers/BMC_Bioinformatics_2013_Konwar.pdf)
 * [P. D. Karp et al., Pathway Tools version 13.0: integrated software for pathway/genome informatics and systems biology, Briefings in Bioinformatics (2010).](http://bib.oxfordjournals.org/content/11/1/40.abstract) [pdf](https://raw.github.com/nielshanson/mp_tutorial/master/papers/Brief_Bioinformatics_2010_Karp.pdf)
+* Hanson et al., Metabolic pathways for the whole community, Submitted BMC Genomics. (2014). [pdf](https://raw.github.com/nielshanson/mp_tutorial/master/papers/ePGDBCommunity.pdf)
 * Hanson et al., MetaPathways v2.0: pathway genome database creation on grids and clouds, Submitted IEEE (2014). [pdf](https://raw.github.com/nielshanson/mp_tutorial/master/papers/IEEE_MetaPathwaysv2.pdf)
 
 Participants are **strongly encouraged** to bring their laptop computers for on-hand feedback and support by members of the Bioinformatics Team. **If possible, please let us know which operating system you use, e.g., Windows (XP, 7, or 8), Mac, or Unix**.
