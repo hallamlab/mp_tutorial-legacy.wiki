@@ -25,7 +25,7 @@ The R Statistical environment is a extremely useful and powerful framework for d
 
 There are a number of ways to load data in to R, but one of the most common is via tab-separated (.tsv) or comma-separated (.csv) text file. This generally involves two steps: (1) navigating to your current working directory to the location that your data file sits with the `setwd()` command and (2) loading data into a Data Frame format using the `read.table()` command. Its worth noting that R has a number of internal Data Types to store data that fall beyond the scope of this document data including, Data Frames, Matrix Objects, Vectors, and Lists. [R Tutorial](http://www.r-tutor.com/r-introduction/basic-data-types) provides a basic overview and introduction, and more can be found in [The Art of R Programming](http://books.google.ca/books?id=4jL3sfm).
 
-```
+```python
 ## 1. Loading Data into R 
 
 # set working directory to where your data is
@@ -41,7 +41,7 @@ There are a number of ways this loading procedure. The most simple is that the p
 
 A common cause of this that a field contains HTML characters which are notorious in causing the R parser to fail. The tab character `\t` in tab-separated allows for some resilience here. None the less, it is possible for the parer to fail silently, so it is a good idea to check the dimensions, the top, and the bottom of your parsed file using the `head()`, `tail()`, and `dim()` functions, respectively, making sure the number of entries match with your original file. 
 
-```
+```python
 head(pathways_wide)
                          X1_upper_euphotic X6_upper_euphotic X2_chlorophyllmax X3_below_euphotic X5_uppermesopelagic X7_omz X4_deepabyss
 SUCSYN-PWY                               0                16                10                 8                  17     13           16
@@ -86,7 +86,7 @@ One of the powerful features of R is the fact that you can specify specific rows
 
 Ranges of pathways can be specified with with the range operator `:`, for example, `2:5` generates a vector of numbers from 2-5 and when placed in the square bracket selector allows one to select rows 2-5 `pathways_wide[2:5,]` or columns 2-5 `pathways_wide[,2:5]`. Finally, one can also use a logical vector to select columns and rows conditionally, `pathways_wide[,1] > 1` creates a logical vector of `TRUE` and `FALSE` elements based on the logical operation `> 1`. These can be combined together to create complex conditions. A list of logical operators in R can be found [here](http://www.statmethods.net/management/operators.html).
 
-```
+```python
 pathways_wide[1,] # first row
 pathways_wide[,1] # first column
 
@@ -111,7 +111,7 @@ sum( complex_cond )
 
 Here we used the R assignment operator `<-` to save the vector to a variable `complex_cond`. The total number of `TRUE` values can be obtained by calling the `sum()` function on the logical vector, e.g., `sum(complex_cond)`. The main utility of these logical vectors is the sub-setting and selection of Data Frame, Matrix objects, and other Vectors via `[]` or the `subset()` function.
 
-```
+```python
 # these are useful because we can now use these to select partiular parts of the matrix
 # e.g. this only displays the pathways where column 1 was greater than 1
 pathways_wide[pathways_wide[,1] > 1,]
@@ -124,7 +124,7 @@ subset(pathways_wide, "X1_upper_euphotic" > 0)
 
 Two questions to ask when comparing predicted pathways is what is shared and what is unique? The boils down to a set-difference operation, and these results can be displayed visually as Venn Diagrams or Euler Diagrams (area-scaled Venn Diagrams). However for more complicated Venn Diagrams the number of possible sets grows quickly, so the functions [venn_diagram2.r](../raw/master/downstream_analysis_r/code/venn_diagram2.r), [venn_diagram3.r](../raw/master/downstream_analysis_r/code/venn_diagram3.r), [venn_diagram4.r](../raw/master/downstream_analysis_r/code/venn_diagram4.r) were written to perform this set-difference analysis automatically and feed the results to the [VennDiagram R package](http://www.biomedcentral.com/1471-2105/12/35) to produce publication-ready Venn Diagrams and member lists.
 
-```
+```python
 try(library("devtools"), install.packages("devtools")) # used to source functions from the internet
 library("devtools")
 source_url("http://raw.github.com/nielshanson/mp_tutorial/master/downstream_analysis_r/code/venn_diagram2.r")
@@ -133,7 +133,7 @@ source_url("http://raw.github.com/nielshanson/mp_tutorial/master/downstream_anal
 ```
 
 In our running example, we made the column names of `pathways_wide` represent the unique identifiers of pathways. These can be accessed using the `rownames()` function. There is also a companion `colnames()` when are useful when you want to find header variables of a Data Frame or Matrix. Using `rownames(pathways_wide)` will return a vector of the unique pathway identifiers. Combing this with our newly found logical operator skills we can find the list of pathways found in each sample and save them each into a variable:
-```
+```python
 # can use rownames and colnames to get pathway names and column variable names
 rownames(pathways_wide)
 colnames(pathways_wide)
@@ -150,12 +150,12 @@ pwys_4000m <- rownames(pathways_wide)[pathways_wide[,"X4_deepabyss"] > 0]
 ```
 
 We can then combine these with one of the `venn_diagram` functions. Each function takes the same general argument structure, taking a list of objects in each set, name identifiers for each set. Optionally a vector specifying colors for each set variable and a boolean variable `euler` to specify is scaling of each Venn Diagram area should be attempted can also be specified:
-```
+```python
 my_sets <- venn_diagram3(<list1>,<list2>,<list3>, "name1", "name2", "name3", colors= c("red","green","blue"), euler=FALSE)
 ```
 
 We can see how we can use this function to create a number of interesting set-comparisons from our sample scripts
-```
+```python
 # We can now use these as inputs to the our venn_diagram scripts
 venn_10m_and_4000m <- venn_diagram2(pwys_10m, pwys_4000m,
                                     "10m", "4000m")
