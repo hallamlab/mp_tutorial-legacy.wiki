@@ -214,6 +214,9 @@ hist(as.matrix(pathways_wide), xlab="Raw ORFs", main="Raw Counts", col="light bl
 hist(as.matrix(pathways_wide.rel), xlab="Relative ORFs", main="Relative Counts", col="light green")
 par(mfrow=c(1,1)) # reset graph to 1x1
 ```
+
+![](../raw/master/downstream_analysis_r/images/rgraphics_rel.png)
+
 R's internal graphics functions like `plot()` and `hist()` have a number of internal options that control the line width, point size, margins, etc. We won't go into detail, but a common feature is to use `par(mfrow=c(1,2))` set a matrix to plot side-by-side. Its just important to note that each time the `quartz()` or `x11()` functions are used these internal plotting parameters are reset. It is also important to reset them to the 1x1 state when done `par(mfrow=c(1,2))`.
 
 We can also do a similar thing with different data transforms like `log()` and `sqrt()`:
@@ -228,6 +231,7 @@ plot(density(sqrt(pathways_wide.rel)), xlab="Relative ORFs (Square Root)", main=
 par(mfrow=c(1,1))
 ```
 
+![venn6.png](../raw/master/downstream_analysis_r/images/rgraphics_dists.png)
 Notice that the `xlab`, `ylab`, and `main` parameters allow you to change axis titles and a main title. The `col` parameter allows you to specify colors for a plot. This pattern is repeated across many functions in R and it is often helpful to try. One other nifty feature about R is that it has a number of internal color names that it keeps in memory. You can try the `colors()` function or `demo("colors")` to see all the possibilities.
 
 We might also take this time to highlight another really useful function `pairs()` to compare all the environmental metadata. This is a quick way to visualize all the environmental data relative to each other.
@@ -235,6 +239,9 @@ We might also take this time to highlight another really useful function `pairs(
 ```python
 pairs(hot_metadata)
 ```
+
+![](../raw/master/downstream_analysis_r/images/pairs_plot.png)
+
 
 ### ggplot() and qplot()
 
@@ -266,6 +273,9 @@ p2 <- qplot(pathways_wide.rel.vector,
 quartz()
 multiplot(p1, p2, cols=2)
 ```
+
+![qplot_rel.png](../raw/master/downstream_analysis_r/images/qplot_rel.png)
+
 Since `qplot()` operates in a way outside R graphics, it has its own multiple plot function `multiplot()`. Notice that each `qplot()` call is saved as an object and then plotted by calling it in `multiplot()`. Each plot can be put in its own window by just executing the object directly
 
 ```
@@ -285,9 +295,11 @@ quartz()
 multiplot(p1, p4, p2, p5, p3, p6, cols=3)
 ```
 
-Though depreciated for the `GGally` package. The function `plotmatrix()` is a powerful method for comparing the environmental data with fitted linear regression lines.
+![qplot_dists.png](../raw/master/downstream_analysis_r/images/qplot_dists.png)
 
+Though depreciated for the [GGally package](http://cran.r-project.org/web/packages/GGally/). The function `plotmatrix()` is a powerful method for comparing the environmental data with fitted linear regression lines.
 
+![qplot_dists.png](../raw/master/downstream_analysis_r/images/plotmatrix_hot.png)
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
