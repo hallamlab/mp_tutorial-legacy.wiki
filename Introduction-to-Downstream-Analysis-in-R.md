@@ -18,7 +18,7 @@ The R Statistical environment is a extremely useful and powerful framework for d
 * Perl Pathway Extractor Script: [extract_pathway_table_from_pgdb.pl](../raw/master/pathway_analysis/code/extract_pathway_table_from_pgdb.pl)
 * Pathway Classification Files: [meta_17.txt](../raw/master/downstream_analysis_r/files/meta_17.txt), [meta_17_hierarchy.txt](../raw/master/downstream_analysis_r/files/meta_17_hierarchy.txt)
 * HOT Fosmid-end Pathway Pathways "Master" Table: [HOT_Sanger_pwy.wide.txt](../raw/master/downstream_analysis_r/files/HOT_Sanger_pwy.wide.txt)
-* Venn Diagram Scripts: [VennDiagram2.R](../raw/master/downstream_analysis_r/code/VennDiagram2.R), [VennDiagram3.R](../raw/master/downstream_analysis_r/code/VennDiagram3.R), [VennDiagram4.R](../raw/master/downstream_analysis_r/code/VennDiagram4.R)
+* Venn Diagram Scripts: [venn_diagram2.r](../raw/master/downstream_analysis_r/code/venn_diagram2.r), [venn_diagram3.r](../raw/master/downstream_analysis_r/code/venn_diagram3.r), [venn_diagram4.r](../raw/master/downstream_analysis_r/code/venn_diagram4.r)
 * Compete R Script: [mp_tutorial_downstream_analysis.R](../raw/master/downstream_analysis_r/code/mp_tutorial_downstream_analysis.R)
 
 ### 1. Loading Data into R
@@ -82,15 +82,20 @@ dim(hot_metadata)
 
 ### 2. Slicing and Dicing Data Frames
 
-One of the powerful features of R is the fact that you can specify specific rows and columns of a Data Frame using numbers, arrays of numbers, row or column names, or vectors of logical operators. This is done by using the square brackets `[` and `]`. For example, `pathways_wide[1,]` selects the first row, while `pathways_wide[,1]` specifies the first column. Equivalently we can look above to the names of the first row and first column and select them using `pathways_wide["SUCSYN-PWY",]` and `pathways_wide[,"X1_upper_euphotic"]`,  respectively. Ranges of pathways can be specified with with the range operator `:`, for example, `2:5` generates a vector of numbers from 2-5 and when placed in the square bracket selector allows one to select rows 2-5 `pathways_wide[2:5,]` or columns 2-5 `pathways_wide[,2:5]`. Finally, one can also use a logical vector to select columns and rows conditionally, `pathways_wide[,1] > 1` creates a logical vector of `TRUE` and `FALSE` elements based on the logical operation `> 1`. These can be combined together to create complex conditions. A list of logical operators in R can be found [here](http://www.statmethods.net/management/operators.html).
+One of the powerful features of R is the fact that you can specify specific rows and columns of a Data Frame using numbers, arrays of numbers, row or column names, or vectors of logical operators. This is done by using the square brackets `[` and `]`. For example, `pathways_wide[1,]` selects the first row, while `pathways_wide[,1]` specifies the first column. Equivalently we can look above to the names of the first row and first column and select them using `pathways_wide["SUCSYN-PWY",]` and `pathways_wide[,"X1_upper_euphotic"]`,  respectively. One can also use the dollar sign operator `$` to access specific columns of a Data Frame or Vector object, e.g, `pathways_wide$"X1_upper_euphotic"`. So, there are many ways to do the same thing.
+
+Ranges of pathways can be specified with with the range operator `:`, for example, `2:5` generates a vector of numbers from 2-5 and when placed in the square bracket selector allows one to select rows 2-5 `pathways_wide[2:5,]` or columns 2-5 `pathways_wide[,2:5]`. Finally, one can also use a logical vector to select columns and rows conditionally, `pathways_wide[,1] > 1` creates a logical vector of `TRUE` and `FALSE` elements based on the logical operation `> 1`. These can be combined together to create complex conditions. A list of logical operators in R can be found [here](http://www.statmethods.net/management/operators.html).
 
 ```
 pathways_wide[1,] # first row
 pathways_wide[,1] # first column
 
-# select by row and column names instread of numbers
+# select by row and column names instead of numbers
 pathways_wide["SUCSYN-PWY",]
 pathways_wide[,"X1_upper_euphotic"]
+
+# the dollarsign operator can be used to access columns
+pathways_wide$"X1_upper_euphotic"
 
 # To find which pathways had a more than one ORF we can use a logical operator
 # to give a logical vector
@@ -117,8 +122,17 @@ subset(pathways_wide, "X1_upper_euphotic" > 0)
 
 ### Example: Venn Diagrams
 
-Two questions to ask when comparing predicted pathways is what is shared and what is unique? The boils down to a set-difference operation, and these results can be displayed visually as Venn Diagrams or Euler Diagrams (area-scaled Venn Diagrams). However for more complicated Venn Diagrams the number of possible sets grows quickly, so the functions VennDiagram2.R, VennDiagram3.R, VennDiagram4.R.
+Two questions to ask when comparing predicted pathways is what is shared and what is unique? The boils down to a set-difference operation, and these results can be displayed visually as Venn Diagrams or Euler Diagrams (area-scaled Venn Diagrams). However for more complicated Venn Diagrams the number of possible sets grows quickly, so the functions [venn_diagram2.r](../raw/master/downstream_analysis_r/code/venn_diagram2.r), [venn_diagram3.r](../raw/master/downstream_analysis_r/code/venn_diagram3.r), [venn_diagram4.r](../raw/master/downstream_analysis_r/code/venn_diagram4.r) were written to perform this set-difference analysis automatically and feed the results to the [VennDiagram R package](http://www.biomedcentral.com/1471-2105/12/35) to produce publication-ready Venn Diagrams and member lists.
 
+```
+try(library("devtools"), install.packages("devtools")) # used to source functions from the internet
+library("devtools")
+source_url("http://raw.github.com/nielshanson/mp_tutorial/master/downstream_analysis_r/code/venn_diagram2.r")
+source_url("http://raw.github.com/nielshanson/mp_tutorial/master/downstream_analysis_r/code/venn_diagram3.r")
+source_url("http://raw.github.com/nielshanson/mp_tutorial/master/downstream_analysis_r/code/venn_diagram4.r")
+```
+
+In our running example. We made the column names of `pathways_wide` represent the unique identifiers of pathways. These can be accessed using the `rownames()` function. There is also a companion `colnames()` when are useful when you want to find header variables of a Data Frame or matrix. 
 
 
 ### Readings & References
@@ -128,4 +142,4 @@ Two questions to ask when comparing predicted pathways is what is shared and wha
 * [R. I. Kabacoff, Quick-R Statistics Blog](http://www.statmethods.net/)
 * [H. Wickham, ggplot2](http://docs.ggplot2.org/current/)
 * [D. Sarkar, Lattice:multivariate data visualization with R (Springer, 2008).](http://books.google.ca/books?id=gXxKFWkE9h0)
-
+* [H. Chen, P. C. Boutros, 1471-2105-12-35, BMC Bioinformatics 12, 35 (2011).](http://www.biomedcentral.com/1471-2105/12/35)
