@@ -5,7 +5,7 @@ The R Statistical environment is a extremely useful and powerful framework for d
 1. Understand general problems when trying to load tabular formats in R.
 2. Re-ordering data & Subsetting Data Frames
 3. Understanding the 'wide' and 'long' table formats
-5. Using Visualization Frameworks: `ggplot2` and `lattice`
+4. Using Visualization Frameworks: `ggplot2` and `lattice`
 
 ### Prerequitites
 
@@ -17,7 +17,8 @@ The R Statistical environment is a extremely useful and powerful framework for d
 * Presentation Slides: [MetaPathways_Tutorial_Downstream_Analysis_R.pdf](../raw/master/downstream_analysis_r/files/MetaPathways_Tutorial_Downstream_Analysis_R.pdf), [MetaPathways_Tutorial_Downstream_Analysis_R.pptx](../raw/master/downstream_analysis_r/files/MetaPathways_Tutorial_Downstream_Analysis_R.pptx)
 * Perl Pathway Extractor Script: [extract_pathway_table_from_pgdb.pl](../raw/master/pathway_analysis/code/extract_pathway_table_from_pgdb.pl)
 * Pathway Classification Files: [meta_17.txt](../raw/master/downstream_analysis_r/files/meta_17.txt), [meta_17_hierarchy.txt](../raw/master/downstream_analysis_r/files/meta_17_hierarchy.txt)
-* HOT Fosmid-end Pathway Master-table: [HOT_Sanger_pwy.wide.txt](../raw/master/downstream_analysis_r/files/HOT_Sanger_pwy.wide.txt)
+* HOT Fosmid-end Pathway Pathways "Master" Table: [HOT_Sanger_pwy.wide.txt](../raw/master/downstream_analysis_r/files/HOT_Sanger_pwy.wide.txt)
+* Venn Diagram Scripts: [VennDiagram2.R](../raw/master/downstream_analysis_r/code/VennDiagram2.R), [VennDiagram3.R](../raw/master/downstream_analysis_r/code/VennDiagram3.R), [VennDiagram4.R](../raw/master/downstream_analysis_r/code/VennDiagram4.R)
 * Compete R Script: [mp_tutorial_downstream_analysis.R](../raw/master/downstream_analysis_r/code/mp_tutorial_downstream_analysis.R)
 
 ### 1. Loading Data into R
@@ -34,7 +35,7 @@ pathways_wide <- read.table("../files/HOT_Sanger_pwy.wide.txt", sep="\t", header
 hot_metadata <- read.table("../files/HOT_Sanger_ex_var.csv.txt", sep="\t", header=T)
 ```
 
-When using the read.table command it is important to specify the file path to your data, the separator character (in this case a tab `sep="\t"`), whether there is a header (`header=T` or `header=TRUE`), and the row to be used as a unique identifier if applicable (`row.names=1`). Rownames of a file can not have duplicates and so much uniquely identify in a line. In our case the MetaCyc Base Pathways IDs serve this purpose, but in the case of the metadata containing experimental and environmental information about the files we left this out.
+When using the read.table command it is important to specify the file path to your data, the separator character (in this case a tab `sep="\t"`), whether there is a header (`header=T` or `header=TRUE`), and the row to be used as a unique identifier if applicable (`row.names=1`). Row names of a file can not have duplicates and so much uniquely identify in a line. In our case the MetaCyc Base Pathways IDs serve this purpose, but in the case of the metadata containing experimental and environmental information about the files we left this out.
 
 There are a number of ways this loading procedure. The most simple is that the path to the file is incorrect, so it is important to double check the location of the files. Another case relevant to the MetaCyc pathways is that some long pathway names contain characters that can confuse the parser (e.g. `';$%&<>`). The parser expects every row to have the same number of entries and will fail if it thinks otherwise. These are often removed by the find and replace functions of your favourite text editor. Many people also reformat and transform their files in Microsoft Excel.
 
@@ -82,8 +83,8 @@ dim(hot_metadata)
 ### 2. Slicing and Dicing Data Frames
 
 One of the powerful features of R is the fact that you can specify specific rows and columns of a Data Frame using numbers, arrays of numbers, row or column names, or vectors of logical operators. This is done by using the square brackets `[` and `]`. For example, `pathways_wide[1,]` selects the first row, while `pathways_wide[,1]` specifies the first column. Equivalently we can look above to the names of the first row and first column and select them using `pathways_wide["SUCSYN-PWY",]` and `pathways_wide[,"X1_upper_euphotic"]`,  respectively. Ranges of pathways can be specified with with the range operator `:`, for example, `2:5` generates a vector of numbers from 2-5 and when placed in the square bracket selector allows one to select rows 2-5 `pathways_wide[2:5,]` or columns 2-5 `pathways_wide[,2:5]`. Finally, one can also use a logical vector to select columns and rows conditionally, `pathways_wide[,1] > 1` creates a logical vector of `TRUE` and `FALSE` elements based on the logical operation `> 1`. These can be combined together to create complex conditions. A list of logical operators in R can be found [here](http://www.statmethods.net/management/operators.html).
+
 ```
-## 2. Slicing and Dicing Data Frames
 pathways_wide[1,] # first row
 pathways_wide[,1] # first column
 
@@ -103,7 +104,7 @@ complex_cond <- (((pathways_wide[,1] > 1) & (pathways_wide[,2] > 1) ) | pathways
 sum( complex_cond )
 ```
 
-Here we used the R assignment operator `<-` to save the vector to a variable. The total number of `TRUE` values can be obtained by calling the `sum()` function on the logical vector. The main utility of these logical vectors is the sub-setting and selection of Data Frame, Matrix objects, and other Vectors via `[]` or the `subset()` function.
+Here we used the R assignment operator `<-` to save the vector to a variable `complex_cond`. The total number of `TRUE` values can be obtained by calling the `sum()` function on the logical vector, e.g., `sum(complex_cond)`. The main utility of these logical vectors is the sub-setting and selection of Data Frame, Matrix objects, and other Vectors via `[]` or the `subset()` function.
 
 ```
 # these are useful because we can now use these to select partiular parts of the matrix
@@ -116,7 +117,9 @@ subset(pathways_wide, "X1_upper_euphotic" > 0)
 
 ### Example: Venn Diagrams
 
-Two questions to ask when comparing predicted pathways is what is shared and what is unique? The boils down to a set-difference operation, and these results can be displayed visually as Venn Diagrams or Euler Diagrams (area scaled Venn Diagrams).
+Two questions to ask when comparing predicted pathways is what is shared and what is unique? The boils down to a set-difference operation, and these results can be displayed visually as Venn Diagrams or Euler Diagrams (area-scaled Venn Diagrams). However for more complicated Venn Diagrams the number of possible sets grows quickly, so the functions VennDiagram2.R, VennDiagram3.R, VennDiagram4.R.
+
+
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
