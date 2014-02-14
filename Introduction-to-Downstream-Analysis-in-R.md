@@ -200,8 +200,9 @@ compare_cores <- venn_diagram2(venn_500m_770m_4000m$"500m_770m_4000m", venn_10m_
 
 Here it is important to note that many functions in R accept a vector of color values to specify colors for plots using the combine function `c()`, e.g., `my_colors = c('red','green','blue')`.  Specific colors can be specified [in HEX](http://en.wikipedia.org/wiki/Web_colors) by their proportion of red, green, and blue, which is useful when specifying specific color sets perhaps via, [Color Brewer](http://colorbrewer2.org/), [iwanthue](http://tools.medialab.sciences-po.fr/iwanthue/), [Adobe Kuler](https://kuler.adobe.com/create/color-wheel/), [ColorSnapper](http://colorsnapper.com/), [ColorPic](http://www.iconico.com/colorpic/) (Windows), etc.
 
-## 2. Distributions 
+## 2. Distributions
 
+### R Graphics
 An important thing to get a handle on before doing any further analysis is to get handle on the distribution of the data and decide whether there needs to be any transformation or standardization. We will relativize (turn into percentage) the counts by sample using the `scale()` and `colSums()` functions, and visualize them using the `hist()` and `density()` functions.
 ```python
 # relativeize counts by their column sums
@@ -234,6 +235,59 @@ We might also take this time to highlight another really useful function `pairs(
 ```python
 pairs(hot_metadata)
 ```
+
+### ggplot() and qplot()
+
+One visualization package I wanted to highlight in particular that is capable of producing high-quality plots is ggplot2. Based on the philosophy of Grammar of Graphics by Leland Wilkinson, ggplot2 allows you to control all the primitives while creating a visualization. This increased control is, of course, counter acted by a steep learning curve. A [full introduction](http://www.mathtube.org/lecture/video/visualising-data-ggplot2) by its developer Hadley Wickham (Rice University) is highly recommended to get started. Here we will just detail some examples using it with the current dataset.
+
+`qplot()` (aka 'quick plot') is a simplified conveniene function of the full `ggplot()` function. Here we outline how we can create the same histogram and density plots above in this new framework.
+
+```
+# we can do the same using qqplot using the histgram and density geom patterns
+try (library("ggplot2"), install.packages("ggplot2"))
+library("ggplot2")
+
+# since ggplot is a different visualization environment than the standard R graphics
+# a separate function as been created to display plots together
+source_url("http://raw.github.com/nielshanson/mp_tutorial/master/downstream_analysis_r/code/multiplot.r")
+
+# in this case ggplot will expect our data as a vector of numbers
+pathways_wide.vector <- as.vector(as.matrix(pathways_wide))
+pathways_wide.rel.vector <- as.vector(pathways_wide.rel)
+
+# same as above but in qplot
+p1 <- qplot(pathways_wide.vector, 
+            geom="histogram",
+            xlab="Raw ORFs", main="Raw Counts")
+p2 <- qplot(pathways_wide.rel.vector, 
+            geom="histogram",
+            xlab="Relative ORFs",
+            main="Relative Counts")
+quartz()
+multiplot(p1, p2, cols=2)
+```
+Since `qplot()` operates in a way outside R graphics, it has its own multiple plot function `multiplot()`. Notice that each `qplot()` call is saved as an object and then plotted by calling it in `multiplot()`. Each plot can be put in its own window by just executing the object directly
+
+```
+p1
+p2
+``` 
+Continuing on, we can do the same with the other plot.
+```
+# same as above but in qplot
+p1 <- qplot(pathways_wide.rel.vector, xlab="Relative ORFs", main="hist", geom="histogram")
+p2 <- qplot(log(pathways_wide.rel.vector + 1), xlab="Relative ORFs (Log)", main="hist (log)", geom="histogram")
+p3 <- qplot(sqrt(pathways_wide.rel.vector), xlab="Relative ORFs (Square Root)", main="hist (sqrt)", geom="histogram")
+p4 <- qplot(pathways_wide.rel.vector, xlab="Relative ORFs", main="density", geom="density")
+p5 <- qplot(log(pathways_wide.rel.vector + 1), xlab="Relative ORFs (Log)", main="density (log)", geom="density")
+p6 <- qplot(sqrt(pathways_wide.rel.vector), xlab="Relative ORFs (Square Root)", main="density (sqrt)", geom="density")
+quartz()
+multiplot(p1, p4, p2, p5, p3, p6, cols=3)
+```
+
+Though depreciated for the `GGally` package. The function `plotmatrix()` is a powerful method for comparing the environmental data with fitted linear regression lines.
+
+
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
