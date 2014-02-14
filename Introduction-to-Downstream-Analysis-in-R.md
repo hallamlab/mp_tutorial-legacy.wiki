@@ -81,7 +81,7 @@ dim(hot_metadata)
 
 ### 2. Slicing and Dicing Data Frames
 
-One of the powerful features of R is the fact that you can specify specific rows and columns of a Data Frame using numbers, arrays of numbers, row or column names, or vectors of logical operators. This is done by using the square brackets `[` and `]`. For example, `pathways_wide[1,]` selects the first row, while `pathways_wide[,1]` specifies the first column. Equivalently we can look above to the names of the first row and first column and select them using `pathways_wide["SUCSYN-PWY",]` and `pathways_wide[,"X1_upper_euphotic"]`,  respectively. Ranges of pathways can be specified with with the range operator `:`, for example, `2:5` generates a vector of numbers from 2-5 and when placed in the square bracket selector allows one to select rows 2-5 `pathways_wide[2:5,]` or columns 2-5 `pathways_wide[,2:5]`. Finally, one can also use a logical vector to select columns and rows conditionally, `pathways_wide[,1] > 1` creates a logical vector of `TRUE` and `FALSE` elements based on the logical operation `> 1`. These can be combined together to create complex conditions. A list of logical operators in R can be found [here]<http://www.statmethods.net/management/operators.html>.
+One of the powerful features of R is the fact that you can specify specific rows and columns of a Data Frame using numbers, arrays of numbers, row or column names, or vectors of logical operators. This is done by using the square brackets `[` and `]`. For example, `pathways_wide[1,]` selects the first row, while `pathways_wide[,1]` specifies the first column. Equivalently we can look above to the names of the first row and first column and select them using `pathways_wide["SUCSYN-PWY",]` and `pathways_wide[,"X1_upper_euphotic"]`,  respectively. Ranges of pathways can be specified with with the range operator `:`, for example, `2:5` generates a vector of numbers from 2-5 and when placed in the square bracket selector allows one to select rows 2-5 `pathways_wide[2:5,]` or columns 2-5 `pathways_wide[,2:5]`. Finally, one can also use a logical vector to select columns and rows conditionally, `pathways_wide[,1] > 1` creates a logical vector of `TRUE` and `FALSE` elements based on the logical operation `> 1`. These can be combined together to create complex conditions. A list of logical operators in R can be found [here](http://www.statmethods.net/management/operators.html).
 ```
 ## 2. Slicing and Dicing Data Frames
 pathways_wide[1,] # first row
@@ -114,9 +114,9 @@ pathways_wide[pathways_wide[,1] > 1,]
 subset(pathways_wide, "X1_upper_euphotic" > 0)
 ```
 
-### Example Venn Diagrams
+### Example: Venn Diagrams
 
-
+Two questions to ask when comparing predicted pathways is what is shared and what is unique? The boils down to a set-difference operation, and these results can be displayed visually as Venn Diagrams or Euler Diagrams (area scaled Venn Diagrams).
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
