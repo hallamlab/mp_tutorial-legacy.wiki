@@ -249,7 +249,7 @@ One visualization package I wanted to highlight in particular that is capable of
 
 `qplot()` (aka 'quick plot') is a simplified conveniene function of the full `ggplot()` function. Here we outline how we can create the same histogram and density plots above in this new framework.
 
-```
+```python
 # we can do the same using qqplot using the histgram and density geom patterns
 try (library("ggplot2"), install.packages("ggplot2"))
 library("ggplot2")
@@ -278,12 +278,12 @@ multiplot(p1, p2, cols=2)
 
 Since `qplot()` operates in a way outside R graphics, it has its own multiple plot function `multiplot()`. Notice that each `qplot()` call is saved as an object and then plotted by calling it in `multiplot()`. Each plot can be put in its own window by just executing the object directly
 
-```
+```python
 p1
 p2
 ``` 
 Continuing on, we can do the same with the other plot.
-```
+```python
 # same as above but in qplot
 p1 <- qplot(pathways_wide.rel.vector, xlab="Relative ORFs", main="hist", geom="histogram")
 p2 <- qplot(log(pathways_wide.rel.vector + 1), xlab="Relative ORFs (Log)", main="hist (log)", geom="histogram")
@@ -295,11 +295,42 @@ quartz()
 multiplot(p1, p4, p2, p5, p3, p6, cols=3)
 ```
 
-![qplot_dists.png](../raw/master/downstream_analysis_r/images/qplot_dists.png)
+![qplot_dists.png](../raw/master/downstream_analysis_r/images/qplot_regress.png)
+
+However, we are almost skipping entirely over the basic functionality of `qplot()` which allows you to specify two factors from a data frame and plot them. Here we did it and also fitted a regression line.
+
+```python
+library(MASS)
+quartz()
+qplot(x=depth, y=temp, data=hot_metadata) + stat_smooth(method=rlm, formula = y ~ log(x))
+```
+
+![qplot_dists.png](../raw/master/downstream_analysis_r/images/plotmatrix_hot.png)
 
 Though depreciated for the [GGally package](http://cran.r-project.org/web/packages/GGally/). The function `plotmatrix()` is a powerful method for comparing the environmental data with fitted linear regression lines.
 
+```python
+# though this is deprecated for GGally, its ability to quickly work with dataframes
+# is still valuable
+quartz()
+plotmatrix(log(hot_metadata[2:length(hot_metadata)]), colour="gray20") + geom_smooth(method="lm")
+```
+
 ![qplot_dists.png](../raw/master/downstream_analysis_r/images/plotmatrix_hot.png)
+
+Here is the equivalent in the more mature `GGally` package.
+
+```python
+# the equivalent plot in GGally
+try(install.packages("GGally"), library("GGally"))
+library("GGally")
+library(MASS) # robust linear regression
+ggpairs(hot_metadata[2:length(hot_metadata)], 
+        upper= list(continuous = "smooth", params = c(method = "rlm")), 
+        lower = list(continuous = "smooth", params = c(method = "rlm")))
+```
+
+![qplot_dists.png](../raw/master/downstream_analysis_r/images/ggally_ggpairs.png)
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
