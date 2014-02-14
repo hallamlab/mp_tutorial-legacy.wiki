@@ -157,17 +157,24 @@ my_sets <- venn_diagram3(<list1>,<list2>,<list3>, "name1", "name2", "name3", col
 We can see how we can use this function to create a number of interesting set-comparisons from our sample scripts
 ```python
 # We can now use these as inputs to the our venn_diagram scripts
+quartz()
 venn_10m_and_4000m <- venn_diagram2(pwys_10m, pwys_4000m,
                                     "10m", "4000m")
+quartz()
 venn_10m_70m_130m <- venn_diagram3(pwys_10m, pwys_70m, pwys_130m,
                                    "10m", "70m", "130m")
+quartz()
 venn_500m_770m_4000m <- venn_diagram3(pwys_500m, pwys_770m, pwys_4000m,
                                       "500m", "770m", "4000m")
+quartz()
 venn_10m_70m_130m_200m <- venn_diagram4(pwys_10m, pwys_70m, pwys_130m, pwys_200m,
                                         "10m", "70m", "130m", "200m")
+quartz()
 venn_200m_500m_770m_4000m <- venn_diagram4(pwys_200m, pwys_500m, pwys_770m, pwys_4000m,
                                            "200m", "500m", "770m", "4000m")
 ```
+
+Notice that the `quartz()` function (OSX) or `x11()` is used to create a new plot for each Venn Diagram.
 
 It should also be noted that `venn_diagram` functions return lists of members in each set defined by the text name arguments separated by underscore `_` characters:
 
@@ -175,7 +182,7 @@ It should also be noted that `venn_diagram` functions return lists of members in
 `name1_only` - contains a list of members unique to `set1`
 `name1` - contains a list of members in the `name1` set
 
-These lists are accessed from the returned `my_sets` object above by the dollar sign operator `my_sets$"name1_name2"`. These can be used in a further set-difference comparisons to find pathways common to the surface and the dark ocean. This time we'll set `euler=TRUE` to attempt to scale the relative volumes of the sets
+These lists are accessed from the returned `my_sets` object above by the dollar sign operator `my_sets$"name1_name2"`. These can be used in a further set-difference comparisons to find pathways common to the surface and the dark ocean. This time we'll set `euler=TRUE` to attempt to scale the relative volumes of the sets.
 ```python
 # it can also be valuable to compare interesting pathway sets from the above venn_diagrams
 # e.g. pathways common to 10m, 70m, and 130m, against pathways common to
@@ -188,6 +195,10 @@ my_colors = c("#29A7A7", "#C000C0") # custom colors
 compare_cores <- venn_diagram2(venn_500m_770m_4000m$"500m_770m_4000m", venn_10m_70m_130m$"10m_70m_130m",
                                "Deep", "Surface", colors=my_colors, euler=TRUE)
 ```
+
+![venn6.png](../raw/master/downstream_analysis_r/images/venn6.png)
+
+Here it is important to note that many functions in R accept a vector of color values to specify colors for plots using the combine function `c()`, e.g., `my_colors = c('red','green','blue')`.  Specific colors can be specified [in HEX](http://en.wikipedia.org/wiki/Web_colors) by their proportion of red, green, and blue, which is useful when specifying specific color sets perhaps via, [Color Brewer](http://colorbrewer2.org/), [iwanthue](http://tools.medialab.sciences-po.fr/iwanthue/), [Adobe Kuler](https://kuler.adobe.com/create/color-wheel/), etc.
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
