@@ -36,7 +36,7 @@ hot_metadata <- read.table("../files/HOT_Sanger_ex_var.csv.txt", sep="\t", heade
 
 When using the read.table command it is important to specify the file path to your data, the separator character (in this case a tab `sep="\t"`), whether there is a header (`header=T` or `header=TRUE`), and the row to be used as a unique identifier if applicable (`row.names=1`). Rownames of a file can not have duplicates and so much uniquely identify in a line. In our case the MetaCyc Base Pathways IDs serve this purpose, but in the case of the metadata containing experimental and environmental information about the files we left this out.
 
-There are a number of ways this loading procedure. The most simple is that the path to the file is incorrect, so it is important to double check the location of the files. Another case relevant to the MetaCyc pathways is that some long pathway names contain characters that can confuse the parser (e.g. `';$%&<>`). The parser expects every row to have the same number of entries and will fail if it thinks otherwise. These are often removed by the find and replace functions of your favourite text editor.
+There are a number of ways this loading procedure. The most simple is that the path to the file is incorrect, so it is important to double check the location of the files. Another case relevant to the MetaCyc pathways is that some long pathway names contain characters that can confuse the parser (e.g. `';$%&<>`). The parser expects every row to have the same number of entries and will fail if it thinks otherwise. These are often removed by the find and replace functions of your favourite text editor. Many people also reformat and transform their files in Microsoft Excel.
 
 A common cause of this that a field contains HTML characters which are notorious in causing the R parser to fail. The tab character `\t` in tab-separated allows for some resilience here. None the less, it is possible for the parer to fail silently, so it is a good idea to check the dimensions, the top, and the bottom of your parsed file using the `head()`, `tail()`, and `dim()` functions, respectively, making sure the number of entries match with your original file. 
 
@@ -79,6 +79,42 @@ dim(hot_metadata)
 [1] 7 9
 ```
 
+### 2. Slicing and Dicing Data Frames
+
+One of the powerful features of R is the fact that you can specify specific rows and columns of a Data Frame using numbers, arrays of numbers, row or column names, or vectors of logical operators. This is done by using the square brackets `[` and `]`. For example, `pathways_wide[1,]` selects the first row, while `pathways_wide[,1]` specifies the first column. Equivalently we can look above to the names of the first row and first column and select them using `pathways_wide["SUCSYN-PWY",]` and `pathways_wide[,"X1_upper_euphotic"]`,  respectively. Ranges of pathways can be specified with with the range operator `:`, for example, `2:5` generates a vector of numbers from 2-5 and when placed in the square bracket selector allows one to select rows 2-5 `pathways_wide[2:5,]` or columns 2-5 `pathways_wide[,2:5]`. Finally, one can also use a logical vector to select columns and rows conditionally, `pathways_wide[,1] > 1` creates a logical vector of `TRUE` and `FALSE` elements based on the logical operation `> 1`. These can be combined together to create complex conditions. A list of logical operators in R can be found [here]<http://www.statmethods.net/management/operators.html>.
+```
+## 2. Slicing and Dicing Data Frames
+pathways_wide[1,] # first row
+pathways_wide[,1] # first column
+
+# select by row and column names instread of numbers
+pathways_wide["SUCSYN-PWY",]
+pathways_wide[,"X1_upper_euphotic"]
+
+# To find which pathways had a more than one ORF we can use a logical operator
+# to give a logical vector
+pathways_wide[,1] > 1
+
+# and these can be quite complex:
+# "both column 1 and column 2 are true but column 3 is less than 10
+complex_cond <- (((pathways_wide[,1] > 1) & (pathways_wide[,2] > 1) ) | pathways_wide[,3] > 0)
+
+# Also to find out how many there are you can just sum the vector
+sum( complex_cond )
+```
+
+Here we used the R assignment operator `<-` to save the vector to a variable. The total number of `TRUE` values can be obtained by calling the `sum()` function on the logical vector. The main utility of these logical vectors is the sub-setting and selection of Data Frame, Matrix objects, and other Vectors via `[]` or the `subset()` function.
+
+```
+# these are useful because we can now use these to select partiular parts of the matrix
+# e.g. this only displays the pathways where column 1 was greater than 1
+pathways_wide[pathways_wide[,1] > 1,]
+
+# there is a nice convenience function `subset` that also does the same thing
+subset(pathways_wide, "X1_upper_euphotic" > 0)
+```
+
+### Example Venn Diagrams
 
 
 
