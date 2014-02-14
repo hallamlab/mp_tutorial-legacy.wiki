@@ -245,7 +245,7 @@ pairs(hot_metadata)
 
 ### ggplot() and qplot()
 
-One visualization package I wanted to highlight in particular that is capable of producing high-quality plots is ggplot2. Based on the philosophy of Grammar of Graphics by Leland Wilkinson, ggplot2 allows you to control all the primitives while creating a visualization. This increased control is, of course, counter acted by a steep learning curve. A [full introduction](http://www.mathtube.org/lecture/video/visualising-data-ggplot2) by its developer Hadley Wickham (Rice University) is highly recommended to get started. Here we will just detail some examples using it with the current dataset.
+One visualization package I wanted to highlight in particular that is capable of producing high-quality plots is ggplot2. Based on the philosophy of [Grammar of Graphics](http://www.amazon.com/Grammar-Graphics-Statistics-Computing/dp/0387245448) by Leland Wilkinson, ggplot2 allows you to control all the primitives while creating a visualization. This increased control is, of course, counter acted by a steep learning curve. A [full introduction](http://www.mathtube.org/lecture/video/visualising-data-ggplot2) by its developer Hadley Wickham (Rice University) is highly recommended to get started. Here we will just detail some examples using it with the current dataset.
 
 `qplot()` (aka 'quick plot') is a simplified conveniene function of the full `ggplot()` function. Here we outline how we can create the same histogram and density plots above in this new framework.
 
