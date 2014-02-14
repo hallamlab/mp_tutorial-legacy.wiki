@@ -295,7 +295,7 @@ quartz()
 multiplot(p1, p4, p2, p5, p3, p6, cols=3)
 ```
 
-![qplot_dists.png](../raw/master/downstream_analysis_r/images/qplot_regress.png)
+![qplot_dists.png](../raw/master/downstream_analysis_r/images/qplot_dists.png)
 
 However, we are almost skipping entirely over the basic functionality of `qplot()` which allows you to specify two factors from a data frame and plot them. Here we did it and also fitted a regression line.
 
@@ -305,7 +305,7 @@ quartz()
 qplot(x=depth, y=temp, data=hot_metadata) + stat_smooth(method=rlm, formula = y ~ log(x))
 ```
 
-![qplot_dists.png](../raw/master/downstream_analysis_r/images/plotmatrix_hot.png)
+![qplot_dists.png](../raw/master/downstream_analysis_r/images/qplot_regress.png)
 
 Though depreciated for the [GGally package](http://cran.r-project.org/web/packages/GGally/). The function `plotmatrix()` is a powerful method for comparing the environmental data with fitted linear regression lines.
 
