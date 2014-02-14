@@ -175,7 +175,19 @@ It should also be noted that `venn_diagram` functions return lists of members in
 `name1_only` - contains a list of members unique to `set1`
 `name1` - contains a list of members in the `name1` set
 
-These lists are accessed from the returned `my_sets` object above by the dollar sign operator `my_sets$"name1_name2"`.
+These lists are accessed from the returned `my_sets` object above by the dollar sign operator `my_sets$"name1_name2"`. These can be used in a further set-difference comparisons to find pathways common to the surface and the dark ocean. This time we'll set `euler=TRUE` to attempt to scale the relative volumes of the sets
+```R
+# it can also be valuable to compare interesting pathway sets from the above venn_diagrams
+# e.g. pathways common to 10m, 70m, and 130m, against pathways common to
+# 500m, 770m, and 4000m
+my_colors = c("#29A7A7", "#C000C0") # custom colors
+# combine function 'c' turns arguments into vectors
+
+# the euler option attempts to scale the relative sizes of the 
+# cirles (not always possible for more complex diagrams)
+compare_cores <- venn_diagram2(venn_500m_770m_4000m$"500m_770m_4000m", venn_10m_70m_130m$"10m_70m_130m",
+                               "Deep", "Surface", colors=my_colors, euler=TRUE)
+```
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
