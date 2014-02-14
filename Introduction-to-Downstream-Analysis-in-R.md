@@ -23,7 +23,7 @@ The R Statistical environment is a extremely useful and powerful framework for d
 
 ### 1. Loading Data into R
 
-There are a number of ways to load data in to R, but one of the most common is via tab-separated (.tsv) or comma-separated (.csv) text file. This generally involves two steps: (1) navgating to your current working directory to the location that your data file sits with the `setwd()` command and (2) loading data into a Data Frame format using the `read.table()` command.
+There are a number of ways to load data in to R, but one of the most common is via tab-separated (.tsv) or comma-separated (.csv) text file. This generally involves two steps: (1) navigating to your current working directory to the location that your data file sits with the `setwd()` command and (2) loading data into a Data Frame format using the `read.table()` command. Its worth noting that R has a number of internal Data Types to store data that fall beyond the scope of this document data including, Data Frames, Matrix Objects, Vectors, and Lists. [R Tutorial](http://www.r-tutor.com/r-introduction/basic-data-types) provides a basic overview and introduction, and more can be found in [The Art of R Programming](http://books.google.ca/books?id=4jL3sfm).
 
 ```
 ## 1. Loading Data into R 
@@ -132,8 +132,50 @@ source_url("http://raw.github.com/nielshanson/mp_tutorial/master/downstream_anal
 source_url("http://raw.github.com/nielshanson/mp_tutorial/master/downstream_analysis_r/code/venn_diagram4.r")
 ```
 
-In our running example. We made the column names of `pathways_wide` represent the unique identifiers of pathways. These can be accessed using the `rownames()` function. There is also a companion `colnames()` when are useful when you want to find header variables of a Data Frame or matrix. 
+In our running example, we made the column names of `pathways_wide` represent the unique identifiers of pathways. These can be accessed using the `rownames()` function. There is also a companion `colnames()` when are useful when you want to find header variables of a Data Frame or Matrix. Using `rownames(pathways_wide)` will return a vector of the unique pathway identifiers. Combing this with our newly found logical operator skills we can find the list of pathways found in each sample and save them each into a variable:
+```
+# can use rownames and colnames to get pathway names and column variable names
+rownames(pathways_wide)
+colnames(pathways_wide)
 
+# use our newly found skills to identify which pathways had a signal in each 
+# sample
+pwys_10m <- rownames(pathways_wide)[pathways_wide[,"X1_upper_euphotic"] > 0]
+pwys_70m <- rownames(pathways_wide)[pathways_wide[,"X6_upper_euphotic"] > 0]
+pwys_130m <- rownames(pathways_wide)[pathways_wide[,"X2_chlorophyllmax"] > 0]
+pwys_200m <- rownames(pathways_wide)[pathways_wide[,"X3_below_euphotic"] > 0]
+pwys_500m <- rownames(pathways_wide)[pathways_wide[,"X5_uppermesopelagic"] > 0]
+pwys_770m <- rownames(pathways_wide)[pathways_wide[,"X7_omz"] > 0]
+pwys_4000m <- rownames(pathways_wide)[pathways_wide[,"X4_deepabyss"] > 0]
+```
+
+We can then combine these with one of the `venn_diagram` functions. Each function takes the same general argument structure, taking a list of objects in each set, name identifiers for each set. Optionally a vector specifying colors for each set variable and a boolean variable `euler` to specify is scaling of each Venn Diagram area should be attempted can also be specified:
+```
+my_sets <- venn_diagram3(<list1>,<list2>,<list3>, "name1", "name2", "name3", colors= c("red","green","blue"), euler=FALSE)
+```
+
+We can see how we can use this function to create a number of interesting set-comparisons from our sample scripts
+```
+# We can now use these as inputs to the our venn_diagram scripts
+venn_10m_and_4000m <- venn_diagram2(pwys_10m, pwys_4000m,
+                                    "10m", "4000m")
+venn_10m_70m_130m <- venn_diagram3(pwys_10m, pwys_70m, pwys_130m,
+                                   "10m", "70m", "130m")
+venn_500m_770m_4000m <- venn_diagram3(pwys_500m, pwys_770m, pwys_4000m,
+                                      "500m", "770m", "4000m")
+venn_10m_70m_130m_200m <- venn_diagram4(pwys_10m, pwys_70m, pwys_130m, pwys_200m,
+                                        "10m", "70m", "130m", "200m")
+venn_200m_500m_770m_4000m <- venn_diagram4(pwys_200m, pwys_500m, pwys_770m, pwys_4000m,
+                                           "200m", "500m", "770m", "4000m")
+```
+
+It should also be noted that `venn_diagram` functions return lists of members in each set defined by the text name arguments separated by underscore `_` characters:
+
+`name1_name2` - contains a list of members unique to sets `name1` and `name2`
+`name1_only` - contains a list of members unique to `set1`
+`name1` - contains a list of members in the `name1` set
+
+These lists are accessed from the returned `my_sets` object above by the dollar sign operator `my_sets$"name1_name2"`.
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
