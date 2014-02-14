@@ -198,7 +198,42 @@ compare_cores <- venn_diagram2(venn_500m_770m_4000m$"500m_770m_4000m", venn_10m_
 
 ![venn6.png](../raw/master/downstream_analysis_r/images/venn6.png)
 
-Here it is important to note that many functions in R accept a vector of color values to specify colors for plots using the combine function `c()`, e.g., `my_colors = c('red','green','blue')`.  Specific colors can be specified [in HEX](http://en.wikipedia.org/wiki/Web_colors) by their proportion of red, green, and blue, which is useful when specifying specific color sets perhaps via, [Color Brewer](http://colorbrewer2.org/), [iwanthue](http://tools.medialab.sciences-po.fr/iwanthue/), [Adobe Kuler](https://kuler.adobe.com/create/color-wheel/), etc.
+Here it is important to note that many functions in R accept a vector of color values to specify colors for plots using the combine function `c()`, e.g., `my_colors = c('red','green','blue')`.  Specific colors can be specified [in HEX](http://en.wikipedia.org/wiki/Web_colors) by their proportion of red, green, and blue, which is useful when specifying specific color sets perhaps via, [Color Brewer](http://colorbrewer2.org/), [iwanthue](http://tools.medialab.sciences-po.fr/iwanthue/), [Adobe Kuler](https://kuler.adobe.com/create/color-wheel/), [ColorSnapper](http://colorsnapper.com/), [ColorPic](http://www.iconico.com/colorpic/) (Windows), etc.
+
+## 2. Distributions 
+
+An important thing to get a handle on before doing any further analysis is to get handle on the distribution of the data and decide whether there needs to be any transformation or standardization. We will relativize (turn into percentage) the counts by sample using the `scale()` and `colSums()` functions, and visualize them using the `hist()` and `density()` functions.
+```python
+# relativeize counts by their column sums
+pathways_wide.rel <- scale(pathways_wide, center=FALSE, scale=colSums(pathways_wide))
+
+# take a look at the two distributions
+par(mfrow=c(1,2))
+hist(as.matrix(pathways_wide), xlab="Raw ORFs", main="Raw Counts", col="light blue")
+hist(as.matrix(pathways_wide.rel), xlab="Relative ORFs", main="Relative Counts", col="light green")
+par(mfrow=c(1,1)) # reset graph to 1x1
+```
+R's internal graphics functions like `plot()` and `hist()` have a number of internal options that control the line width, point size, margins, etc. We won't go into detail, but a common feature is to use `par(mfrow=c(1,2))` set a matrix to plot side-by-side. Its just important to note that each time the `quartz()` or `x11()` functions are used these internal plotting parameters are reset. It is also important to reset them to the 1x1 state when done `par(mfrow=c(1,2))`.
+
+We can also do a similar thing with different data transforms like `log()` and `sqrt()`:
+```python
+par(mfrow=c(2,3))
+hist(pathways_wide.rel, xlab="Relative ORFs", main="hist", col="dark blue")
+hist(log(pathways_wide.rel+1), xlab="Relative ORFs (Log)", main="hist (log)", col="dark green")
+hist(sqrt(pathways_wide.rel), xlab="Relative ORFs (Square Root)", main="hist (sqrt)",col="tomato")
+plot(density(pathways_wide.rel), xlab="Relative ORFs", main="density", col="dark blue")
+plot(density(log(pathways_wide.rel+1)), xlab="Relative ORFs (Log)", main="density (log)", col="dark green")
+plot(density(sqrt(pathways_wide.rel)), xlab="Relative ORFs (Square Root)", main="density (sqrt)", col="tomato")
+par(mfrow=c(1,1))
+```
+
+Notice that the `xlab`, `ylab`, and `main` parameters allow you to change axis titles and a main title. The `col` parameter allows you to specify colors for a plot. This pattern is repeated across many functions in R and it is often helpful to try. One other nifty feature about R is that it has a number of internal color names that it keeps in memory. You can try the `colors()` function or `demo("colors")` to see all the possibilities.
+
+We might also take this time to highlight another really useful function `pairs()` to compare all the environmental metadata. This is a quick way to visualize all the environmental data relative to each other.
+
+```python
+pairs(hot_metadata)
+```
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
