@@ -5,7 +5,7 @@ The R Statistical environment is a extremely useful and powerful framework for d
 1. Understand general problems when trying to load tabular formats in R.
 2. Re-ordering data & Subsetting Data Frames
 3. Understanding the 'wide' and 'long' table formats
-4. Using Visualization Frameworks: `ggplot2` and `lattice`
+4. Using the Visualization Framework `ggplot2`
 
 ### Prerequitites
 
