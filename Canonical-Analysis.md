@@ -10,15 +10,12 @@ This tutorial introduces unconstrained and constrained ordination methods common
 
 ###Downloads
 
-Tutorial slides:
-[Canonical_analysis.pptx](https://www.dropbox.com/s/dyt38m92ghphlvw/MetaPathways_Tutorial_Canonical_cel.pptx); [Canonical_analysis.pdf](https://www.dropbox.com/s/k2qu7d23u3mvrhn/MetaPathways_Tutorial_Canonical_cel.pdf)
+* Tutorial slides:
+[Canonical_analysis.pptx(https://www.dropbox.com/s/dyt38m92ghphlvw/MetaPathways_Tutorial_Canonical_cel.pptx); [Canonical_analysis.pdf](https://www.dropbox.com/s/k2qu7d23u3mvrhn/MetaPathways_Tutorial_Canonical_cel.pdf)
 
-Input files:
-[megan_output.csv](https://www.dropbox.com/s/3jz5ukl81o7v1qg/HOT_megan_table.csv);
-[explanatory_variables.csv](https://www.dropbox.com/s/cz3s9tlao7520ig/HOT_ex_var2.csv)
+* Input files: [megan_output.csv](https://www.dropbox.com/s/3jz5ukl81o7v1qg/HOT_megan_table.csv); [explanatory_variables.csv](https://www.dropbox.com/s/cz3s9tlao7520ig/HOT_ex_var2.csv)
 
-Source code:
-[Canonical.R](https://www.dropbox.com/s/o4nek1syjo8bpm7/Canonical.R)
+* Source code: [Canonical.R](https://www.dropbox.com/s/o4nek1syjo8bpm7/Canonical.R)
 
 Recommended reading:
 [Multivariate Analysis in Microbial Ecology](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2121141/pdf/fem0062-0142.pdf);
