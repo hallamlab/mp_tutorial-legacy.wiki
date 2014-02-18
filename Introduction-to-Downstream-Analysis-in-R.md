@@ -355,11 +355,222 @@ Looking at the plot we decide on slicing at approximately 0.32 on the dendrogram
 pathways_wide.hel.groups <- cutree(pathways_wide.hel.pv_fit$hclust, h=0.32) # slice dendrogram for groups
 ```
 
-### 4. Using ggplot()
+### 4. Changing from Long table to Wide Table
 
 Now in order to effectively use the `ggplot()` function, we need to effectively translate our pathway table in the Wide Table format (with factors on both the horizontal and vertical axes) to the Long Table format where each row represents one observation with factors on the columns.
 
+##### Wide Table
+The `sample` factor is represented along the columns, while the `pathway` factor is specified on the rows. The `value` is implied.
+ | sample1 | sample2 | sample3
+:--:|:--:|:--:|:--:
+pwy1 | 2 | 5 | 4 
+pwy2 | 4 | 6 | 9 
+pwy3 | 2 | 5 | 7 
 
+##### Long Table
+Each row represents a separate observation, while each column represents a factor level.
+pathway | sample | value
+:--:|:--:|:--:
+pwy1 | sample1 | 2 
+pwy2 | sample1 | 5
+pwy3 | sample1 | 4 
+pwy1 | sample2 | 4 
+pwy2 | sample2 | 6
+pwy3 | sample2 | 9 
+pwy1 | sample3 | 2 
+pwy2 | sample3 | 5
+pwy3 | sample3 | 7
+
+In R there is a very convenient `melt()` function from the `reshape2` package which allows you to translate your table from wide to long.
+
+```
+try( library("reshape2"), install.packages("reshape2") )
+library("reshape2") 
+
+# add pathways from rowsnames to matrix
+pathways_wide.hel <- cbind(pwy=rownames(pathways_wide.hel), pathways_wide.hel)
+# go from wide to long table format
+pathways_long <- melt(pathways_wide.hel)
+colnames(pathways_long)[1] = "pwy"
+colnames(pathways_long)[2] = "samp"
+```
+
+It is important to use the `head()` and `tail()` functions here to ensure the translation went smoothly. `melt()` has an option `id.vars` which allows you to specify explicitly which variables in your table are identifying factors, e.g., sample name or environmental conditions.
+
+At this point it is important to provide a factor order for each of your variables as `ggplot` will use this order when it plots the different variables. This is particularly important for qualitative variables that often have categories instead of a numerical order, e.g., taxa, pathway, sample, cluster group, cluster order, etc. Here we set the samples to the clustering order we got in our hierarchical clustering above using the `factor()` function, where `levels=` takes a vector of values in a particular order. 
+
+```python
+
+# in this case we organize by samples the cluster order
+samp_order <- pathways_wide.hel.pv_fit$hclust$labels[pathways_wide.hel.pv_fit$hclust$order]
+pathways_long$samp <- factor(pathways_long$samp, levels = samp_order)
+```
+
+It is important to know that the `rev()` function here can reverse an order in case your plots do something backwards to what you want. Additionally, our cluster groups from the hierarchical clustering are numbers, `1`, `2`, and `3`, and R will treat them as quantitative variable by default. However, we want them to be treated as individual groups so we will use the `factor()` function again. Here we add the cluster group as a new factor `clust_group` to `pathways_long` organized by the sample vector `pathways_long$samp`.
+
+```python
+# add cluster groups
+pathways_long$clust_group <- as.vector(pathways_wide.hel.groups[as.vector(pathways_long$samp)])
+pathways_long$clust_group <- as.factor(pathways_long$clust_group) # set group numbers as factors
+```
+
+Now because MetaCyc pathways exist in a number of hierarchical classes, e.g., Activation, Biosynthesis, Degradation, Energy, etc., it is useful to ascribe factors for the different levels of the hierarchy. [meta_17.txt](../raw/master/downstream_analysis_r/files/meta_17.txt) contains a mapping list of the unique pathway short names used by Pathway Tools and a more human-readable long name. Here we add the long pathway name as a `pwy_long` factor:
+```python 
+# add long pathway names 
+meta_17 <- read.table("../files/meta_17.txt", sep="\t", header=T, row.names=1)
+pathways_long$pwy_long = meta_17[pathways_long$pwy,1]
+```
+
+We also have provided [meta_17_hierarchy.txt](../raw/master/downstream_analysis_r/files/meta_17_hierarchy.txt) which declines each pathway into its classes at multiple levels of the MetaCyc hierarchy. Here we two levels to the long pathway table as factors `pwy_level1` and `pwy_level2` and then apply a small correction for pathways that were missed by this version (MetaCyc 17.0), which SRI updates approximately every 6 months.
+
+```
+# download metacyc hierarchy & level the factors
+meta_17_hier <- read.table("../files/meta_17_hierarchy.txt", sep="\t", header=F, row.names=1)
+meta_17_hier$V3 <- factor(meta_17_hier$V3, levels=unique(meta_17_hier$V3))
+meta_17_hier$V4 <- factor(meta_17_hier$V4, levels=unique(meta_17_hier$V4))
+meta_17_hier$V5 <- factor(meta_17_hier$V5, levels=unique(meta_17_hier$V5))
+
+# add additional pathway levels 
+pwy_level1 <- meta_17_hier[pathways_long$pwy,2]
+pwy_level2 <- meta_17_hier[pathways_long$pwy,3]
+pathways_long <- cbind(pathways_long, pwy_level1)
+pathways_long <- cbind(pathways_long, pwy_level2)
+
+# small correction for pathways not found in hierarchy
+missing <- setdiff(unique(pathways_long$pwy), rownames(meta_17_hier))
+pathways_long <- pathways_long[!(pathways_long$pwy %in% missing),]
+```
+
+Finally we would like our pathways ordered by the levels of the hierarchy, remember that we have to use the same order for the factors `pwy` and `pwy_long`
+```
+# order pathways first by level V3 and then by V4
+pwy_order <- intersect(rownames(meta_17_hier[order(meta_17_hier[,"V3"], meta_17_hier[,"V4"]),]), 
+                       unique(pathways_long$pwy))
+# factor pathways
+pathways_long$pwy <- factor(pathways_long$pwy, levels = pwy_order)
+pathways_long$pwy_long <- factor(pathways_long$pwy_long, levels = unique(pathways_long$pwy_long[order(pathways_long$pwy)]))
+```
+
+After all that you should now have your pathways in the Long Table format:
+
+```
+head(pathways_long)
+                       pwy              samp      value clust_group
+1               SUCSYN-PWY X1_upper_euphotic 0.00000000           1
+2                 PWY-6733 X1_upper_euphotic 0.00000000           1
+3                 PWY-5274 X1_upper_euphotic 0.00000000           1
+4                 PWY-6728 X1_upper_euphotic 0.00000000           1
+5                  PWY-241 X1_upper_euphotic 0.06514047           1
+6 TOLUENE-DEG-CATECHOL-PWY X1_upper_euphotic 0.00000000           1
+                                                 pwy_long   pwy_level1                        pwy_level2
+1                                 caffeine biosynthesis I Biosynthesis SECONDARY-METABOLITE-BIOSYNTHESIS
+2                               abietic acid biosynthesis Biosynthesis SECONDARY-METABOLITE-BIOSYNTHESIS
+3                               cichoriin interconversion Biosynthesis SECONDARY-METABOLITE-BIOSYNTHESIS
+4                           levopimaric acid biosynthesis Biosynthesis SECONDARY-METABOLITE-BIOSYNTHESIS
+5 dimethylsulfoniopropionate biosynthesis I (Wollastonia) Biosynthesis SECONDARY-METABOLITE-BIOSYNTHESIS
+6       D-myo-inositol (1,3,4)-trisphosphate biosynthesis Biosynthesis SECONDARY-METABOLITE-BIOSYNTHESIS
+```
+
+### 5. Using ggplot()
+
+Now that we did all that work to get our table into the Long format, we are now have our pathway dataset compatible with the `ggplot()` function in the `ggplot2` library. ggplot is special in that it allows you to construct a plot from your dataset, controlling the position of axes and geometric encodings based on the factors and orders associated with your dataset, which can be very powerful.
+
+The basic `ggplot()` call first sets up the Data Frame that is going to be used as well as the factors that are going to be used on the x- and y- axes with the asthetics function `aes()`
+```
+g <- ggplot(DataFrame, aes(x=samp,y=pwy_level1))
+```
+Note that we 'saved' the plot to a variable `g`.
+
+We can add features driven by our data factors incrementally to the plot. For example, we can allow our data to be encoded by geometric points `geom_point()`, the size of which scales according to the `value` factor and their color by the `samp` factor.
+```
+g <- g + geom_point(aes(size=value, color=samp)) 
+```
+There are a large number of `geom` function to choose from which gives you the power to produce a variety of plots.
+```
+geom_abline, geom_bar, geom_boxplot, geom_density, geom_errorbar,
+geom_histogram, geom_rect, geom_smooth, geom_tile, geom_violin
+```
+##### Faceting
+
+Another powerful features is called faceting. This allows you to plot many small multiple subsets of your data based on some kind of category or data condition. The two main functions for this are the `facet_wrap() ` or `facet_grid()` functions. For example, the following would allow you to separate our plots by sample:
+```
+facet_wrap(~ samp)
+```
+![](../raw/master/downstream_analysis_r/images/ggplot_facet_ex.png)
+
+#### ggplot2() in action
+
+Here are a few examples of `ggplot()` in action on the pathway data just to show you some of the diversity of plots available.
+
+```
+g <- ggplot(subset(pathways_long, value >0), aes(x=samp,y=pwy_level1)) +
+     geom_point(aes(size=value, color=clust_group)) + 
+     theme_bw() + 
+     theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) + 
+     labs(x = "Samples", y = "Pathways")
+g
+```
+![](../raw/master/downstream_analysis_r/images/ggplot_ex1.png)
+
+```
+g <- ggplot(subset(pathways_long, value >0), aes(x=samp,y=pwy_level2)) +
+     geom_point(aes(size=value, color=clust_group)) + 
+     theme_bw() + 
+     theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) + 
+     labs(x = "Samples", y = "Pathways")
+g
+```
+![](../raw/master/downstream_analysis_r/images/ggplot_ex2.png)
+
+```
+g <- ggplot(pathways_long, aes(pwy_level1)) +
+     geom_bar(aes(fill=samp)) + 
+     theme_bw() + 
+     coord_flip() + 
+     facet_wrap(~ samp, ncol = 7)
+g
+```
+![](../raw/master/downstream_analysis_r/images/ggplot_ex3.png)
+
+```
+g <- ggplot(pathways_long, aes(pwy_level2)) +
+     geom_bar(aes(fill=samp)) + 
+     theme_bw() + 
+     coord_flip() + 
+     facet_wrap(~ samp, ncol = 7) + 
+     theme(legend.position="none")
+g
+```
+![](../raw/master/downstream_analysis_r/images/ggplot_ex4.png)
+
+```
+g <- ggplot(pathways_long, aes(pwy_level2, fill=samp)) +
+     geom_bar() + 
+     theme_bw() + 
+     coord_flip()
+g
+```
+![](../raw/master/downstream_analysis_r/images/ggplot_ex5.png)
+
+```
+g <- ggplot(pathways_long, aes(value)) +
+     geom_density( aes(fill=samp, alpha=0.6)) + 
+     facet_wrap(~ clust_group, ncol=3) +
+     theme_bw() + 
+     theme(legend.position="none")
+g
+```
+![](../raw/master/downstream_analysis_r/images/ggplot_ex6.png)
+
+```
+g <- ggplot(pathways_long, aes(value)) +
+     geom_histogram( aes(fill=samp)) + 
+     facet_wrap(~ clust_group, ncol=7) +
+     theme_bw() + 
+     theme(legend.position="none")
+g  
+```
+![](../raw/master/downstream_analysis_r/images/ggplot_ex7.png)
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
