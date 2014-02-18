@@ -332,6 +332,35 @@ ggpairs(hot_metadata[2:length(hot_metadata)],
 
 ![qplot_dists.png](../raw/master/downstream_analysis_r/images/ggally_ggpairs.png)
 
+### 3. Hierarchical Clustering
+
+A common practice to determine that relative similarity of our samples is to hierarchically cluster them. This is the same procedure we applied in [[Taxonomic Analysis]] to our 16S, COG or RefSeq taxonomies. We won't go into too much detail here into the details and simply use the Bray-Curtis dissimilarity metric with Ward's clustering method which is known to be effective with ecological data.
+
+```
+# going forward we will look at the square root of relative counts
+pathways_wide.hel <- sqrt(pathways_wide.rel)
+
+source_url('http://raw.github.com/nielshanson/mp_tutorial/master/taxonomic_analysis/code/pvclust_bcdist.R')
+# 1000 bootstraps usually good enough for p-values
+pathways_wide.hel.pv_fit <- pvclust(pathways_wide.hel, method.hclust="ward", method.dist="bray–curtis", n=1000)
+quartz()
+plot(pathways_wide.hel.pv_fit, main="Pathway Clustering")
+```
+
+![](../raw/master/downstream_analysis_r/images/pvclust_path_hel.png)
+
+Looking at the plot we decide on slicing at approximately 0.32 on the dendrogram to create three groups.
+
+```
+pathways_wide.hel.groups <- cutree(pathways_wide.hel.pv_fit$hclust, h=0.32) # slice dendrogram for groups
+```
+
+### 4. Using ggplot()
+
+Now in order to effectively use the `ggplot()` function, we need to effectively translate our pathway table in the Wide Table format (with factors on both the horizontal and vertical axes) to the Long Table format where each row represents one observation with factors on the columns.
+
+
+
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
 * [J. Leek, Data Analysis Coursera Course](http://blog.revolutionanalytics.com/2013/04/coursera-data-analysis-course-videos.html)
