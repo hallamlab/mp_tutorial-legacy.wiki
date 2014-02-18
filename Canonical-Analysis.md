@@ -3,9 +3,7 @@ This tutorial introduces unconstrained and constrained ordination methods common
 ### Tutorial objectives:
 
 1. Learn how to choose among various ordination techniques, compute them using correct options in R, and properly interpret them.
-
 2. Interpret ecological structure in ‘species’ data using environmental variables from second dataset.
-
 3. Apply these techniques to Hawaii Ocean Timeseries (HOT) metagenomic dataset.
 
 ### Downloads
