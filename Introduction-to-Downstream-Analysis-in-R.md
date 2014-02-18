@@ -574,6 +574,7 @@ g
 
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
+* [T. Hastie, StatLearn: Introduction to R and R-Studio Lecture](https://www.youtube.com/watch?v=jwBgGS_4RQA)
 * [J. Leek, Data Analysis Coursera Course](http://blog.revolutionanalytics.com/2013/04/coursera-data-analysis-course-videos.html)
 * [N. S. Matloff, The Art of R Programming (No Starch Press, 2011).](http://books.google.ca/books?id=4jL3sfm)
 * [R. I. Kabacoff, Quick-R Statistics Blog](http://www.statmethods.net/)
