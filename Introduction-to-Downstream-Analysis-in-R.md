@@ -610,6 +610,12 @@ g
 ```
 ![](../raw/master/downstream_analysis_r/images/ggplot_ex7.png)
 
+### 7. Synthesis
+
+Since all the above plots are created using vector graphic file types, SVG and or PDF, they can be put together in a publication-ready figure for integrative analysis, perhaps with a little dressing up in a graphic design software like Adobe Illustrator. An example is provided below:
+
+![](../raw/master/downstream_analysis_r/images/analysis_synthesis.png)
+
 ### Readings & References
 * [R Tutor: Introduction](http://www.r-tutor.com/r-introduction)
 * [T. Hastie, StatLearn: Introduction to R and R-Studio Lecture](https://www.youtube.com/watch?v=jwBgGS_4RQA)
