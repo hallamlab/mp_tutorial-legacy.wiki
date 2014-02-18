@@ -355,7 +355,45 @@ Looking at the plot we decide on slicing at approximately 0.32 on the dendrogram
 pathways_wide.hel.groups <- cutree(pathways_wide.hel.pv_fit$hclust, h=0.32) # slice dendrogram for groups
 ```
 
-### 4. Changing from Long table to Wide Table
+### 4. Dimensionality Reduction
+
+This might also be a good point to apply a dimensionality reduction technique to our data, like Princile Component Analysis (PCA) or Non-metric Multidimensional Scaling (NMDS), to highlight clusters. Chris covered these in detail in his [[Canonical Analysis]] lecture, however, to make the results a little more presentable it is possible to use the `ggplot2` library, highlighting our clustering groups on the resulting plot.
+```
+library(vegan) # use the vegan
+
+# a basic PCA analysis of pathways
+pathways_wide.hel.pca <- rda(t(pathways_wide.hel))
+p <- length(pathways_wide.hel.pca$CA$eig)
+pathways_wide.hel.pca.sc1 <- scores(pathways_wide.hel.pca, display="wa", scaling=1, choices=c(1:p))
+variance = (pathways_wide.hel.pca$CA$eig / sum(pathways_wide.hel.pca$CA$eig))*100
+
+# plot scaling 1
+quartz("Pathways Scaling 1: PCA")
+qplot(pathways_wide.hel.pca.sc1[,1], 
+      pathways_wide.hel.pca.sc1[,2], 
+      label=rownames(pathways_wide.hel.pca.sc1), 
+      size=2, geom=c("point"), 
+      xlab= paste("PC1 (", round(variance[1],2) ," % Variance)"), 
+      ylab= paste("PC2 (", round(variance[2],2) ," % Variance)"), 
+      color=factor(pathways_wide.hel.groups)) + 
+      geom_text(hjust=-0.1, vjust=0, colour="black", size=3) + theme_bw() + theme(legend.position="none") + xlim(-0.6, 0.6)
+```
+
+![](../raw/master/downstream_analysis_r/images/qplot_pca.png)
+
+We can do the same with NMDS.
+
+```
+pathways_wide.hel.nmds <- metaMDS(t(pathways_wide.hel), distance = "bray")
+quartz("Pathways NMDS - Bray")
+qplot(pathways_wide.hel.nmds$points[,1], pathways_wide.hel.nmds$points[,2], label=rownames(pathways_wide.hel.nmds$points), size=2, geom=c("point"), 
+      xlab="MDS1", ylab="MDS2", main=paste("NMDS/Bray - Stress =", round(pathways_wide.hel.nmds$stress,3)), color=factor(pathways_wide.hel.groups)) + 
+  geom_text(hjust=-0.1, vjust=0, colour="black", size=3) + theme_bw() +theme(legend.position="none") + xlim(-0.5,1.0)
+```
+
+![](../raw/master/downstream_analysis_r/images/qplot_nmds.png)
+
+### 5. Changing from Long table to Wide Table
 
 Now in order to effectively use the `ggplot()` function, we need to effectively translate our pathway table in the Wide Table format (with factors on both the horizontal and vertical axes) to the Long Table format where each row represents one observation with factors on the columns.
 
@@ -471,7 +509,7 @@ head(pathways_long)
 6       D-myo-inositol (1,3,4)-trisphosphate biosynthesis Biosynthesis SECONDARY-METABOLITE-BIOSYNTHESIS
 ```
 
-### 5. Using ggplot()
+### 6. Using ggplot()
 
 Now that we did all that work to get our table into the Long format, we are now have our pathway dataset compatible with the `ggplot()` function in the `ggplot2` library. ggplot is special in that it allows you to construct a plot from your dataset, controlling the position of axes and geometric encodings based on the factors and orders associated with your dataset, which can be very powerful.
 
