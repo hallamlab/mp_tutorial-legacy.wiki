@@ -18,9 +18,10 @@ All versions require Python 2.7, a version of the Perl interpreter, and the late
 ## For Linux-based systems :
 ### Download : 
 
-1. [Click here for an archive.](https://dl.dropboxusercontent.com/u/165423087/MetaPathways2/linux/linux.tar)
+1. [Click here for an archive.](https://dl.dropboxusercontent.com/u/165423087/MetaPathways2/linux/linux_v1.1.tar)
 2. Uncompress to a location of choice.
-3. Run `./MetaPathways2.sh` to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
+3. If you have run MetaPathways2 before on the system, and are upgrading, you must run execute the bash script with the parameter of purge, like './MetaPathways2.sh purge' to force settings to be cleared and reset.
+3. Otherwise, run `./MetaPathways2.sh` to begin. The libraries required for MetaPathways2 will not load if you attempt to launch via the executable 'MetaPathways2' directly. The bash script is required.
 
 ## For Windows-based systems :
 *NOTE* : There is a bug on the windows version of the executable which does not allow the GUI start runs with the pipeline. However, results can still be visualized using the GUI. Therefore, the pipeline must be run through the command line, and results can be subsequently viewed with the GUI. See section below [Running the Pipeline By Hand](#wiki-running-the-pipeline-by-hand), and '[Visualization of Results](#wiki-visualization-of-results)'.
