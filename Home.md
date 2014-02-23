@@ -43,7 +43,7 @@ This day will finish up highlighting MetaPathways analyses in LSC Room 1312. The
 Time | Topic | Speaker
 :--:|:--:|:--:
 9:00 - 9:45 AM | [[Introduction to Downstream Analysis in R|Introduction-to-Downstream-Analysis-in-R]] | Niels Hanson (<nielsh@mail.ubc.ca>)
-9:45 - 10:30 AM | [[Functional Space Reduction|Taxonomic-and-Functional-Space-Reduction]] | Maya Bhatia (<mayab3@mail.ubc.ca>)
+9:45 - 10:30 AM | [[Functional Space Reduction]] | Maya Bhatia (<mayab3@mail.ubc.ca>)
 10:30 - 11:30 AM | Breakout Session I | Steven Hallam (<shallam@mail.ubc.ca>)
 11:30 - 1:00 PM | Lunch Break |
 
