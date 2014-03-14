@@ -160,5 +160,6 @@ This essentially enables the user to delve as deep as they wish into the informa
 These features described concludes a basic description of some of the abilities of this pipeline. Many features, such as a MEGAN-like tree viewer are currently still being ironed out and tested, and may make their way into future releases.
 
 # Known Issues
+* If there are spaces in paths, the GUI and Python code may break. For now, please ensure there are no spaces in your paths.
 * The Windows version is unable to drive the Python codebase.
 * It is not recommended that the users attempt to use MLTreeMap with this version of MetaPathways released. A better revision is currently in development, and pipeline stages that involve it in this version may be broken.
