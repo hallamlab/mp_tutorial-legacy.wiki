@@ -8,7 +8,7 @@ You may find sample input and output files at [here](https://www.dropbox.com/sh/
 All versions require Python 2.7, a version of the Perl interpreter, and the latest version of Pathway Tools to be installed on the system in order for the pipeline to function as intended.
 
 ## Upgrading?
-If you have previously ran MetaPathways2 on your system, you must purge your settings to start fresh on the first time the program is executed for an updated installation. You can do so by running MetaPathways from the command line with the additional parameter of "purge". On linux, this looks like './MetaPathways2 purge', and on MacOSX, you will have to navigate to '/Applications/MetaPathways2/MetaPathways2.app/MacOS/' and then similarly, execute './MetaPathways2 purge'. On Windows, you will have to do so through the command prompt, simply navigate to the folder with MetaPathways2.exe, and execute 'MetaPathways2.exe purge'. You do not have to repeat this step after the initial upgrade.
+If you have previously ran MetaPathways2 on your system, you must purge your settings to start fresh on the first time the program is executed for an updated installation. You can do so by running MetaPathways from the command line with the additional parameter of "purge". On linux, this looks like `./MetaPathways2 purge`, and on MacOSX, you will have to navigate to `/Applications/MetaPathways2/MetaPathways2.app/Contents/MacOS/` and then similarly, execute `./MetaPathways2 purge`. On Windows, you will have to do so through the command prompt, simply navigate to the folder with MetaPathways2.exe, and execute `MetaPathways2.exe purge`. You do not have to repeat this step after the initial upgrade.
 
 ##  For Mac OS/X
 
