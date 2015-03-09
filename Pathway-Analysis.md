@@ -49,9 +49,12 @@ head 1_upper_euphotic.lookup.txt
 perl extract_pathway_table_from_pgdb.pl -f 1_upper_euphotic -out 1_upper_euphotic.lookup.c05.s7.txt -t lookup -c 0.5 -s 7
 head 1_upper_euphotic.lookup.c05.s7.txt
 
-# - long table format displays each each ORF
+# - long table format displays pathways and reactions for each each ORF
 perl extract_pathway_table_from_pgdb.pl -f 1_upper_euphotic -out 1_upper_euphotic.long.txt -t long 
 head 1_upper_euphotic.long.txt
+
+# - long table can also link to the functional_and_taxonomic_table.txt with the --ft_table option
+perl extract_pathway_table_from_pgdb.pl -files 1_upper_euphotic -out -out long_functional_and_pathway_table.txt -t long -ft_table [mp_out]/1_upper_euphotic/results/annotation_table/functional_and_taxonomic_table.txt
 
 # - wide table format of pathways from multiple samples
 perl extract_pathway_table_from_pgdb.pl -f 1_upper_euphotic 6_upper_euphotic 2_chlorophyllmax 3_below_euphotic 5_uppermesopelagic 7_omz 4_deepabyss -out HOT_Sanger_pwy.wide.txt -t wide 
